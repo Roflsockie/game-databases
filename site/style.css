@@ -13,6 +13,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   font-size: 18px;
   -webkit-text-size-adjust: 100%;
@@ -393,6 +397,220 @@ body {
   color: var(--muted);
   font-size: 0.8rem;
   border-top: 1px solid var(--border);
+}
+
+/* Portraits, roster and suggested team */
+.card-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-portrait {
+  flex: 0 0 96px;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  background: var(--bg);
+  border: 2px solid #0a0c12;
+  border-radius: 12px;
+}
+
+.card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.card.is-owned {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+.owned-label {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #1a1405;
+  background: var(--gold);
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+.card-actions,
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-actions .team-btn {
+  margin-bottom: 0;
+}
+
+.owned-btn {
+  align-self: flex-start;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--muted);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.owned-btn:hover,
+.owned-btn:focus-visible {
+  color: var(--text);
+  border-color: var(--accent);
+  outline: none;
+}
+
+.owned-btn.is-owned {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: #2a2413;
+}
+
+.detail-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.detail-portrait {
+  flex: 0 0 160px;
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  background: var(--bg);
+  border: 2px solid #0a0c12;
+  border-radius: 14px;
+}
+
+.detail-info {
+  flex: 1;
+  min-width: 180px;
+}
+
+.detail-en {
+  margin: 4px 0 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.detail-meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.detail-actions {
+  margin-bottom: 16px;
+}
+
+.block {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.block-title {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+
+.priority-main {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.priority-note {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #d3d8e8;
+  overflow-wrap: anywhere;
+}
+
+.skill-kind {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+.skill-desc {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  color: #d3d8e8;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.skill-desc:last-child {
+  margin-bottom: 0;
+}
+
+.member-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.member-portrait {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  background: var(--bg);
+  border: 2px solid #0a0c12;
+  border-radius: 10px;
+}
+
+.roster-pick {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.section-title {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+}
+
+.roster-empty {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.pick-note {
+  margin: 10px 0 0;
+  color: var(--gold);
+  font-size: 0.92rem;
+}
+
+.pick-members {
+  margin-top: 12px;
+}
+
+.pick-apply {
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
+.source-line {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
 }
 
 @media (min-width: 640px) {
