@@ -12,6 +12,7 @@ import urllib.request
 BASE_URL = "https://files.redrose.wiki/p/grouped/characters"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_PATH = os.path.join(ROOT, "data", "silver-palace", "characters.json")
+JS_PATH = os.path.join(ROOT, "site", "data", "silver-palace.js")
 TIMEOUT = 60
 
 # Russian dictionary from docs/TRANSLATIONS.md. Do not guess missing values.
@@ -210,11 +211,19 @@ def main():
     with open(OUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
 
+    os.makedirs(os.path.dirname(JS_PATH), exist_ok=True)
+    js_text = "window.SILVER_PALACE_CHARACTERS = " + text.rstrip("\n") + ";\n"
+    with open(JS_PATH, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(js_text)
+
     size = os.path.getsize(OUT_PATH)
+    js_size = os.path.getsize(JS_PATH)
     print("index records: %d" % len(index))
     print("playable characters: %d" % len(playable))
     print("output path: %s" % os.path.relpath(OUT_PATH, ROOT))
     print("output size: %d bytes" % size)
+    print("js path: %s" % os.path.relpath(JS_PATH, ROOT))
+    print("js size: %d bytes" % js_size)
     if mismatch_skills:
         print("skill shape mismatches: %d skills in %d characters" % (mismatch_skills, mismatch_chars))
     else:

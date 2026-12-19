@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silver Palace · База</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="site-title">Silver Palace · База</h1>
+    <label class="visually-hidden" for="search">Поиск по имени</label>
+    <input id="search" class="search" type="search" placeholder="Поиск по имени" autocomplete="off">
+  </header>
+
+  <main class="main">
+    <div id="browser">
+      <section id="filters" class="filters" aria-label="Фильтры">
+        <label class="filter">
+          <span>Редкость</span>
+          <select id="filter-rarity">
+            <option value="all">Все</option>
+            <option value="5">5★</option>
+            <option value="4">4★</option>
+          </select>
+        </label>
+        <label class="filter">
+          <span>Элемент</span>
+          <select id="filter-element">
+            <option value="all">Все</option>
+          </select>
+        </label>
+        <label class="filter">
+          <span>Роль</span>
+          <select id="filter-role">
+            <option value="all">Все</option>
+          </select>
+        </label>
+      </section>
+
+      <p id="count" class="count">Найдено: 0</p>
+      <section id="list" class="list" aria-label="Персонажи"></section>
+    </div>
+
+    <section id="detail" class="detail" hidden aria-label="Персонаж"></section>
+  </main>
+
+  <footer class="footer">
+    Данные: Red Rose Files (redrose.wiki), лицензия GPL-3.0. Русские имена: donatmania.com
+  </footer>
+
+  <script src="data/silver-palace.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
