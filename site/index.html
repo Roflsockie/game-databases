@@ -9,6 +9,10 @@
 <body>
   <header class="header">
     <h1 class="site-title">Silver Palace · База</h1>
+    <nav class="tabs" aria-label="Разделы">
+      <button id="tab-characters" class="tab is-active" type="button">Персонажи</button>
+      <button id="tab-team" class="tab" type="button">Команда (0)</button>
+    </nav>
     <label class="visually-hidden" for="search">Поиск по имени</label>
     <input id="search" class="search" type="search" placeholder="Поиск по имени" autocomplete="off">
   </header>
@@ -39,10 +43,19 @@
       </section>
 
       <p id="count" class="count">Найдено: 0</p>
+      <p id="team-full" class="team-full" hidden>В команде уже 4 персонажа</p>
       <section id="list" class="list" aria-label="Персонажи"></section>
     </div>
 
     <section id="detail" class="detail" hidden aria-label="Персонаж"></section>
+
+    <section id="team" class="team" hidden aria-label="Команда">
+      <p id="team-selected" class="count">Выбрано: 0 из 4</p>
+      <div id="team-members" class="team-members"></div>
+      <p id="team-status" class="team-status" hidden>Команда заполнена</p>
+      <div id="team-summary" class="team-summary"></div>
+      <button id="team-clear" class="team-btn clear-btn" type="button">Очистить команду</button>
+    </section>
   </main>
 
   <footer class="footer">

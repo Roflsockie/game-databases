@@ -115,23 +115,40 @@ body {
 }
 
 .card {
-  display: block;
-  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   padding: 14px 16px;
-  text-align: left;
-  color: var(--text);
-  font: inherit;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 14px;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  background: var(--panel-2);
+}
+
+.card-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  color: var(--text);
+  font: inherit;
+  background: none;
+  border: none;
   cursor: pointer;
 }
 
-.card:hover,
-.card:focus-visible {
-  border-color: var(--accent);
-  background: var(--panel-2);
-  outline: none;
+.card-open:hover .card-name {
+  color: var(--accent);
+}
+
+.card-open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
 .card-top {
@@ -259,6 +276,115 @@ body {
   color: #d3d8e8;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.tab.is-active {
+  color: var(--text);
+  font-weight: 700;
+  border-color: var(--accent);
+  background: var(--panel-2);
+}
+
+.team-btn {
+  align-self: flex-start;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.team-btn:hover,
+.team-btn:focus-visible {
+  background: #2c3350;
+  outline: none;
+}
+
+.team-btn.in-team {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.team-btn:disabled {
+  opacity: 0.4;
+  border-color: var(--border);
+  cursor: not-allowed;
+}
+
+.team-full {
+  margin: 0 0 12px;
+  color: var(--gold);
+  font-size: 0.92rem;
+}
+
+.detail .team-btn {
+  margin-bottom: 14px;
+}
+
+.detail .team-full {
+  margin: 0 0 14px;
+}
+
+.team-members {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.member-info {
+  min-width: 0;
+}
+
+.team-status {
+  margin: 0 0 14px;
+  color: var(--gold);
+  font-size: 0.95rem;
+}
+
+.team-summary {
+  margin-bottom: 16px;
+}
+
+.summary-line {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+}
+
+.clear-btn {
+  margin-top: 4px;
 }
 
 .footer {
