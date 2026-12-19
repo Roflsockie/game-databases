@@ -3,77 +3,123 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Silver Palace · База</title>
+  <title>Silver Palace · База знаний</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="header">
-    <h1 class="site-title">Silver Palace · База</h1>
-    <nav class="tabs" aria-label="Разделы">
-      <button id="tab-characters" class="tab is-active" type="button">Персонажи</button>
-      <button id="tab-team" class="tab" type="button">Команда (0)</button>
-    </nav>
-    <label class="visually-hidden" for="search">Поиск по имени</label>
-    <input id="search" class="search" type="search" placeholder="Поиск по имени" autocomplete="off">
-  </header>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-title">Silver Palace</div>
+        <div class="brand-sub">База знаний</div>
+      </div>
 
-  <main class="main">
-    <div id="browser">
-      <section id="filters" class="filters" aria-label="Фильтры">
-        <label class="filter">
-          <span>Редкость</span>
-          <select id="filter-rarity">
-            <option value="all">Все</option>
-            <option value="5">5★</option>
-            <option value="4">4★</option>
-          </select>
-        </label>
-        <label class="filter">
-          <span>Элемент</span>
-          <select id="filter-element">
-            <option value="all">Все</option>
-          </select>
-        </label>
-        <label class="filter">
-          <span>Роль</span>
-          <select id="filter-role">
-            <option value="all">Все</option>
-          </select>
-        </label>
+      <nav class="nav" aria-label="Разделы">
+        <button id="tab-characters" class="nav-item is-active" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3.1 2.5-5.2 5.5-5.2s5.5 2.1 5.5 5.2"/><path d="M16.5 5.2a3 3 0 0 1 0 5.6"/><path d="M18 14.6c1.6.7 2.6 2.3 2.6 4.2"/></svg>
+          <span class="nav-text">Персонажи</span>
+        </button>
+        <button id="tab-teams" class="nav-item" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .9-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.4 9.9 9.4 9Z"/></svg>
+          <span class="nav-text">Команды</span>
+        </button>
+        <button id="tab-reference" class="nav-item" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5A2 2 0 0 1 6.5 3.5H19v15H6.5a2 2 0 0 0-2 2Z"/><path d="M4.5 5.5v15"/><path d="M8 7.5h7"/><path d="M8 11h7"/></svg>
+          <span class="nav-text">Справочник</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div id="sidebar-roster" class="sidebar-roster">Мой ростер: 0</div>
+        <div class="sidebar-note">Данные Red Rose Files</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <label class="visually-hidden" for="search">Поиск по имени</label>
+        <input id="search" class="search" type="search" placeholder="Поиск по имени" autocomplete="off">
+        <button id="filters-toggle" class="pill-btn" type="button" aria-expanded="true">Фильтры</button>
+        <span id="roster-badge" class="roster-badge">Ростер: 0</span>
+      </div>
+
+      <section id="view-characters" class="view">
+        <section id="filters" class="filters panel" aria-label="Фильтры">
+          <label class="filter">
+            <span>Редкость</span>
+            <select id="filter-rarity">
+              <option value="all">Все</option>
+              <option value="5">5★</option>
+              <option value="4">4★</option>
+            </select>
+          </label>
+          <label class="filter">
+            <span>Элемент</span>
+            <select id="filter-element">
+              <option value="all">Все</option>
+            </select>
+          </label>
+          <label class="filter">
+            <span>Роль</span>
+            <select id="filter-role">
+              <option value="all">Все</option>
+            </select>
+          </label>
+        </section>
+
+        <p id="count" class="count">Найдено: 0</p>
+        <div id="list" class="grid cards"></div>
       </section>
 
-      <p id="count" class="count">Найдено: 0</p>
-      <p id="team-full" class="team-full" hidden>В команде уже 4 персонажа</p>
-      <section id="list" class="list" aria-label="Персонажи"></section>
-    </div>
+      <section id="detail" class="view detail" hidden aria-label="Персонаж"></section>
 
-    <section id="detail" class="detail" hidden aria-label="Персонаж"></section>
+      <section id="view-teams" class="view" hidden>
+        <section class="panel pick-panel">
+          <h2 class="panel-title">Подбор под ростер</h2>
+          <p id="roster-count" class="count">В ростере: 0</p>
+          <p id="roster-empty" class="muted">Отметь своих персонажей кнопкой «У меня есть» на вкладке «Персонажи».</p>
+          <button id="pick-team" class="btn primary" type="button">Подобрать команду</button>
+          <p id="pick-note" class="note" hidden>Отметь больше персонажей</p>
+          <div id="pick-result" class="pick-result" hidden></div>
+        </section>
 
-    <section id="team" class="team" hidden aria-label="Команда">
-      <p id="team-selected" class="count">Выбрано: 0 из 4</p>
-      <div id="team-members" class="team-members"></div>
-      <p id="team-status" class="team-status" hidden>Команда заполнена</p>
-      <div id="team-summary" class="team-summary"></div>
-      <button id="team-clear" class="team-btn clear-btn" type="button">Очистить команду</button>
+        <section class="panel">
+          <h2 class="panel-title">Моя команда</h2>
+          <div id="team-slots" class="slots"></div>
+          <p id="team-status" class="note" hidden>В команде 4 персонажа</p>
+          <div id="team-summary" class="team-summary"></div>
+          <button id="team-clear" class="btn" type="button">Очистить</button>
+        </section>
 
-      <section id="roster-pick" class="roster-pick" aria-label="Подбор по твоему ростеру">
-        <h2 class="section-title">Подбор по твоему ростеру</h2>
-        <p id="roster-count" class="count">В ростере: 0 персонажей</p>
-        <p id="roster-empty" class="roster-empty">Отметь своих персонажей кнопкой «У меня есть» на вкладке «Персонажи».</p>
-        <button id="pick-team" class="team-btn pick-btn" type="button">Подобрать команду</button>
-        <p id="pick-note" class="pick-note" hidden>В ростере мало персонажей, добавь ещё</p>
-        <div id="pick-members" class="team-members pick-members" hidden></div>
-        <button id="pick-apply" class="team-btn pick-apply" type="button" hidden>Поставить в команду</button>
-        <p class="source-line">Роли: основной урон, оглушение, поддержка, защита. Источник: cybersport.metaratings.ru</p>
+        <h2 class="section-title">Готовые команды</h2>
+        <div id="teams-list" class="grid teams-grid"></div>
       </section>
-    </section>
-  </main>
 
-  <footer class="footer">
-    Данные: Red Rose Files (redrose.wiki), лицензия GPL-3.0. Русские имена: donatmania.com
-  </footer>
+      <section id="view-reference" class="view" hidden>
+        <section class="panel">
+          <h2 class="panel-title">Стихии</h2>
+          <div id="ref-elements" class="grid ref-grid"></div>
+          <p id="ref-elements-source" class="source-line"></p>
+        </section>
+        <section class="panel">
+          <h2 class="panel-title">Роли</h2>
+          <div id="ref-roles" class="grid ref-grid"></div>
+          <p id="ref-roles-source" class="source-line"></p>
+        </section>
+        <section class="panel">
+          <h2 class="panel-title">Роли в отряде</h2>
+          <div id="ref-team-roles" class="grid ref-grid"></div>
+          <p id="ref-team-roles-source" class="source-line"></p>
+        </section>
+      </section>
+
+      <footer class="footer">Данные: Red Rose Files (redrose.wiki), лицензия GPL-3.0. Русские имена: donatmania.com</footer>
+    </main>
+  </div>
 
   <script src="data/silver-palace.js"></script>
+  <script src="data/teams.js"></script>
+  <script src="data/reference.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

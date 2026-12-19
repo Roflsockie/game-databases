@@ -5,43 +5,60 @@
     ? window.SILVER_PALACE_CHARACTERS
     : [];
 
+  var teams = Array.isArray(window.SILVER_PALACE_TEAMS)
+    ? window.SILVER_PALACE_TEAMS
+    : [];
+
+  var reference = (window.SILVER_PALACE_REFERENCE && typeof window.SILVER_PALACE_REFERENCE === 'object')
+    ? window.SILVER_PALACE_REFERENCE
+    : { elements: [], roles: [], team_roles: [] };
+
   var TEAM_KEY = 'sp-team';
   var OWNED_KEY = 'sp-owned';
   var TEAM_SIZE = 4;
 
-  // Role groups for the roster picker. Source: cybersport.metaratings.ru guide
-  // "Персонажи Silver Palace: кого выбрать и лучшие стартовые команды".
-  var ROLE_GROUPS = [
-    { key: 'damage', ids: [1001, 1002, 1501, 1503, 1008] },
-    { key: 'stun', ids: [1004, 1006, 1009] },
-    { key: 'support', ids: [1005, 1007, 1504, 1505, 1016] },
-    { key: 'defense', ids: [1003, 1502] }
+  // Team role groups. Source: cybersport.metaratings.ru guide.
+  var TEAM_ROLE_GROUPS = [
+    { name: 'Основной урон', ids: [1001, 1002, 1501, 1503, 1008] },
+    { name: 'Оглушение', ids: [1004, 1006, 1009] },
+    { name: 'Поддержка', ids: [1005, 1007, 1504, 1505, 1016] },
+    { name: 'Защита', ids: [1003, 1502] }
   ];
 
   var els = {
     search: document.getElementById('search'),
+    filtersToggle: document.getElementById('filters-toggle'),
+    filters: document.getElementById('filters'),
     rarity: document.getElementById('filter-rarity'),
     element: document.getElementById('filter-element'),
     role: document.getElementById('filter-role'),
     count: document.getElementById('count'),
     list: document.getElementById('list'),
-    browser: document.getElementById('browser'),
     detail: document.getElementById('detail'),
-    teamFull: document.getElementById('team-full'),
+    viewCharacters: document.getElementById('view-characters'),
+    viewTeams: document.getElementById('view-teams'),
+    viewReference: document.getElementById('view-reference'),
     tabCharacters: document.getElementById('tab-characters'),
-    tabTeam: document.getElementById('tab-team'),
-    team: document.getElementById('team'),
-    teamSelected: document.getElementById('team-selected'),
-    teamMembers: document.getElementById('team-members'),
-    teamStatus: document.getElementById('team-status'),
-    teamSummary: document.getElementById('team-summary'),
-    teamClear: document.getElementById('team-clear'),
+    tabTeams: document.getElementById('tab-teams'),
+    tabReference: document.getElementById('tab-reference'),
+    sidebarRoster: document.getElementById('sidebar-roster'),
+    rosterBadge: document.getElementById('roster-badge'),
     rosterCount: document.getElementById('roster-count'),
     rosterEmpty: document.getElementById('roster-empty'),
     pickTeam: document.getElementById('pick-team'),
     pickNote: document.getElementById('pick-note'),
-    pickMembers: document.getElementById('pick-members'),
-    pickApply: document.getElementById('pick-apply')
+    pickResult: document.getElementById('pick-result'),
+    teamSlots: document.getElementById('team-slots'),
+    teamStatus: document.getElementById('team-status'),
+    teamSummary: document.getElementById('team-summary'),
+    teamClear: document.getElementById('team-clear'),
+    teamsList: document.getElementById('teams-list'),
+    refElements: document.getElementById('ref-elements'),
+    refElementsSource: document.getElementById('ref-elements-source'),
+    refRoles: document.getElementById('ref-roles'),
+    refRolesSource: document.getElementById('ref-roles-source'),
+    refTeamRoles: document.getElementById('ref-team-roles'),
+    refTeamRolesSource: document.getElementById('ref-team-roles-source')
   };
 
   var state = {
@@ -55,7 +72,7 @@
   var currentDetail = null;
   var team = loadTeam();
   var owned = loadOwned();
-  var suggestion = [];
+  var suggestion = null;
 
   function stars(rarity) {
     return rarity ? rarity + '★' : '';
@@ -72,28 +89,6 @@
     return node;
   }
 
-  function uniqueValues(key) {
-    var seen = {};
-    var out = [];
-    characters.forEach(function (c) {
-      var v = c[key];
-      if (v && !seen[v]) {
-        seen[v] = true;
-        out.push(v);
-      }
-    });
-    return out;
-  }
-
-  function fillSelect(select, values) {
-    values.forEach(function (v) {
-      var opt = document.createElement('option');
-      opt.value = v;
-      opt.textContent = v;
-      select.appendChild(opt);
-    });
-  }
-
   function findCharacter(id) {
     for (var i = 0; i < characters.length; i++) {
       if (String(characters[i].id) === String(id)) {
@@ -102,6 +97,17 @@
     }
     return null;
   }
+
+  function roleName(id) {
+    for (var i = 0; i < TEAM_ROLE_GROUPS.length; i++) {
+      if (TEAM_ROLE_GROUPS[i].ids.indexOf(id) !== -1) {
+        return TEAM_ROLE_GROUPS[i].name;
+      }
+    }
+    return '';
+  }
+
+  /* Storage */
 
   function loadIds(key) {
     var raw = null;
@@ -144,10 +150,6 @@
     return out;
   }
 
-  function saveTeam() {
-    saveIds(TEAM_KEY, team);
-  }
-
   function loadOwned() {
     var out = [];
     loadIds(OWNED_KEY).forEach(function (id) {
@@ -157,6 +159,10 @@
       }
     });
     return out;
+  }
+
+  function saveTeam() {
+    saveIds(TEAM_KEY, team);
   }
 
   function saveOwned() {
@@ -176,8 +182,8 @@
       owned.push(id);
     }
     saveOwned();
-    suggestion = [];
-    refreshTeamUi();
+    suggestion = null;
+    refreshAll();
   }
 
   function inTeam(id) {
@@ -188,13 +194,13 @@
     return team.length >= TEAM_SIZE;
   }
 
-  function addToTeam(c) {
-    if (inTeam(c.id) || teamIsFull()) {
+  function addToTeam(id) {
+    if (inTeam(id) || teamIsFull() || !findCharacter(id)) {
       return;
     }
-    team.push(c.id);
+    team.push(id);
     saveTeam();
-    refreshTeamUi();
+    refreshAll();
   }
 
   function removeFromTeam(id) {
@@ -202,14 +208,26 @@
       return x !== id;
     });
     saveTeam();
-    refreshTeamUi();
+    refreshAll();
+  }
+
+  function setTeam(ids) {
+    var out = [];
+    ids.forEach(function (id) {
+      if (findCharacter(id) && out.indexOf(id) === -1 && out.length < TEAM_SIZE) {
+        out.push(id);
+      }
+    });
+    team = out;
+    saveTeam();
+    refreshAll();
   }
 
   function clearTeam() {
-    team = [];
-    saveTeam();
-    refreshTeamUi();
+    setTeam([]);
   }
+
+  /* Small builders */
 
   function portrait(c, className) {
     var img = el('img', className);
@@ -221,11 +239,11 @@
     return img;
   }
 
-  function ownedButton(c) {
+  function ownedButton(c, className) {
     var ownedNow = isOwned(c.id);
     var btn = el(
       'button',
-      'owned-btn' + (ownedNow ? ' is-owned' : ''),
+      'btn ' + (className || '') + (ownedNow ? ' is-owned' : ''),
       ownedNow ? 'У меня есть' : 'У меня нет'
     );
     btn.type = 'button';
@@ -236,20 +254,121 @@
     return btn;
   }
 
-  function teamButton(c) {
+  function teamButton(c, className) {
     var inTeamNow = inTeam(c.id);
-    var label = inTeamNow ? '− Из команды' : '+ В команду';
-    var btn = el('button', 'team-btn' + (inTeamNow ? ' in-team' : ''), label);
+    var btn = el('button', 'btn ' + (className || '') + (inTeamNow ? 'in-team' : ''), inTeamNow ? '✓ В команде' : 'В команду');
     btn.type = 'button';
     btn.disabled = !inTeamNow && teamIsFull();
     btn.addEventListener('click', function () {
       if (inTeam(c.id)) {
         removeFromTeam(c.id);
       } else {
-        addToTeam(c);
+        addToTeam(c.id);
       }
     });
     return btn;
+  }
+
+  /* Team helpers */
+
+  function slotList(t) {
+    var slots = [];
+    slots.push(Array.isArray(t.lead_ids) ? t.lead_ids.slice() : []);
+    (Array.isArray(t.member_ids) ? t.member_ids : []).forEach(function (id) {
+      slots.push([id]);
+    });
+    return slots;
+  }
+
+  function resolveLead(ids) {
+    if (!Array.isArray(ids) || ids.length === 0) {
+      return null;
+    }
+    if (ids.length === 1) {
+      return ids[0];
+    }
+    if (isOwned(ids[0])) {
+      return ids[0];
+    }
+    if (isOwned(ids[1])) {
+      return ids[1];
+    }
+    return ids[0];
+  }
+
+  function resolveTeamIds(t) {
+    var ids = [];
+    var lead = resolveLead(t.lead_ids);
+    if (lead !== null) {
+      ids.push(lead);
+    }
+    (Array.isArray(t.member_ids) ? t.member_ids : []).forEach(function (id) {
+      ids.push(id);
+    });
+    return ids;
+  }
+
+  function teamMatch(t) {
+    var matched = 0;
+    var missing = [];
+    slotList(t).forEach(function (slot) {
+      var hit = false;
+      for (var i = 0; i < slot.length; i++) {
+        if (isOwned(slot[i])) {
+          hit = true;
+          break;
+        }
+      }
+      if (hit) {
+        matched += 1;
+      } else if (slot.length) {
+        var c = findCharacter(slot[0]);
+        if (c) {
+          missing.push(c.name_ru || '');
+        }
+      }
+    });
+    return { matched: matched, missing: missing };
+  }
+
+  function bestTeam() {
+    if (!teams.length || owned.length === 0) {
+      return null;
+    }
+    var best = null;
+    var bestScore = -1;
+    teams.forEach(function (t) {
+      var score = teamMatch(t).matched;
+      if (score > bestScore) {
+        bestScore = score;
+        best = t;
+      }
+    });
+    return best;
+  }
+
+  /* Characters tab */
+
+  function uniqueValues(key) {
+    var seen = {};
+    var out = [];
+    characters.forEach(function (c) {
+      var v = c[key];
+      if (v && !seen[v]) {
+        seen[v] = true;
+        out.push(v);
+      }
+    });
+    return out;
+  }
+
+  function fillSelect(select, values) {
+    values.forEach(function (v) {
+      var opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = v;
+      select.appendChild(opt);
+    });
   }
 
   function matches(c) {
@@ -293,11 +412,9 @@
     top.appendChild(name);
     top.appendChild(el('span', 'stars', stars(c.rarity)));
     info.appendChild(top);
-
     info.appendChild(
       el('div', 'card-meta', [c.element_ru, c.identity_ru].filter(Boolean).join(' · '))
     );
-
     var skillList = Array.isArray(c.skills_ru) ? c.skills_ru : [];
     info.appendChild(el('div', 'card-skills', 'Навыков: ' + skillList.length));
     main.appendChild(info);
@@ -331,10 +448,12 @@
     });
   }
 
-  function renderDetail(c, scroll) {
+  /* Detail */
+
+  function renderDetail(c) {
     els.detail.textContent = '';
 
-    var back = el('button', 'back', '← Назад к списку');
+    var back = el('button', 'btn back', '← Назад к списку');
     back.type = 'button';
     back.addEventListener('click', closeDetail);
     els.detail.appendChild(back);
@@ -343,7 +462,9 @@
     top.appendChild(portrait(c, 'detail-portrait'));
     var info = el('div', 'detail-info');
     info.appendChild(el('h2', 'detail-name', c.name_ru || ''));
-    info.appendChild(el('p', 'detail-en', 'EN: ' + (c.name_en || '')));
+    if (c.name_en) {
+      info.appendChild(el('p', 'detail-en', 'EN: ' + c.name_en));
+    }
     info.appendChild(
       el(
         'div',
@@ -351,6 +472,11 @@
         [stars(c.rarity), c.element_ru, c.identity_ru].filter(Boolean).join(' · ')
       )
     );
+    if (c.battle_style_ru) {
+      info.appendChild(el('div', 'detail-meta', 'Стиль боя: ' + c.battle_style_ru));
+    }
+    var skillList = Array.isArray(c.skills_ru) ? c.skills_ru : [];
+    info.appendChild(el('div', 'detail-meta', 'Навыков: ' + skillList.length));
     top.appendChild(info);
     els.detail.appendChild(top);
 
@@ -359,7 +485,7 @@
     actions.appendChild(teamButton(c));
     els.detail.appendChild(actions);
     if (teamIsFull() && !inTeam(c.id)) {
-      els.detail.appendChild(el('p', 'team-full', 'В команде уже 4 персонажа'));
+      els.detail.appendChild(el('p', 'note', 'В команде уже 4 персонажа'));
     }
 
     var priorityBlock = el('section', 'block');
@@ -370,15 +496,32 @@
     }
     els.detail.appendChild(priorityBlock);
 
+    var related = teams.filter(function (t) {
+      var ids = resolveTeamIds(t);
+      return ids.indexOf(c.id) !== -1;
+    });
+    if (related.length) {
+      var teamBlock = el('section', 'block');
+      teamBlock.appendChild(el('h3', 'block-title', 'Команды с этим персонажем'));
+      var chips = el('div', 'detail-teams');
+      related.forEach(function (t) {
+        chips.appendChild(el('span', 'team-chip', t.name_ru || t.id));
+      });
+      teamBlock.appendChild(chips);
+      els.detail.appendChild(teamBlock);
+    }
+
     var skillsBlock = el('section', 'block');
     skillsBlock.appendChild(el('h3', 'block-title', 'Навыки'));
     var skillsBox = el('div', 'skills');
-    var skills = Array.isArray(c.skills_ru) ? c.skills_ru : [];
-    if (skills.length === 0) {
+    if (skillList.length === 0) {
       skillsBox.appendChild(el('p', 'priority-note', 'Нет данных о навыках.'));
     }
-    skills.forEach(function (s) {
+    skillList.forEach(function (s) {
       var item = el('article', 'skill');
+      if (s.name_en) {
+        item.appendChild(el('h4', 'skill-name', s.name_en));
+      }
       item.appendChild(el('h4', 'skill-kind', s.kind_ru || ''));
       var desc = typeof s.description_ru === 'string' ? s.description_ru : '';
       desc.split(/\r?\n/).forEach(function (line) {
@@ -391,26 +534,56 @@
     });
     skillsBlock.appendChild(skillsBox);
     els.detail.appendChild(skillsBlock);
-
-    if (scroll) {
-      window.scrollTo(0, 0);
-    }
   }
 
   function openDetail(c) {
     currentDetail = c;
-    renderDetail(c, true);
-    els.browser.hidden = true;
+    renderDetail(c);
+    els.viewCharacters.hidden = true;
+    els.viewTeams.hidden = true;
+    els.viewReference.hidden = true;
     els.detail.hidden = false;
+    window.scrollTo(0, 0);
   }
 
   function closeDetail() {
     currentDetail = null;
     els.detail.hidden = true;
     if (activeTab === 'characters') {
-      els.browser.hidden = false;
+      els.viewCharacters.hidden = false;
       renderList();
     }
+  }
+
+  /* Manual team */
+
+  function slotNode(id) {
+    var slot = el('div', 'slot');
+    var c = id === null ? null : findCharacter(id);
+
+    if (!c) {
+      slot.appendChild(el('span', 'slot-empty', 'Свободное место'));
+      return slot;
+    }
+
+    slot.classList.add('is-filled');
+    slot.appendChild(portrait(c, 'slot-portrait'));
+    var info = el('div', 'slot-info');
+    info.appendChild(el('div', 'slot-name', c.name_ru || ''));
+    var role = roleName(c.id);
+    if (role) {
+      info.appendChild(el('div', 'slot-role', role));
+    }
+    slot.appendChild(info);
+
+    var btn = el('button', 'icon-btn', '×');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Убрать из команды');
+    btn.addEventListener('click', function () {
+      removeFromTeam(c.id);
+    });
+    slot.appendChild(btn);
+    return slot;
   }
 
   function summaryText(key) {
@@ -433,144 +606,257 @@
     }).join(', ');
   }
 
-  function memberRow(c, buttonLabel, onClick) {
-    var row = el('article', 'member');
-    var main = el('div', 'member-main');
-    main.appendChild(portrait(c, 'member-portrait'));
-
-    var info = el('div', 'member-info');
-    var top = el('div', 'card-top');
-    top.appendChild(el('span', 'card-name', c.name_ru || ''));
-    top.appendChild(el('span', 'stars', stars(c.rarity)));
-    info.appendChild(top);
-    info.appendChild(
-      el('div', 'card-meta', [c.element_ru, c.identity_ru].filter(Boolean).join(' · '))
-    );
-    main.appendChild(info);
-    row.appendChild(main);
-
-    if (buttonLabel) {
-      var btn = el('button', 'team-btn', buttonLabel);
-      btn.type = 'button';
-      btn.addEventListener('click', onClick);
-      row.appendChild(btn);
+  function renderTeam() {
+    els.teamSlots.textContent = '';
+    for (var i = 0; i < TEAM_SIZE; i++) {
+      els.teamSlots.appendChild(slotNode(typeof team[i] === 'number' ? team[i] : null));
     }
-    return row;
+
+    els.teamClear.disabled = team.length === 0;
+    els.teamStatus.hidden = !teamIsFull();
+
+    els.teamSummary.textContent = '';
+    if (team.length) {
+      els.teamSummary.appendChild(el('p', 'summary-line', 'Элементы: ' + summaryText('element_ru')));
+      els.teamSummary.appendChild(el('p', 'summary-line', 'Роли: ' + summaryText('identity_ru')));
+    } else {
+      els.teamSummary.appendChild(el('p', 'summary-line', 'Команда пуста.'));
+    }
   }
 
-  function buildSuggestion() {
-    var picked = [];
+  function memberBadge(c) {
+    var box = el('div', 'team-member');
+    box.appendChild(portrait(c, ''));
+    box.appendChild(el('div', 'team-member-name', c.name_ru || ''));
+    var role = roleName(c.id);
+    if (role) {
+      box.appendChild(el('div', 'team-member-role', role));
+    }
+    return box;
+  }
 
-    ROLE_GROUPS.forEach(function (group) {
-      for (var i = 0; i < group.ids.length; i++) {
-        var id = group.ids[i];
-        if (isOwned(id) && picked.indexOf(id) === -1) {
-          picked.push(id);
-          break;
-        }
+  function memberBox(ids) {
+    var box = el('div', 'team-members');
+    ids.forEach(function (id) {
+      var c = findCharacter(id);
+      if (c) {
+        box.appendChild(memberBadge(c));
       }
     });
+    return box;
+  }
 
-    characters.forEach(function (c) {
-      if (picked.length < TEAM_SIZE && isOwned(c.id) && picked.indexOf(c.id) === -1) {
-        picked.push(c.id);
-      }
-    });
-
-    return picked.slice(0, TEAM_SIZE);
+  function detailLine(label, value) {
+    var p = el('p', 'detail-line');
+    p.appendChild(el('b', null, label + ': '));
+    p.appendChild(document.createTextNode(value));
+    return p;
   }
 
   function renderPick() {
-    els.rosterCount.textContent = 'В ростере: ' + owned.length + ' персонажей';
-    var isEmpty = owned.length === 0;
-    els.rosterEmpty.hidden = !isEmpty;
-    els.pickTeam.disabled = isEmpty;
+    els.rosterCount.textContent = 'В ростере: ' + owned.length;
+    els.rosterEmpty.hidden = owned.length !== 0;
+    els.pickTeam.disabled = owned.length === 0;
 
-    if (isEmpty) {
-      suggestion = [];
+    els.pickResult.textContent = '';
+    els.pickResult.hidden = true;
+    els.pickNote.hidden = true;
+
+    if (suggestion === null) {
+      return;
     }
 
-    els.pickMembers.textContent = '';
-    var pickedChars = [];
-    suggestion.forEach(function (id) {
+    var match = teamMatch(suggestion);
+    var ids = resolveTeamIds(suggestion);
+
+    var head = el('h3', 'pick-team-name', suggestion.name_ru || suggestion.id);
+    els.pickResult.appendChild(head);
+
+    var members = el('div', 'team-members');
+    ids.forEach(function (id) {
       var c = findCharacter(id);
       if (c) {
-        pickedChars.push(c);
+        members.appendChild(memberBadge(c));
       }
     });
+    els.pickResult.appendChild(members);
 
-    els.pickMembers.hidden = pickedChars.length === 0;
-    els.pickApply.hidden = pickedChars.length === 0;
-    els.pickNote.hidden = isEmpty || pickedChars.length === 0 || owned.length >= TEAM_SIZE;
+    var facts = el('div', 'pick-team-details');
+    facts.appendChild(detailLine('Стихии', suggestion.element_ru || '—'));
+    facts.appendChild(detailLine('Урон', suggestion.damage_ru || '—'));
+    facts.appendChild(detailLine('Куда', suggestion.best_ru || '—'));
+    facts.appendChild(
+      detailLine(
+        'Совпало',
+        match.matched + ' из ' + TEAM_SIZE + (match.missing.length ? '' : ' (все в ростере)')
+      )
+    );
+    if (match.missing.length) {
+      facts.appendChild(detailLine('Не хватает', match.missing.join(', ')));
+    }
+    var apply = el('button', 'btn primary', 'Поставить в команду');
+    apply.type = 'button';
+    apply.addEventListener('click', function () {
+      setTeam(ids);
+    });
+    facts.appendChild(apply);
+    els.pickResult.appendChild(facts);
 
-    pickedChars.forEach(function (c) {
-      els.pickMembers.appendChild(memberRow(c, null, null));
+    els.pickResult.hidden = false;
+    els.pickNote.hidden = owned.length >= TEAM_SIZE;
+  }
+
+  /* Ready teams list */
+
+  function renderTeams() {
+    els.teamsList.textContent = '';
+
+    if (!teams.length) {
+      els.teamsList.appendChild(el('p', 'empty', 'Нет команд.'));
+      return;
+    }
+
+    teams.forEach(function (t) {
+      var card = el('article', 'team-card');
+      card.appendChild(el('h3', 'team-card-name', t.name_ru || t.id));
+
+      var ids = resolveTeamIds(t);
+      card.appendChild(memberBox(ids));
+
+      var facts = el('div', 'team-facts');
+      if (t.element_ru) {
+        facts.appendChild(el('p', null, 'Стихии: ' + t.element_ru));
+      }
+      if (t.damage_ru) {
+        facts.appendChild(el('p', null, 'Урон: ' + t.damage_ru));
+      }
+      if (t.best_ru) {
+        facts.appendChild(el('p', null, 'Куда: ' + t.best_ru));
+      }
+      if (t.source) {
+        facts.appendChild(el('p', null, 'Источник: ' + t.source));
+      }
+      card.appendChild(facts);
+
+      var foot = el('div', 'team-card-foot');
+      foot.appendChild(
+        el('span', 'team-match', teamMatch(t).matched + ' из ' + TEAM_SIZE + ' в ростере')
+      );
+      var btn = el('button', 'btn', 'В команду');
+      btn.type = 'button';
+      btn.addEventListener('click', function () {
+        setTeam(ids);
+      });
+      foot.appendChild(btn);
+      card.appendChild(foot);
+
+      els.teamsList.appendChild(card);
     });
   }
 
-  function renderTeam() {
-    els.tabTeam.textContent = 'Команда (' + team.length + ')';
-    els.teamSelected.textContent = 'Выбрано: ' + team.length + ' из ' + TEAM_SIZE;
-    els.teamClear.disabled = team.length === 0;
-    els.teamMembers.textContent = '';
-    els.teamSummary.textContent = '';
+  /* Reference */
 
-    if (team.length === 0) {
-      els.teamMembers.appendChild(
-        el('p', 'empty', 'Команда пуста. Добавь персонажей на вкладке «Персонажи».')
-      );
-    } else {
-      team.forEach(function (id) {
-        var c = findCharacter(id);
-        if (!c) {
-          return;
-        }
-        els.teamMembers.appendChild(
-          memberRow(c, 'Убрать', function () {
-            removeFromTeam(c.id);
-          })
-        );
-      });
-
-      els.teamSummary.appendChild(el('p', 'summary-line', 'Элементы: ' + summaryText('element_ru')));
-      els.teamSummary.appendChild(el('p', 'summary-line', 'Роли: ' + summaryText('identity_ru')));
+  function refCard(item, fitText) {
+    var card = el('article', 'ref-card');
+    card.appendChild(el('h3', 'ref-name', item.name_ru || ''));
+    card.appendChild(el('p', 'ref-desc', item.description_ru || ''));
+    if (fitText) {
+      card.appendChild(el('p', 'ref-fit', fitText));
     }
-
-    els.teamStatus.hidden = !teamIsFull();
-    els.teamFull.hidden = !teamIsFull();
-    renderPick();
+    return card;
   }
 
-  function refreshTeamUi() {
-    renderList();
-    if (currentDetail) {
-      renderDetail(currentDetail, false);
-    }
-    renderTeam();
+  function renderReference() {
+    var elements = Array.isArray(reference.elements) ? reference.elements : [];
+    var roles = Array.isArray(reference.roles) ? reference.roles : [];
+    var teamRoles = Array.isArray(reference.team_roles) ? reference.team_roles : [];
+
+    els.refElements.textContent = '';
+    elements.forEach(function (item) {
+      els.refElements.appendChild(refCard(item, null));
+    });
+    els.refElementsSource.textContent = reference.elements_source
+      ? 'Источник: ' + reference.elements_source
+      : '';
+
+    els.refRoles.textContent = '';
+    roles.forEach(function (item) {
+      els.refRoles.appendChild(refCard(item, null));
+    });
+    els.refRolesSource.textContent = reference.roles_source
+      ? 'Источник: ' + reference.roles_source
+      : '';
+
+    els.refTeamRoles.textContent = '';
+    teamRoles.forEach(function (item) {
+      var group = null;
+      for (var i = 0; i < TEAM_ROLE_GROUPS.length; i++) {
+        if (TEAM_ROLE_GROUPS[i].name === item.name_ru) {
+          group = TEAM_ROLE_GROUPS[i];
+          break;
+        }
+      }
+      var names = [];
+      if (group) {
+        group.ids.forEach(function (id) {
+          var c = findCharacter(id);
+          if (c && c.name_ru) {
+            names.push(c.name_ru);
+          }
+        });
+      }
+      els.refTeamRoles.appendChild(
+        refCard(item, names.length ? 'Подходят: ' + names.join(', ') : '')
+      );
+    });
+    els.refTeamRolesSource.textContent = reference.team_roles_source
+      ? 'Источник: ' + reference.team_roles_source
+      : '';
+  }
+
+  /* Tabs */
+
+  function renderBadges() {
+    els.sidebarRoster.textContent = 'Мой ростер: ' + owned.length;
+    els.rosterBadge.textContent = 'Ростер: ' + owned.length;
   }
 
   function setTab(tab) {
     activeTab = tab;
-    els.tabCharacters.classList.toggle('is-active', tab === 'characters');
-    els.tabTeam.classList.toggle('is-active', tab === 'team');
+    currentDetail = null;
+    els.detail.hidden = true;
+    els.viewCharacters.hidden = tab !== 'characters';
+    els.viewTeams.hidden = tab !== 'teams';
+    els.viewReference.hidden = tab !== 'reference';
 
-    if (tab === 'team') {
-      els.browser.hidden = true;
-      els.detail.hidden = true;
-      els.team.hidden = false;
+    els.tabCharacters.classList.toggle('is-active', tab === 'characters');
+    els.tabTeams.classList.toggle('is-active', tab === 'teams');
+    els.tabReference.classList.toggle('is-active', tab === 'reference');
+
+    els.filtersToggle.hidden = tab !== 'characters';
+    els.filters.hidden = tab !== 'characters';
+
+    if (tab === 'characters') {
+      renderList();
+    } else if (tab === 'teams') {
       renderTeam();
+      renderTeams();
+      renderPick();
     } else {
-      els.team.hidden = true;
-      if (currentDetail) {
-        els.browser.hidden = true;
-        els.detail.hidden = false;
-      } else {
-        els.detail.hidden = true;
-        els.browser.hidden = false;
-        renderList();
-      }
+      renderReference();
     }
     window.scrollTo(0, 0);
+  }
+
+  function refreshAll() {
+    renderBadges();
+    renderList();
+    renderTeam();
+    renderTeams();
+    renderPick();
+    if (currentDetail) {
+      renderDetail(currentDetail);
+    }
   }
 
   function init() {
@@ -579,7 +865,11 @@
 
     els.search.addEventListener('input', function () {
       state.query = els.search.value;
-      renderList();
+      if (activeTab !== 'characters') {
+        setTab('characters');
+      } else {
+        renderList();
+      }
     });
     els.rarity.addEventListener('change', function () {
       state.rarity = els.rarity.value;
@@ -594,29 +884,30 @@
       renderList();
     });
 
+    els.filtersToggle.addEventListener('click', function () {
+      var open = els.filters.hidden;
+      els.filters.hidden = !open;
+      els.filtersToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
     els.tabCharacters.addEventListener('click', function () {
       setTab('characters');
     });
-    els.tabTeam.addEventListener('click', function () {
-      setTab('team');
+    els.tabTeams.addEventListener('click', function () {
+      setTab('teams');
     });
+    els.tabReference.addEventListener('click', function () {
+      setTab('reference');
+    });
+
     els.teamClear.addEventListener('click', clearTeam);
 
     els.pickTeam.addEventListener('click', function () {
-      suggestion = buildSuggestion();
+      suggestion = bestTeam();
       renderPick();
     });
-    els.pickApply.addEventListener('click', function () {
-      if (suggestion.length === 0) {
-        return;
-      }
-      team = suggestion.slice(0, TEAM_SIZE);
-      saveTeam();
-      refreshTeamUi();
-    });
 
-    renderList();
-    renderTeam();
+    refreshAll();
     setTab('characters');
   }
 
