@@ -696,7 +696,7 @@
     }
 
     if (build.motive) {
-      var weapon = buildPart('Оружие');
+      var weapon = buildPart('Мотив');
       weapon.appendChild(el('p', 'priority-main', build.motive.best || ''));
       if (build.motive.best_note_ru) {
         weapon.appendChild(el('p', 'priority-note', build.motive.best_note_ru));
@@ -712,7 +712,7 @@
     }
 
     if (build.epiphany) {
-      var epiphany = buildPart('Эпифания');
+      var epiphany = buildPart('Озарение');
       epiphany.appendChild(el('p', 'priority-note', build.epiphany));
       box.appendChild(epiphany);
     }
