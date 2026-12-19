@@ -251,7 +251,7 @@ body {
 
 .filters {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 14px;
   padding: 12px 14px;
@@ -418,6 +418,12 @@ body {
   margin-top: 4px;
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+.card-style {
+  margin-top: 2px;
+  color: #d9d5df;
+  font-size: 0.8rem;
 }
 
 .card-skills {

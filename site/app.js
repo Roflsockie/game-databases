@@ -17,13 +17,16 @@
   var OWNED_KEY = 'sp-owned';
   var TEAM_SIZE = 4;
 
-  // Team role groups. Source: cybersport.metaratings.ru guide.
-  var TEAM_ROLE_GROUPS = [
-    { name: 'Основной урон', ids: [1001, 1002, 1501, 1503, 1008] },
-    { name: 'Оглушение', ids: [1004, 1006, 1009] },
-    { name: 'Поддержка', ids: [1005, 1007, 1504, 1505, 1016] },
-    { name: 'Защита', ids: [1003, 1502] }
-  ];
+  var combat = (window.SILVER_PALACE_COMBAT && typeof window.SILVER_PALACE_COMBAT === 'object')
+    ? window.SILVER_PALACE_COMBAT
+    : {};
+
+  // Styles in display order.
+  var COMBAT_STYLES = ['Урон навыками', 'Урон резонансом', 'Оглушение', 'Поддержка', 'Лечение'];
+
+  function combatOf(id) {
+    return combat[String(id)] || null;
+  }
 
   // Role icons. Files come from the game CDN, stored in the repo.
   var ROLE_ICONS = {
@@ -42,6 +45,7 @@
     rarity: document.getElementById('filter-rarity'),
     element: document.getElementById('filter-element'),
     role: document.getElementById('filter-role'),
+    style: document.getElementById('filter-style'),
     count: document.getElementById('count'),
     list: document.getElementById('list'),
     detail: document.getElementById('detail'),
@@ -75,7 +79,8 @@
     query: '',
     rarity: 'all',
     element: 'all',
-    role: 'all'
+    role: 'all',
+    style: 'all'
   };
 
   var activeTab = 'characters';
@@ -109,12 +114,21 @@
   }
 
   function roleName(id) {
-    for (var i = 0; i < TEAM_ROLE_GROUPS.length; i++) {
-      if (TEAM_ROLE_GROUPS[i].ids.indexOf(id) !== -1) {
-        return TEAM_ROLE_GROUPS[i].name;
-      }
+    var info = combatOf(id);
+    return info && info.team_role ? info.team_role : '';
+  }
+
+  function styleName(id) {
+    var info = combatOf(id);
+    return info && info.battle_style_ru ? info.battle_style_ru : '';
+  }
+
+  function damageName(id) {
+    var info = combatOf(id);
+    if (!info || !info.damage_type) {
+      return '';
     }
-    return '';
+    return info.damage_type === 'resonance' ? 'резонансом' : 'навыками';
   }
 
   /* Storage */
@@ -430,6 +444,9 @@
     if (state.role !== 'all' && c.identity_ru !== state.role) {
       return false;
     }
+    if (state.style !== 'all' && styleName(c.id) !== state.style) {
+      return false;
+    }
     return true;
   }
 
@@ -468,6 +485,10 @@
       meta.appendChild(document.createTextNode(part));
     });
     info.appendChild(meta);
+    var style = styleName(c.id);
+    if (style) {
+      info.appendChild(el('div', 'card-style', 'Стиль: ' + style));
+    }
     var skillList = Array.isArray(c.skills_ru) ? c.skills_ru : [];
     info.appendChild(el('div', 'card-skills', 'Навыков: ' + skillList.length));
     main.appendChild(info);
@@ -532,8 +553,13 @@
       meta.appendChild(document.createTextNode(part));
     });
     info.appendChild(meta);
-    if (c.battle_style_ru) {
-      info.appendChild(el('div', 'detail-meta', 'Стиль боя: ' + c.battle_style_ru));
+    var style = styleName(c.id) || c.battle_style_ru || '';
+    if (style) {
+      info.appendChild(el('div', 'detail-meta', 'Стиль боя: ' + style));
+    }
+    var damage = damageName(c.id);
+    if (damage) {
+      info.appendChild(el('div', 'detail-meta', 'Урон: ' + damage));
     }
     var skillList = Array.isArray(c.skills_ru) ? c.skills_ru : [];
     info.appendChild(el('div', 'detail-meta', 'Навыков: ' + skillList.length));
@@ -854,29 +880,21 @@
 
     els.refTeamRoles.textContent = '';
     teamRoles.forEach(function (item) {
-      var group = null;
-      for (var i = 0; i < TEAM_ROLE_GROUPS.length; i++) {
-        if (TEAM_ROLE_GROUPS[i].name === item.name_ru) {
-          group = TEAM_ROLE_GROUPS[i];
-          break;
-        }
-      }
       var names = [];
-      if (group) {
-        group.ids.forEach(function (id) {
-          var c = findCharacter(id);
-          if (c && c.name_ru) {
-            names.push(c.name_ru);
-          }
-        });
-      }
+      characters.forEach(function (c) {
+        var info = combatOf(c.id);
+        if (info && info.team_role === item.name_ru && c.name_ru) {
+          names.push(c.name_ru);
+        }
+      });
       els.refTeamRoles.appendChild(
         refCard(item, names.length ? 'Подходят: ' + names.join(', ') : '')
       );
     });
-    els.refTeamRolesSource.textContent = reference.team_roles_source
-      ? 'Источник: ' + reference.team_roles_source
-      : '';
+    els.refTeamRolesSource.textContent = [
+      reference.team_roles_note || '',
+      reference.team_roles_source ? 'Источник: ' + reference.team_roles_source : ''
+    ].filter(Boolean).join(' ');
   }
 
   /* Tabs */
@@ -927,6 +945,7 @@
   function init() {
     fillSelect(els.element, uniqueValues('element_ru'));
     fillSelect(els.role, uniqueValues('identity_ru'));
+    fillSelect(els.style, COMBAT_STYLES);
 
     var searchTimer = null;
     els.search.addEventListener('input', function () {
@@ -954,6 +973,10 @@
     });
     els.role.addEventListener('change', function () {
       state.role = els.role.value;
+      renderList();
+    });
+    els.style.addEventListener('change', function () {
+      state.style = els.style.value;
       renderList();
     });
 
