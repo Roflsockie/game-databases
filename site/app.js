@@ -25,6 +25,16 @@
     { name: 'Защита', ids: [1003, 1502] }
   ];
 
+  // Role icons. Files come from the game CDN, stored in the repo.
+  var ROLE_ICONS = {
+    'Герой': 'assets/roles/role-05.png',
+    'Страж': 'assets/roles/role-01.png',
+    'Свидетель': 'assets/roles/role-06.png',
+    'Отступник': 'assets/roles/role-04.png',
+    'Спаситель': 'assets/roles/role-02.png',
+    'Жертва': 'assets/roles/role-03.png'
+  };
+
   var els = {
     search: document.getElementById('search'),
     filtersToggle: document.getElementById('filters-toggle'),
@@ -229,14 +239,44 @@
 
   /* Small builders */
 
-  function portrait(c, className) {
+  function portrait(c, className, size) {
+    var px = size || 128;
     var img = el('img', className);
     img.src = typeof c.portrait === 'string' && c.portrait
       ? c.portrait
       : 'assets/portraits/' + c.id + '.png';
     img.alt = c.name_ru || '';
+    img.width = px;
+    img.height = px;
     img.loading = 'lazy';
+    img.decoding = 'async';
     return img;
+  }
+
+  function roleIcon(role, size) {
+    var src = ROLE_ICONS[role];
+    if (!src) {
+      return null;
+    }
+    var img = el('img', 'role-icon');
+    var px = size || 20;
+    img.src = src;
+    img.alt = '';
+    img.title = role;
+    img.width = px;
+    img.height = px;
+    img.decoding = 'async';
+    return img;
+  }
+
+  function roleLine(role, size, text, className) {
+    var node = el('div', className);
+    var icon = roleIcon(role, size);
+    if (icon) {
+      node.appendChild(icon);
+    }
+    node.appendChild(document.createTextNode(text));
+    return node;
   }
 
   function ownedButton(c, className) {
@@ -401,7 +441,7 @@
     open.type = 'button';
 
     var main = el('div', 'card-main');
-    main.appendChild(portrait(c, 'card-portrait'));
+    main.appendChild(portrait(c, 'card-portrait', 128));
 
     var info = el('div', 'card-info');
     var top = el('div', 'card-top');
@@ -412,9 +452,22 @@
     top.appendChild(name);
     top.appendChild(el('span', 'stars', stars(c.rarity)));
     info.appendChild(top);
-    info.appendChild(
-      el('div', 'card-meta', [c.element_ru, c.identity_ru].filter(Boolean).join(' · '))
-    );
+
+    var meta = el('div', 'card-meta');
+    var metaParts = [c.element_ru, c.identity_ru].filter(Boolean);
+    metaParts.forEach(function (part, i) {
+      if (i > 0) {
+        meta.appendChild(document.createTextNode('·'));
+      }
+      if (part === c.identity_ru) {
+        var icon = roleIcon(part, 20);
+        if (icon) {
+          meta.appendChild(icon);
+        }
+      }
+      meta.appendChild(document.createTextNode(part));
+    });
+    info.appendChild(meta);
     var skillList = Array.isArray(c.skills_ru) ? c.skills_ru : [];
     info.appendChild(el('div', 'card-skills', 'Навыков: ' + skillList.length));
     main.appendChild(info);
@@ -459,19 +512,26 @@
     els.detail.appendChild(back);
 
     var top = el('div', 'detail-top');
-    top.appendChild(portrait(c, 'detail-portrait'));
+    top.appendChild(portrait(c, 'detail-portrait', 168));
     var info = el('div', 'detail-info');
     info.appendChild(el('h2', 'detail-name', c.name_ru || ''));
     if (c.name_en) {
       info.appendChild(el('p', 'detail-en', 'EN: ' + c.name_en));
     }
-    info.appendChild(
-      el(
-        'div',
-        'detail-meta',
-        [stars(c.rarity), c.element_ru, c.identity_ru].filter(Boolean).join(' · ')
-      )
-    );
+    var meta = el('div', 'detail-meta');
+    [stars(c.rarity), c.element_ru, c.identity_ru].filter(Boolean).forEach(function (part, i) {
+      if (i > 0) {
+        meta.appendChild(document.createTextNode('·'));
+      }
+      if (part === c.identity_ru) {
+        var icon = roleIcon(part, 24);
+        if (icon) {
+          meta.appendChild(icon);
+        }
+      }
+      meta.appendChild(document.createTextNode(part));
+    });
+    info.appendChild(meta);
     if (c.battle_style_ru) {
       info.appendChild(el('div', 'detail-meta', 'Стиль боя: ' + c.battle_style_ru));
     }
@@ -572,10 +632,10 @@
     }
 
     slot.classList.add('is-filled');
-    slot.appendChild(portrait(c, 'slot-portrait'));
+    slot.appendChild(portrait(c, 'slot-portrait', 52));
     var info = el('div', 'slot-info');
-    info.appendChild(el('div', 'slot-name', c.name_ru || ''));
     var role = roleName(c.id);
+    info.appendChild(roleLine(c.identity_ru, 20, c.name_ru || '', 'slot-name'));
     if (role) {
       info.appendChild(el('div', 'slot-role', role));
     }
@@ -631,9 +691,9 @@
 
   function memberBadge(c) {
     var box = el('div', 'team-member');
-    box.appendChild(portrait(c, ''));
-    box.appendChild(el('div', 'team-member-name', c.name_ru || ''));
+    box.appendChild(portrait(c, '', 62));
     var role = roleName(c.id);
+    box.appendChild(roleLine(c.identity_ru, 16, c.name_ru || '', 'team-member-name'));
     if (role) {
       box.appendChild(el('div', 'team-member-role', role));
     }
@@ -868,13 +928,21 @@
     fillSelect(els.element, uniqueValues('element_ru'));
     fillSelect(els.role, uniqueValues('identity_ru'));
 
+    var searchTimer = null;
     els.search.addEventListener('input', function () {
       state.query = els.search.value;
+      if (searchTimer) {
+        clearTimeout(searchTimer);
+        searchTimer = null;
+      }
       if (activeTab !== 'characters') {
         setTab('characters');
-      } else {
-        renderList();
+        return;
       }
+      searchTimer = setTimeout(function () {
+        searchTimer = null;
+        renderList();
+      }, 150);
     });
     els.rarity.addEventListener('change', function () {
       state.rarity = els.rarity.value;

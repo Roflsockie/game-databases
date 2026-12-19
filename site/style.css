@@ -4,8 +4,8 @@
   --accent-soft: rgba(255, 59, 92, 0.14);
   --text: #f4f2f5;
   --muted: #a09ca8;
-  --panel: rgba(255, 255, 255, 0.06);
-  --panel-strong: rgba(255, 255, 255, 0.08);
+  --panel: rgba(26, 22, 32, 0.94);
+  --panel-strong: rgba(38, 32, 46, 0.97);
   --border: rgba(255, 255, 255, 0.1);
   --radius: 18px;
   --gold: #f5c451;
@@ -35,7 +35,6 @@ body {
     radial-gradient(900px 620px at 88% -12%, rgba(124, 48, 168, 0.32), transparent 62%),
     radial-gradient(760px 560px at -8% 14%, rgba(255, 59, 92, 0.18), transparent 60%),
     radial-gradient(880px 700px at 46% 112%, rgba(92, 32, 120, 0.24), transparent 62%);
-  background-attachment: fixed;
   background-repeat: no-repeat;
 }
 
@@ -67,8 +66,7 @@ body {
   gap: 18px;
   padding: 22px 16px 18px;
   border-right: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(18px);
+  background: #15121b;
 }
 
 .brand-title {
@@ -183,7 +181,6 @@ body {
   border: 1px solid var(--border);
   border-radius: 999px;
   outline: none;
-  backdrop-filter: blur(18px);
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
@@ -205,7 +202,6 @@ body {
   border: 1px solid var(--border);
   border-radius: 999px;
   cursor: pointer;
-  backdrop-filter: blur(18px);
 }
 
 .pill-btn:hover,
@@ -231,7 +227,6 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(18px);
 }
 
 .panel-title {
@@ -332,12 +327,10 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(18px);
-  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .card:hover {
-  transform: translateY(-2px);
   border-color: rgba(255, 255, 255, 0.18);
   background: var(--panel-strong);
 }
@@ -397,6 +390,20 @@ body {
   font-weight: 650;
 }
 
+.role-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: -0.18em;
+}
+
+.card-meta .role-icon,
+.slot-role .role-icon,
+.slot-name .role-icon,
+.team-member-name .role-icon,
+.team-member-role .role-icon {
+  margin-right: 4px;
+}
+
 .stars {
   color: var(--gold);
   font-size: 0.9rem;
@@ -404,6 +411,10 @@ body {
 }
 
 .card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
   margin-top: 4px;
   color: var(--muted);
   font-size: 0.85rem;
@@ -504,7 +515,6 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(18px);
 }
 
 .back {
@@ -545,6 +555,10 @@ body {
 }
 
 .detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
   color: var(--muted);
   font-size: 0.92rem;
 }
@@ -695,6 +709,9 @@ body {
 }
 
 .slot-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   font-size: 0.92rem;
   font-weight: 600;
   overflow-wrap: anywhere;
@@ -752,12 +769,10 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(18px);
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .team-card:hover {
-  transform: translateY(-2px);
   border-color: rgba(255, 255, 255, 0.18);
 }
 
@@ -788,6 +803,9 @@ body {
 }
 
 .team-member-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   margin-top: 3px;
   font-size: 0.72rem;
   line-height: 1.25;
