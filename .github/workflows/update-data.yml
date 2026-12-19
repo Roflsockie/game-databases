@@ -19,11 +19,14 @@ jobs:
         with:
           python-version: '3.12'
       - name: Fetch data
-        run: python3 scripts/fetch_silver_palace.py
+        run: |
+          python3 scripts/fetch_silver_palace.py
+          python3 scripts/fetch_russian.py
+          python3 scripts/add_donatmania_characters.py
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/silver-palace/characters.json site/data/silver-palace.js
+          git add data/silver-palace/characters.json site/data/silver-palace.js site/assets/portraits
           git diff --cached --quiet || git commit -m "Update Silver Palace data"
           git push
