@@ -21,6 +21,10 @@
     ? window.SILVER_PALACE_COMBAT
     : {};
 
+  var builds = (window.SILVER_PALACE_BUILDS && typeof window.SILVER_PALACE_BUILDS === 'object')
+    ? window.SILVER_PALACE_BUILDS
+    : {};
+
   // Styles in display order.
   var COMBAT_STYLES = ['Урон навыками', 'Урон резонансом', 'Оглушение', 'Поддержка', 'Лечение'];
 
@@ -625,6 +629,132 @@
     });
     skillsBlock.appendChild(skillsBox);
     els.detail.appendChild(skillsBlock);
+
+    renderBuild(c);
+  }
+
+  function buildPart(title) {
+    var part = el('div', 'build-part');
+    part.appendChild(el('h4', 'build-part-title', title));
+    return part;
+  }
+
+  function buildList(items) {
+    var list = el('ul', 'build-list');
+    items.forEach(function (item) {
+      list.appendChild(el('li', null, item));
+    });
+    return list;
+  }
+
+  function renderBuild(c) {
+    var build = builds[String(c.id)];
+    if (!build) {
+      return;
+    }
+
+    var box = el('section', 'block build-block');
+    var head = el('h3', 'block-title', 'Сборка');
+    box.appendChild(head);
+    if (build.title_ru) {
+      box.appendChild(el('p', 'priority-main', build.title_ru));
+    }
+    if (build.style_ru) {
+      box.appendChild(el('p', 'priority-note', build.style_ru));
+    }
+
+    if (build.motive) {
+      var weapon = buildPart('Оружие');
+      weapon.appendChild(el('p', 'priority-main', build.motive.best || ''));
+      if (build.motive.best_note_ru) {
+        weapon.appendChild(el('p', 'priority-note', build.motive.best_note_ru));
+      }
+      if (Array.isArray(build.motive.alternatives) && build.motive.alternatives.length) {
+        weapon.appendChild(el('p', 'build-label', 'Альтернативы:'));
+        weapon.appendChild(buildList(build.motive.alternatives));
+      }
+      box.appendChild(weapon);
+    }
+
+    if (build.epiphany) {
+      var epiphany = buildPart('Эпифания');
+      epiphany.appendChild(el('p', 'priority-note', build.epiphany));
+      box.appendChild(epiphany);
+    }
+
+    if (build.gear) {
+      var gear = buildPart('Сет');
+      gear.appendChild(el('p', 'priority-note', build.gear));
+      box.appendChild(gear);
+    }
+
+    if (Array.isArray(build.talents) && build.talents.length) {
+      var talents = buildPart('Таланты');
+      var order = buildList(build.talents);
+      order.className = 'build-list build-order';
+      talents.appendChild(order);
+      if (build.talents_note_ru) {
+        talents.appendChild(el('p', 'priority-note', build.talents_note_ru));
+      }
+      box.appendChild(talents);
+    }
+
+    if (Array.isArray(build.rotation) && build.rotation.length) {
+      var rotation = buildPart('Ротация');
+      var steps = el('ol', 'build-list build-order');
+      build.rotation.forEach(function (step) {
+        steps.appendChild(el('li', null, step));
+      });
+      rotation.appendChild(steps);
+      if (build.rotation_note_ru) {
+        rotation.appendChild(el('p', 'priority-note', build.rotation_note_ru));
+      }
+      box.appendChild(rotation);
+    }
+
+    if (build.team && Array.isArray(build.team.core) && build.team.core.length) {
+      var teamBox = buildPart('Команда');
+      var names = el('p', 'build-team');
+      build.team.core.forEach(function (id, i) {
+        var member = findCharacter(id);
+        if (!member) {
+          return;
+        }
+        if (i > 0) {
+          names.appendChild(document.createTextNode(', '));
+        }
+        names.appendChild(buildLink(member));
+      });
+      teamBox.appendChild(names);
+      if (build.team.note_ru) {
+        teamBox.appendChild(el('p', 'priority-note', build.team.note_ru));
+      }
+      box.appendChild(teamBox);
+    }
+
+    if (build.dupes_ru) {
+      var dupes = buildPart('Дубли');
+      dupes.appendChild(el('p', 'priority-note', build.dupes_ru));
+      box.appendChild(dupes);
+    }
+
+    if (Array.isArray(build.sources) && build.sources.length) {
+      var sources = buildPart('Источники');
+      sources.className = 'build-part build-sources';
+      sources.appendChild(buildList(build.sources));
+      box.appendChild(sources);
+    }
+
+    els.detail.appendChild(box);
+  }
+
+  function buildLink(c) {
+    var link = el('button', 'build-link', c.name_ru || '');
+    link.type = 'button';
+    link.addEventListener('click', function () {
+      openDetail(c);
+    });
+    return link;
   }
 
   function openDetail(c) {
