@@ -25,6 +25,10 @@
     ? window.SILVER_PALACE_BUILDS
     : {};
 
+  var guides = (window.SILVER_PALACE_GUIDES && typeof window.SILVER_PALACE_GUIDES === 'object')
+    ? window.SILVER_PALACE_GUIDES
+    : {};
+
   var l10n = (window.SILVER_PALACE_L10N && typeof window.SILVER_PALACE_L10N === 'object' &&
     window.SILVER_PALACE_L10N.terms) ? window.SILVER_PALACE_L10N.terms : {};
 
@@ -89,6 +93,12 @@
     viewCharacters: document.getElementById('view-characters'),
     viewTeams: document.getElementById('view-teams'),
     viewReference: document.getElementById('view-reference'),
+    viewGuides: document.getElementById('view-guides'),
+    tabGuides: document.getElementById('tab-guides'),
+    guideCharacter: document.getElementById('guide-filter-character'),
+    guideRole: document.getElementById('guide-filter-role'),
+    guideCount: document.getElementById('guide-count'),
+    guidesList: document.getElementById('guides-list'),
     tabCharacters: document.getElementById('tab-characters'),
     tabTeams: document.getElementById('tab-teams'),
     tabReference: document.getElementById('tab-reference'),
@@ -117,8 +127,13 @@
     rarity: 'all',
     element: 'all',
     role: 'all',
-    style: 'all'
+    style: 'all',
+    guideCharacter: 'all',
+    guideRole: 'all'
   };
+
+  // Team roles in display order, used by the guides filter.
+  var GUIDE_ROLES = ['Основной урон', 'Оглушение', 'Поддержка', 'Лечение'];
 
   var activeTab = 'characters';
   var currentDetail = null;
@@ -798,6 +813,9 @@
     els.viewCharacters.hidden = true;
     els.viewTeams.hidden = true;
     els.viewReference.hidden = true;
+    if (els.viewGuides) {
+      els.viewGuides.hidden = true;
+    }
     els.detail.hidden = false;
     window.scrollTo(0, 0);
   }
@@ -1062,6 +1080,195 @@
     ].filter(Boolean).join(' ');
   }
 
+  /* Guides */
+
+  function formatDate(iso) {
+    if (typeof iso !== 'string') {
+      return '';
+    }
+    var parts = iso.split('-');
+    if (parts.length !== 3) {
+      return iso;
+    }
+    return parts[2] + '.' + parts[1] + '.' + parts[0];
+  }
+
+  function guideList() {
+    return Object.keys(guides).map(function (key) {
+      return guides[key];
+    }).filter(function (g) {
+      return g && typeof g === 'object';
+    });
+  }
+
+  function guideMatchesCharacter(g) {
+    if (state.guideCharacter === 'all') {
+      return true;
+    }
+    var ids = Array.isArray(g.character_ids) ? g.character_ids : [];
+    return ids.some(function (id) {
+      return String(id) === String(state.guideCharacter);
+    });
+  }
+
+  function guideMatchesRole(g) {
+    if (state.guideRole === 'all') {
+      return true;
+    }
+    var slots = Array.isArray(g.slots) ? g.slots : [];
+    for (var i = 0; i < slots.length; i++) {
+      if (slots[i] && slots[i].role_ru === state.guideRole) {
+        return true;
+      }
+    }
+    if (state.guideCharacter !== 'all') {
+      return roleName(state.guideCharacter) === state.guideRole;
+    }
+    return false;
+  }
+
+  function confidenceLabel(value) {
+    if (value === 'video+text') {
+      return 'Видео и текст';
+    }
+    if (value === 'text') {
+      return 'Только текст';
+    }
+    if (value === 'video') {
+      return 'Только видео';
+    }
+    return '';
+  }
+
+  function renderGuideSlot(slot) {
+    var c = findCharacter(slot.character_id);
+    if (!c) {
+      return null;
+    }
+    var item = el('li', 'guide-slot');
+    item.appendChild(portrait(c, 'guide-portrait', 52));
+    var info = el('div', 'guide-slot-info');
+    var head = el('div', 'guide-slot-head');
+    head.appendChild(el('span', 'guide-slot-name', nameOf(c)));
+    if (slot.role_ru) {
+      head.appendChild(el('span', 'guide-slot-role', slot.role_ru));
+    }
+    info.appendChild(head);
+    if (slot.why_ru) {
+      info.appendChild(el('p', 'guide-slot-why', slot.why_ru));
+    }
+    if (slot.gives_ru) {
+      info.appendChild(el('p', 'guide-slot-gives', 'Даёт: ' + slot.gives_ru));
+    }
+    item.appendChild(info);
+    return item;
+  }
+
+  function renderGuideCard(g) {
+    var card = el('article', 'guide-card');
+    card.appendChild(el('h3', 'guide-title', g.title_ru || 'Название уточняется'));
+
+    var meta = el('div', 'guide-meta');
+    var badge = confidenceLabel(g.confidence);
+    if (badge) {
+      meta.appendChild(el('span', 'guide-badge', badge));
+    }
+    if (g.source && g.source.url) {
+      var author = g.source.author || 'Автор уточняется';
+      var link = el(
+        'a',
+        'guide-source',
+        author + (g.source.date ? ', ' + formatDate(g.source.date) : '')
+      );
+      link.href = g.source.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      meta.appendChild(link);
+    } else if (g.source && g.source.author) {
+      meta.appendChild(el('span', 'guide-source', g.source.author));
+    }
+    card.appendChild(meta);
+
+    if (g.confidence === 'video') {
+      card.appendChild(el('p', 'guide-disclaimer', 'Мнение автора одного видео.'));
+    }
+
+    if (g.summary_ru) {
+      card.appendChild(el('p', 'guide-summary', g.summary_ru));
+    }
+
+    var slots = Array.isArray(g.slots) ? g.slots : [];
+    if (slots.length) {
+      var slotBox = el('ul', 'guide-slots');
+      slots.forEach(function (slot) {
+        var item = renderGuideSlot(slot);
+        if (item) {
+          slotBox.appendChild(item);
+        }
+      });
+      if (slotBox.children.length) {
+        card.appendChild(slotBox);
+      }
+    }
+
+    var notes = Array.isArray(g.notes_ru) ? g.notes_ru : [];
+    if (notes.length) {
+      var noteBox = el('div', 'guide-notes');
+      noteBox.appendChild(el('h4', 'guide-subtitle', 'Заметки'));
+      var noteList = el('ul', 'guide-note-list');
+      notes.forEach(function (note) {
+        noteList.appendChild(el('li', null, note));
+      });
+      noteBox.appendChild(noteList);
+      card.appendChild(noteBox);
+    }
+
+    if (g.updated_at) {
+      card.appendChild(el('p', 'guide-updated', 'Обновлено: ' + formatDate(g.updated_at)));
+    }
+    return card;
+  }
+
+  function renderGuides() {
+    if (!els.guidesList || !els.guideCount) {
+      return;
+    }
+    var found = guideList().filter(function (g) {
+      return guideMatchesCharacter(g) && guideMatchesRole(g);
+    });
+    els.guideCount.textContent = 'Найдено: ' + found.length;
+    els.guidesList.textContent = '';
+    if (found.length === 0) {
+      els.guidesList.appendChild(el('p', 'empty', 'Гайдов не найдено'));
+      return;
+    }
+    found.forEach(function (g) {
+      els.guidesList.appendChild(renderGuideCard(g));
+    });
+  }
+
+  function fillGuideFilters() {
+    if (els.guideCharacter) {
+      characters.forEach(function (c) {
+        if (!c.name_ru) {
+          return;
+        }
+        var opt = document.createElement('option');
+        opt.value = String(c.id);
+        opt.textContent = c.name_ru;
+        els.guideCharacter.appendChild(opt);
+      });
+    }
+    if (els.guideRole) {
+      GUIDE_ROLES.forEach(function (role) {
+        var opt = document.createElement('option');
+        opt.value = role;
+        opt.textContent = role;
+        els.guideRole.appendChild(opt);
+      });
+    }
+  }
+
   /* Tabs */
 
   function renderBadges() {
@@ -1076,10 +1283,16 @@
     els.viewCharacters.hidden = tab !== 'characters';
     els.viewTeams.hidden = tab !== 'teams';
     els.viewReference.hidden = tab !== 'reference';
+    if (els.viewGuides) {
+      els.viewGuides.hidden = tab !== 'guides';
+    }
 
     els.tabCharacters.classList.toggle('is-active', tab === 'characters');
     els.tabTeams.classList.toggle('is-active', tab === 'teams');
     els.tabReference.classList.toggle('is-active', tab === 'reference');
+    if (els.tabGuides) {
+      els.tabGuides.classList.toggle('is-active', tab === 'guides');
+    }
 
     els.filtersToggle.hidden = tab !== 'characters';
     els.filters.hidden = tab !== 'characters';
@@ -1090,6 +1303,8 @@
       renderTeam();
       renderTeams();
       renderPick();
+    } else if (tab === 'guides') {
+      renderGuides();
     } else {
       renderReference();
     }
@@ -1102,6 +1317,7 @@
     renderTeam();
     renderTeams();
     renderPick();
+    renderGuides();
     if (currentDetail) {
       renderDetail(currentDetail);
     }
@@ -1111,6 +1327,7 @@
     fillSelect(els.element, uniqueValues('element_ru'));
     fillSelect(els.role, uniqueValues('identity_ru'));
     fillSelect(els.style, COMBAT_STYLES);
+    fillGuideFilters();
 
     var searchTimer = null;
     els.search.addEventListener('input', function () {
@@ -1160,6 +1377,23 @@
     els.tabReference.addEventListener('click', function () {
       setTab('reference');
     });
+    if (els.tabGuides) {
+      els.tabGuides.addEventListener('click', function () {
+        setTab('guides');
+      });
+    }
+    if (els.guideCharacter) {
+      els.guideCharacter.addEventListener('change', function () {
+        state.guideCharacter = els.guideCharacter.value;
+        renderGuides();
+      });
+    }
+    if (els.guideRole) {
+      els.guideRole.addEventListener('change', function () {
+        state.guideRole = els.guideRole.value;
+        renderGuides();
+      });
+    }
 
     els.teamClear.addEventListener('click', clearTeam);
 

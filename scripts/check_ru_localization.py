@@ -18,6 +18,7 @@ FILES = [
     "reference.json",
     "combat.json",
     "builds.json",
+    "guides.json",
 ]
 
 SKIP_KEYS = {
@@ -35,6 +36,7 @@ ALLOWED_WORDS = {
     "ItsSenpai",
     "MoreCanna",
     "Kaiden",
+    "Kaiden.gg",
     "DonatMania",
     "donatmania",
     "GachaFans",
@@ -55,9 +57,10 @@ ALLOWED_WORDS = {
     "III",
     "IV",
     "V",
+    "F2P",
 }
 
-LATIN_WORD = re.compile(r"[A-Za-z][A-Za-z'’.-]*")
+LATIN_WORD = re.compile(r"[A-Za-z][A-Za-z0-9'’.-]*")
 
 
 def visible(path, value):
