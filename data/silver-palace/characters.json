@@ -38,7 +38,11 @@
         "name_en": "Occam's Razor",
         "description_en": "Passive\nHitting an enemy with Raven Slayer's Charged Shot increases Ultimate DMG by {0}%, stacking up to {1} times and lasting {2}s.\n\nParrying an attack grants {3} Gravity Overdrive.\n\n\n<S_White22_0.3>\"Entities should not be multiplied beyond necessity.\"</>"
       }
-    ]
+    ],
+    "name_ru": "Мунин",
+    "name_ru_with_title": "Мунин",
+    "element_ru": "Гравитас",
+    "identity_ru": "Герой"
   },
   {
     "id": 1002,
@@ -79,7 +83,11 @@
         "name_en": "Occam's Razor",
         "description_en": "Passive\nHitting an enemy with Raven Slayer's Charged Shot increases Ultimate DMG by {0}%, stacking up to {1} times and lasting {2}s.\n\nParrying an attack grants {3} Gravity Overdrive.\n\n\n<S_White22_0.3>\"Entities should not be multiplied beyond necessity.\"</>"
       }
-    ]
+    ],
+    "name_ru": "Хугин",
+    "name_ru_with_title": "Хугин",
+    "element_ru": "Гравитас",
+    "identity_ru": "Герой"
   },
   {
     "id": 1003,
@@ -120,7 +128,11 @@
         "name_en": "Pain Management",
         "description_en": "Passive\nReduces team's DMG taken by {0}% during Second Heart's buff.\n\n<S_White22_0.3>Rely properly on pharmaceuticals and others.</>"
       }
-    ]
+    ],
+    "name_ru": "Фирто",
+    "name_ru_with_title": "Фирто",
+    "element_ru": "Радиацио",
+    "identity_ru": "Страж"
   },
   {
     "id": 1004,
@@ -161,7 +173,11 @@
         "name_en": "Maid in Training",
         "description_en": "Passive Skill\nPress the Dodge or Parry button right after a shotgun attack to consume {0} Reserve Ammo and unleash a follow-up shot.\nWhen hitting an enemy with her melee, shotgun, or flamethrower attacks, Alf gains {1} Stun Buildup Bonus for {2}s.\n\n<S_White22_0.3>Alf is still learning the ropes.</>"
       }
-    ]
+    ],
+    "name_ru": "Альф",
+    "name_ru_with_title": "Альф",
+    "element_ru": "Игнис",
+    "identity_ru": "Герой"
   },
   {
     "id": 1005,
@@ -202,7 +218,11 @@
         "name_en": "Live Recording",
         "description_en": "Applying Full Exposé with skills grants a {0} Fulmen DMG Bonus to the whole team for {1}s.\n\n<S_White22_0.3>\"Of course the whole thing's going on tape. Being a journalist is a terribly hazardous thing, after all.\"</>"
       }
-    ]
+    ],
+    "name_ru": "Гримм",
+    "name_ru_with_title": "Гримм",
+    "element_ru": "Фульмен",
+    "identity_ru": "Свидетель"
   },
   {
     "id": 1006,
@@ -243,7 +263,11 @@
         "name_en": "Judgemental Intuition",
         "description_en": "Passive\nUsing Strategic Retreat grants a {0} Basic Attack DMG Bonus for {1}s. Triggering this effect again refreshes its duration.\n\n<S_White22_0.3>He's seen it all, from the alleys to the office.</>"
       }
-    ]
+    ],
+    "name_ru": "Лорин",
+    "name_ru_with_title": "Лорин",
+    "element_ru": "Фульмен",
+    "identity_ru": "Страж"
   },
   {
     "id": 1007,
@@ -284,7 +308,11 @@
         "name_en": "Bartending Insight",
         "description_en": "Passive\nAfter unleashing an Ultimate, all characters on the team gain {0} increased ATK. For each point of Argos's Max HP, every character gains an additional {1} ATK, up to a maximum of {2}. Lasts {3}s.\n\n<S_White22_0.3>\"At your service, any time, anywhere.\"</>"
       }
-    ]
+    ],
+    "name_ru": "Аргос",
+    "name_ru_with_title": "Аргос",
+    "element_ru": "Гляцио",
+    "identity_ru": "Свидетель"
   },
   {
     "id": 1008,
@@ -325,7 +353,11 @@
         "name_en": "Set Schedule",
         "description_en": "Passive\nGrants {0} Amplitude Multiplier upon using a Tactical Assault, plus an additional {1} when using a skill. Amplitude Multiplier can be increased to a maximum of {3} and lasts for {2}s.\nGlacies Resonance Effects deal {4} additional instances of Glacies Resonance DMG.\n\n<S_White22_0.3>A secretary's basic routine.</>"
       }
-    ]
+    ],
+    "name_ru": "Бентам",
+    "name_ru_with_title": "Бентам",
+    "element_ru": "Гляцио",
+    "identity_ru": "Отступник"
   },
   {
     "id": 1009,
@@ -366,7 +398,11 @@
         "name_en": "Repair Toolbox",
         "description_en": "Passive\nIncreases ATK by {0} for {1}s each time Pressure is consumed. Stacks up to {2} times.\n\n<S_White22_0.3>\"Calliper, miniature pressure valve, spare cogs, gotta bring 'em all!\"</>"
       }
-    ]
+    ],
+    "name_ru": "Капитан Бабах",
+    "name_ru_with_title": "Капитан Бабах",
+    "element_ru": "Радиацио",
+    "identity_ru": "Спаситель"
   },
   {
     "id": 1016,
@@ -407,7 +443,11 @@
         "name_en": "Academite",
         "description_en": "Passive\nGucia gains {0} stacks of Illumination each time she uses her Tactical Assault or skill. While Gucia is a Side Character, any time another character uses their Tactical Assault, they consume {1} stacks of Illumination to gain {2} Amplitude Coefficient for {3}s. This effect is removed when that character leaves the field.\n\nMax Illumination: {4}\n\n<S_White22_0.3>Moulded by years of structured learning, mixed with a profound, scholarly elegance.</>"
       }
-    ]
+    ],
+    "name_ru": "Гуча",
+    "name_ru_with_title": "Гуча",
+    "element_ru": "Альба",
+    "identity_ru": "Спаситель"
   },
   {
     "id": 1501,
@@ -448,7 +488,11 @@
         "name_en": "Thermal Rampage",
         "description_en": "Passive\nDuring Quenched, Ashley gains CRIT Rate +{0}.\n\n<S_White22_0.3>Be eternal, like stone. Recorded... in \"Cinderella\".</>"
       }
-    ]
+    ],
+    "name_ru": "Золушка",
+    "name_ru_with_title": "Золушка",
+    "element_ru": "Игнис",
+    "identity_ru": "Отступник"
   },
   {
     "id": 1502,
@@ -489,7 +533,11 @@
         "name_en": "Silverium Blessing",
         "description_en": "Passive\nUpon triggering a Glacies Resonance Effect, all other characters on the team gain {0} ATK, lasting {1}s.\n\n<S_White22_0.3>Armour forged from high-purity Silverium: a most luxurious, wearable fortress indeed.</>"
       }
-    ]
+    ],
+    "name_ru": "Грация",
+    "name_ru_with_title": "Грация",
+    "element_ru": "Гляцио",
+    "identity_ru": "Страж"
   },
   {
     "id": 1503,
@@ -530,7 +578,11 @@
         "name_en": "Righteous Spirit",
         "description_en": "Passive\nDealing DMG with Signature Moves grants {0} ATK for {1}s, stacking up to {2} times. The duration is refreshed each time this effect activates.\nFulmen Resonance Effects deal 2 additional instances of Fulmen DMG.\n\n<S_White22_0.3>The boundary of light and shadow allows no ambiguity.</>"
       }
-    ]
+    ],
+    "name_ru": "Рекс",
+    "name_ru_with_title": "Рекс",
+    "element_ru": "Фульмен",
+    "identity_ru": "Герой"
   },
   {
     "id": 1504,
@@ -571,7 +623,11 @@
         "name_en": "Onstage Preparation",
         "description_en": "Passive\nWhen Rose Blooms explode, all characters on the team deal {0} increased Ignis DMG for {1}s, stacking up to {2} times.\n\n<S_White22_0.3>\"Shhh... Behold the secret behind every flawless performance.\"</>"
       }
-    ]
+    ],
+    "name_ru": "Алая Роза",
+    "name_ru_with_title": "Алая Роза",
+    "element_ru": "Игнис",
+    "identity_ru": "Спаситель"
   },
   {
     "id": 1505,
@@ -612,6 +668,10 @@
         "name_en": "Toast's Lament",
         "description_en": "Passive\nWhenever Cynthia is about to take DMG, her loyal Sir Toast the Knight will take the hit in her stead. Sir Toast must then rest for a while after its brave and tragic sacrifice (this effect can activate once every {0}s).\n\n<S_White22_0.3>The Royal Families shall remember the sacrifices of this brave knight!</>"
       }
-    ]
+    ],
+    "name_ru": "Синтия II",
+    "name_ru_with_title": "Синтия II",
+    "element_ru": "Альба",
+    "identity_ru": "Свидетель"
   }
 ]
