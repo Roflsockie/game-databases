@@ -23,6 +23,8 @@ jobs:
           python3 scripts/fetch_silver_palace.py
           python3 scripts/fetch_russian.py
           python3 scripts/add_donatmania_characters.py
+      - name: Check Russian localization
+        run: python3 scripts/check_ru_localization.py
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"

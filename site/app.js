@@ -25,6 +25,39 @@
     ? window.SILVER_PALACE_BUILDS
     : {};
 
+  var l10n = (window.SILVER_PALACE_L10N && typeof window.SILVER_PALACE_L10N === 'object' &&
+    window.SILVER_PALACE_L10N.terms) ? window.SILVER_PALACE_L10N.terms : {};
+
+  // Terms by length, so "Burning Stone History" wins over "Burning Stone".
+  var L10N_KEYS = Object.keys(l10n).sort(function (a, b) {
+    return b.length - a.length;
+  });
+  var L10N_RULES = L10N_KEYS.map(function (key) {
+    var escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return {
+      re: new RegExp('(?<![\\p{L}\\p{N}])' + escaped + '(?![\\p{L}\\p{N}])', 'giu'),
+      ru: l10n[key]
+    };
+  });
+
+  function localizeText(s) {
+    if (typeof s !== 'string' || !s) {
+      return s;
+    }
+    var out = s;
+    for (var i = 0; i < L10N_RULES.length; i++) {
+      out = out.replace(L10N_RULES[i].re, L10N_RULES[i].ru);
+    }
+    return out;
+  }
+
+  function nameOf(c) {
+    if (!c) {
+      return '';
+    }
+    return c.name_ru ? c.name_ru : 'Имя уточняется (' + c.id + ')';
+  }
+
   // Styles in display order.
   var COMBAT_STYLES = ['Урон навыками', 'Урон резонансом', 'Оглушение', 'Поддержка', 'Лечение'];
 
@@ -103,7 +136,7 @@
       node.className = className;
     }
     if (text !== undefined && text !== null) {
-      node.textContent = text;
+      node.textContent = localizeText(String(text));
     }
     return node;
   }
@@ -263,7 +296,7 @@
     img.src = typeof c.portrait === 'string' && c.portrait
       ? c.portrait
       : 'assets/portraits/' + c.id + '.png';
-    img.alt = c.name_ru || '';
+    img.alt = nameOf(c);
     img.width = px;
     img.height = px;
     img.loading = 'lazy';
@@ -382,7 +415,7 @@
       } else if (slot.length) {
         var c = findCharacter(slot[0]);
         if (c) {
-          missing.push(c.name_ru || '');
+          missing.push(nameOf(c));
         }
       }
     });
@@ -466,7 +499,7 @@
 
     var info = el('div', 'card-info');
     var top = el('div', 'card-top');
-    var name = el('span', 'card-name', c.name_ru || '');
+    var name = el('span', 'card-name', nameOf(c));
     if (ownedNow) {
       name.appendChild(el('span', 'owned-label', 'В ростере'));
     }
@@ -539,10 +572,7 @@
     var top = el('div', 'detail-top');
     top.appendChild(portrait(c, 'detail-portrait', 168));
     var info = el('div', 'detail-info');
-    info.appendChild(el('h2', 'detail-name', c.name_ru || ''));
-    if (c.name_en) {
-      info.appendChild(el('p', 'detail-en', 'EN: ' + c.name_en));
-    }
+    info.appendChild(el('h2', 'detail-name', nameOf(c)));
     var meta = el('div', 'detail-meta');
     [stars(c.rarity), c.element_ru, c.identity_ru].filter(Boolean).forEach(function (part, i) {
       if (i > 0) {
@@ -595,7 +625,7 @@
       teamBlock.appendChild(el('h3', 'block-title', 'Команды с этим персонажем'));
       var chips = el('div', 'detail-teams');
       related.forEach(function (t) {
-        chips.appendChild(el('span', 'team-chip', t.name_ru || t.id));
+        chips.appendChild(el('span', 'team-chip', t.name_ru || 'Название уточняется (' + t.id + ')'));
       });
       teamBlock.appendChild(chips);
       els.detail.appendChild(teamBlock);
@@ -611,7 +641,9 @@
       var item = el('article', 'skill');
       var kind = s.kind_ru || '';
       item.appendChild(el('h4', 'skill-kind', kind));
-      var desc = typeof s.description_ru === 'string' ? s.description_ru : '';
+      var desc = typeof s.description_ru === 'string' && s.description_ru.trim()
+        ? s.description_ru
+        : 'Русское описание пока не готово';
       var firstLine = true;
       desc.split(/\r?\n/).forEach(function (line) {
         var text = line.trim();
@@ -672,6 +704,9 @@
       if (Array.isArray(build.motive.alternatives) && build.motive.alternatives.length) {
         weapon.appendChild(el('p', 'build-label', 'Альтернативы:'));
         weapon.appendChild(buildList(build.motive.alternatives));
+      }
+      if (build.motive.alternatives_note_ru) {
+        weapon.appendChild(el('p', 'priority-note', build.motive.alternatives_note_ru));
       }
       box.appendChild(weapon);
     }
@@ -749,7 +784,7 @@
   }
 
   function buildLink(c) {
-    var link = el('button', 'build-link', c.name_ru || '');
+    var link = el('button', 'build-link', nameOf(c));
     link.type = 'button';
     link.addEventListener('click', function () {
       openDetail(c);
@@ -791,7 +826,7 @@
     slot.appendChild(portrait(c, 'slot-portrait', 52));
     var info = el('div', 'slot-info');
     var role = roleName(c.id);
-    info.appendChild(roleLine(c.identity_ru, 20, c.name_ru || '', 'slot-name'));
+    info.appendChild(roleLine(c.identity_ru, 20, nameOf(c), 'slot-name'));
     if (role) {
       info.appendChild(el('div', 'slot-role', role));
     }
@@ -849,7 +884,7 @@
     var box = el('div', 'team-member');
     box.appendChild(portrait(c, '', 62));
     var role = roleName(c.id);
-    box.appendChild(roleLine(c.identity_ru, 16, c.name_ru || '', 'team-member-name'));
+    box.appendChild(roleLine(c.identity_ru, 16, nameOf(c), 'team-member-name'));
     if (role) {
       box.appendChild(el('div', 'team-member-role', role));
     }
@@ -870,7 +905,7 @@
   function detailLine(label, value) {
     var p = el('p', 'detail-line');
     p.appendChild(el('b', null, label + ': '));
-    p.appendChild(document.createTextNode(value));
+    p.appendChild(document.createTextNode(localizeText(String(value))));
     return p;
   }
 
@@ -890,7 +925,7 @@
     var match = teamMatch(suggestion);
     var ids = resolveTeamIds(suggestion);
 
-    var head = el('h3', 'pick-team-name', suggestion.name_ru || suggestion.id);
+    var head = el('h3', 'pick-team-name', suggestion.name_ru || 'Название уточняется (' + suggestion.id + ')');
     els.pickResult.appendChild(head);
 
     var members = el('div', 'team-members');
@@ -939,7 +974,7 @@
 
     teams.forEach(function (t) {
       var card = el('article', 'team-card');
-      card.appendChild(el('h3', 'team-card-name', t.name_ru || t.id));
+      card.appendChild(el('h3', 'team-card-name', t.name_ru || 'Название уточняется (' + t.id + ')'));
 
       var ids = resolveTeamIds(t);
       card.appendChild(memberBox(ids));
@@ -979,7 +1014,7 @@
 
   function refCard(item, fitText) {
     var card = el('article', 'ref-card');
-    card.appendChild(el('h3', 'ref-name', item.name_ru || ''));
+    card.appendChild(el('h3', 'ref-name', item.name_ru || 'Название уточняется'));
     card.appendChild(el('p', 'ref-desc', item.description_ru || ''));
     if (fitText) {
       card.appendChild(el('p', 'ref-fit', fitText));
