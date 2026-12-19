@@ -718,9 +718,16 @@ body {
   display: flex;
   align-items: center;
   gap: 4px;
+  min-width: 0;
   font-size: 0.92rem;
   font-weight: 600;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+
+.slot-name .role-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
 }
 
 .slot-role {
@@ -798,7 +805,7 @@ body {
   width: 62px;
 }
 
-.team-member img {
+.team-member > img {
   display: block;
   width: 62px;
   height: 62px;
@@ -808,14 +815,24 @@ body {
   border-radius: 10px;
 }
 
+.team-member-name .role-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  background: none;
+  border: none;
+  border-radius: 0;
+}
+
 .team-member-name {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 4px;
+  min-width: 0;
   margin-top: 3px;
   font-size: 0.72rem;
   line-height: 1.25;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .team-member-role {
@@ -947,7 +964,7 @@ body {
   }
 
   .filters {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .cards,
@@ -962,6 +979,16 @@ body {
 }
 
 @media (max-width: 520px) {
+  .filters {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .filter select {
+    padding: 8px 10px;
+    font-size: 0.86rem;
+  }
+
   .nav-text {
     font-size: 0.84rem;
   }
