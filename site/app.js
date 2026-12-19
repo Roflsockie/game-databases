@@ -519,16 +519,21 @@
     }
     skillList.forEach(function (s) {
       var item = el('article', 'skill');
-      if (s.name_en) {
-        item.appendChild(el('h4', 'skill-name', s.name_en));
-      }
-      item.appendChild(el('h4', 'skill-kind', s.kind_ru || ''));
+      var kind = s.kind_ru || '';
+      item.appendChild(el('h4', 'skill-kind', kind));
       var desc = typeof s.description_ru === 'string' ? s.description_ru : '';
+      var firstLine = true;
       desc.split(/\r?\n/).forEach(function (line) {
         var text = line.trim();
-        if (text) {
-          item.appendChild(el('p', 'skill-desc', text));
+        if (!text) {
+          return;
         }
+        var isFirst = firstLine;
+        firstLine = false;
+        if (isFirst && kind && text.toLowerCase() === kind.trim().toLowerCase()) {
+          return;
+        }
+        item.appendChild(el('p', 'skill-desc', text));
       });
       skillsBox.appendChild(item);
     });
