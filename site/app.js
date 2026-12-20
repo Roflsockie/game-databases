@@ -519,7 +519,14 @@
     open.type = 'button';
 
     var main = el('div', 'card-main');
-    main.appendChild(portrait(c, 'card-portrait', 128));
+    var avatar = el('div', 'card-avatar');
+    avatar.appendChild(portrait(c, 'card-portrait', 128));
+    var badge = roleIcon(c.identity_ru, 24);
+    if (badge) {
+      badge.classList.add('card-role-badge');
+      avatar.appendChild(badge);
+    }
+    main.appendChild(avatar);
 
     var info = el('div', 'card-info');
     var top = el('div', 'card-top');
