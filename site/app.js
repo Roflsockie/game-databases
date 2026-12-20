@@ -1314,7 +1314,7 @@
     return null;
   }
 
-  // Square cover: local video thumbnail, then first portrait, then placeholder.
+  // Square cover: local thumbnail by guide id, then first portrait, then placeholder.
   function guideCover(g) {
     var cover = el('span', 'guide-cover');
     cover.setAttribute('aria-hidden', 'true');
@@ -1324,8 +1324,7 @@
     cover.appendChild(placeholder);
 
     var steps = [];
-    var videoId = g.source ? youtubeVideoId(g.source.url) : null;
-    if (videoId && typeof g.id === 'string' && g.id) {
+    if (typeof g.id === 'string' && g.id) {
       steps.push('assets/guides/' + g.id + '.jpg');
     }
     var first = firstGuideCharacter(g);
