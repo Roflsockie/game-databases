@@ -1327,8 +1327,8 @@
     cover.appendChild(placeholder);
 
     var steps = [];
-    if (typeof g.id === 'string' && g.id) {
-      steps.push('assets/guides/' + g.id + '.jpg');
+    if (typeof g.cover === 'string' && g.cover) {
+      steps.push(g.cover);
     }
     var first = firstGuideCharacter(g);
     if (first) {
@@ -1468,7 +1468,7 @@
       });
       table.appendChild(tbody);
       wrap.appendChild(table);
-      card.appendChild(wrap);
+      box.appendChild(wrap);
     }
 
     var slots = Array.isArray(g.slots) ? g.slots : [];

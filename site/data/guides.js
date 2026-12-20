@@ -163,7 +163,8 @@ window.SILVER_PALACE_GUIDES = {
       "kind": "video"
     },
     "confidence": "video",
-    "updated_at": "2026-12-20"
+    "updated_at": "2026-12-20",
+    "cover": "assets/guides/neitov-start-priorities.jpg"
   },
   "neskipay-selector-standard": {
     "id": "neskipay-selector-standard",
@@ -604,7 +605,8 @@ window.SILVER_PALACE_GUIDES = {
           "Имена сверены с чистой расшифровкой речи: часть имён там записана на слух, здесь они приведены к именам игры."
         ]
       }
-    ]
+    ],
+    "cover": "assets/guides/neskipay-selector-standard.jpg"
   },
   "mae-alyi-gambit": {
     "id": "mae-alyi-gambit",
@@ -660,7 +662,8 @@ window.SILVER_PALACE_GUIDES = {
       "kind": "video"
     },
     "confidence": "video",
-    "updated_at": "2026-12-20"
+    "updated_at": "2026-12-20",
+    "cover": "assets/guides/mae-alyi-gambit.jpg"
   },
   "hairo-insignii-farm": {
     "id": "hairo-insignii-farm",
@@ -762,7 +765,8 @@ window.SILVER_PALACE_GUIDES = {
       "kind": "video"
     },
     "confidence": "video",
-    "updated_at": "2026-12-20"
+    "updated_at": "2026-12-20",
+    "cover": "assets/guides/hairo-insignii-farm.jpg"
   },
   "gambit-basics": {
     "id": "gambit-basics",
@@ -869,7 +873,8 @@ window.SILVER_PALACE_GUIDES = {
       "kind": "text"
     },
     "confidence": "text",
-    "updated_at": "2026-12-20"
+    "updated_at": "2026-12-20",
+    "cover": "assets/guides/gambit-basics.jpg"
   },
   "gifts-all-characters": {
     "id": "gifts-all-characters",
