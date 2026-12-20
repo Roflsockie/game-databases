@@ -886,23 +886,28 @@ body {
   overflow-wrap: break-word;
 }
 
-.team-member-name .role-icon {
-  width: 14px;
-  height: 14px;
-  margin-right: 3px;
-  vertical-align: -0.2em;
+.team-member-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 3px;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 0.62rem;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.team-member-role .role-icon {
+  width: 12px;
+  height: 12px;
+  margin-top: 1px;
+  margin-right: 0;
+  flex: none;
   object-fit: contain;
   background: none;
   border: none;
   border-radius: 0;
-}
-
-.team-member-role {
-  margin-top: 1px;
-  color: var(--muted);
-  font-size: 0.66rem;
-  line-height: 1.25;
-  overflow-wrap: break-word;
 }
 
 .team-facts p {

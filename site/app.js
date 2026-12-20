@@ -911,9 +911,9 @@
     var box = el('div', 'team-member');
     box.appendChild(portrait(c, '', 62));
     var role = roleName(c.id);
-    box.appendChild(roleLine(c.identity_ru, 16, nameOf(c), 'team-member-name'));
+    box.appendChild(el('div', 'team-member-name', nameOf(c)));
     if (role) {
-      box.appendChild(el('div', 'team-member-role', role));
+      box.appendChild(roleLine(c.identity_ru, 14, role, 'team-member-role'));
     }
     return box;
   }
