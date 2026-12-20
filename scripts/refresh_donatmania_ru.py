@@ -3,7 +3,7 @@
 
 Source: https://donatmania.com/wiki/silver-palace/characters/<slug>, version 1.0,
 updated 2026-12-15. The site states that its character names and skill text come
-from the official Russian client. Standard library only.
+from the official Russian client. Checked 2026-12-20. Standard library only.
 
 The script keeps dump-verified fields (id, battle_positions_en, teams, icons,
 priority notes) and only writes Russian text plus the source fields.
