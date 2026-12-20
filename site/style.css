@@ -1283,3 +1283,42 @@ body {
     display: none;
   }
 }
+
+/* Gift table in guides */
+
+.gift-table-wrap {
+  margin: 12px 0 14px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gift-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  table-layout: auto;
+}
+
+.gift-table th,
+.gift-table td {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  vertical-align: top;
+  text-align: left;
+  word-break: break-word;
+}
+
+.gift-table th {
+  background: var(--panel-strong);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.gift-table tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.gift-table td:first-child {
+  white-space: nowrap;
+  font-weight: 600;
+}

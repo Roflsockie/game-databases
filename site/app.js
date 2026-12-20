@@ -1160,6 +1160,9 @@
     }
     var slots = Array.isArray(g.slots) ? g.slots : [];
     var teams = Array.isArray(g.teams) ? g.teams : [];
+    if (Array.isArray(g.gifts) && g.gifts.length) {
+      return true;
+    }
     var groups = [slots].concat(teams.map(function (team) {
       return team && Array.isArray(team.slots) ? team.slots : [];
     }));
@@ -1288,6 +1291,44 @@
 
     if (g.summary_ru) {
       card.appendChild(el('p', 'guide-summary', g.summary_ru));
+    }
+
+    var giftRows = Array.isArray(g.gifts) ? g.gifts : [];
+    if (giftRows.length) {
+      var wrap = el('div', 'gift-table-wrap');
+      var table = document.createElement('table');
+      table.className = 'gift-table';
+      var thead = document.createElement('thead');
+      var hrow = document.createElement('tr');
+      var th1 = document.createElement('th');
+      th1.textContent = 'Персонаж';
+      var th2 = document.createElement('th');
+      th2.textContent = 'Любимые подарки';
+      hrow.appendChild(th1);
+      hrow.appendChild(th2);
+      thead.appendChild(hrow);
+      table.appendChild(thead);
+      var tbody = document.createElement('tbody');
+      giftRows.forEach(function (row) {
+        var c = findCharacter(row.character_id);
+        if (!c) {
+          return;
+        }
+        var tr = document.createElement('tr');
+        var td1 = document.createElement('td');
+        td1.textContent = localizeText(nameOf(c));
+        var td2 = document.createElement('td');
+        var names = Array.isArray(row.gifts_ru) ? row.gifts_ru : [];
+        td2.textContent = names.length
+          ? names.map(function (x) { return localizeText(x); }).join(', ')
+          : '—';
+        tr.appendChild(td1);
+        tr.appendChild(td2);
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      card.appendChild(wrap);
     }
 
     var slots = Array.isArray(g.slots) ? g.slots : [];
