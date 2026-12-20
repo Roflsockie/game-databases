@@ -72,7 +72,11 @@
       }
     ],
     "priority_ru": "Навык → стандартная атака → ультимейт",
-    "priority_note_ru": "Заряженный выстрел и навык с тремя ударами дают основную долю урона."
+    "priority_note_ru": "Заряженный выстрел и навык с тремя ударами дают основную долю урона.",
+    "battle_style_ru": "Атака приемами",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/munin",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 1002,
@@ -147,7 +151,11 @@
       }
     ],
     "priority_ru": "Навык → стандартная атака → ультимейт",
-    "priority_note_ru": "Заряженный выстрел и навык с тремя ударами дают основную долю урона."
+    "priority_note_ru": "Заряженный выстрел и навык с тремя ударами дают основную долю урона.",
+    "battle_style_ru": "Атака приемами",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/hugin",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 1003,
@@ -222,7 +230,11 @@
       }
     ],
     "priority_ru": "Только навык",
-    "priority_note_ru": "Лечение находится в навыке. Пассивную способность открой один раз."
+    "priority_note_ru": "Лечение находится в навыке. Пассивную способность открой один раз.",
+    "battle_style_ru": "Всеобщий оплот",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/firtho",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 1004,
@@ -297,7 +309,11 @@
       }
     ],
     "priority_ru": "Навык → стандартная атака → ультимейт",
-    "priority_note_ru": "«Нулевая оболочка» немного сильнее, оба навыка качаются почти одновременно."
+    "priority_note_ru": "«Нулевая оболочка» немного сильнее, оба навыка качаются почти одновременно.",
+    "battle_style_ru": "Атака резонансом",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/alf",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 1005,
@@ -372,7 +388,11 @@
       }
     ],
     "priority_ru": "Только пассивная способность",
-    "priority_note_ru": "Всё усиление команды на 8% даёт пассивная способность, открой её один раз. Навыки можно не качать."
+    "priority_note_ru": "Всё усиление команды на 8% даёт пассивная способность, открой её один раз. Навыки можно не качать.",
+    "battle_style_ru": "Универсальная поддержка",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/grimm",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 1006,
@@ -447,7 +467,11 @@
       }
     ],
     "priority_ru": "Навык → стандартная атака → ультимейт",
-    "priority_note_ru": "Апперкот и «Серебряный удар» дают большую часть урона."
+    "priority_note_ru": "Апперкот и «Серебряный удар» дают большую часть урона.",
+    "battle_style_ru": "Сокрушение резонансом",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/lorin",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 1007,
@@ -522,7 +546,11 @@
       }
     ],
     "priority_ru": "Только пассивная способность",
-    "priority_note_ru": "Всё усиление команды на 8% даёт пассивная способность, открой её один раз. Навыки можно не качать."
+    "priority_note_ru": "Всё усиление команды на 8% даёт пассивная способность, открой её один раз. Навыки можно не качать.",
+    "battle_style_ru": "Универсальная поддержка",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/argos",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 1008,
@@ -597,7 +625,11 @@
       }
     ],
     "priority_ru": "Стандартная атака → навык → ультимейт",
-    "priority_note_ru": "Всё внутри Контрактного круга зависит от стандартной атаки."
+    "priority_note_ru": "Всё внутри Контрактного круга зависит от стандартной атаки.",
+    "battle_style_ru": "Атака резонансом",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/bentham",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 1009,
@@ -672,7 +704,11 @@
       }
     ],
     "priority_ru": "Стандартная атака → навык → ультимейт",
-    "priority_note_ru": "Заряженная вращающаяся атака относится к стандартной атаке и даёт больше всего урона."
+    "priority_note_ru": "Заряженная вращающаяся атака относится к стандартной атаке и даёт больше всего урона.",
+    "battle_style_ru": "Сокрушение приемами",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/captain-kaboom",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 1016,
@@ -747,7 +783,11 @@
       }
     ],
     "priority_ru": "Навыки не нужны",
-    "priority_note_ru": "Дебафф Альбы и усиление команды фиксированные, хватает 50-го уровня. Пассивную способность открой один раз."
+    "priority_note_ru": "Дебафф Альбы и усиление команды фиксированные, хватает 50-го уровня. Пассивную способность открой один раз.",
+    "battle_style_ru": "Поддержка резонанса",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/gucia",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 1501,
@@ -822,7 +862,11 @@
       }
     ],
     "priority_ru": "Стандартная атака → навык → ультимейт",
-    "priority_note_ru": "Сила «Закалки» зависит от стандартной атаки."
+    "priority_note_ru": "Сила «Закалки» зависит от стандартной атаки.",
+    "battle_style_ru": "Атака приемами",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/cinderella",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 1502,
@@ -897,7 +941,11 @@
       }
     ],
     "priority_ru": "Только навык",
-    "priority_note_ru": "«Текучий щит» — единственный навык, уровень которого чувствуется всей командой. Пассивную способность открой один раз."
+    "priority_note_ru": "«Текучий щит» — единственный навык, уровень которого чувствуется всей командой. Пассивную способность открой один раз.",
+    "battle_style_ru": "Всеобщий оплот",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/gratia",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 1503,
@@ -972,7 +1020,11 @@
       }
     ],
     "priority_ru": "Стандартная атака и навык одновременно → ультимейт",
-    "priority_note_ru": "Комбо и трости чередуются по скорости набора ярости, поэтому оба навыка важны."
+    "priority_note_ru": "Комбо и трости чередуются по скорости набора ярости, поэтому оба навыка важны.",
+    "battle_style_ru": "Атака резонансом",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/rex",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 1504,
@@ -1047,7 +1099,11 @@
       }
     ],
     "priority_ru": "Навыки не нужны",
-    "priority_note_ru": "Сначала открой пассивную способность один раз (3 750 унций). Качай атаку и уровень персонажа."
+    "priority_note_ru": "Сначала открой пассивную способность один раз (3 750 унций). Качай атаку и уровень персонажа.",
+    "battle_style_ru": "Поддержка приемов",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/red-rose",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 1505,
@@ -1122,7 +1178,11 @@
       }
     ],
     "priority_ru": "Навыки не нужны",
-    "priority_note_ru": "Усиления фиксированные, хватает 50-го уровня. Пассивную способность открой один раз."
+    "priority_note_ru": "Усиления фиксированные, хватает 50-го уровня. Пассивную способность открой один раз.",
+    "battle_style_ru": "Универсальная поддержка",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/cynthia-ii",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 2001,
@@ -1171,7 +1231,10 @@
     ],
     "priority_ru": "Стандартная атака → ультимейт → навык",
     "priority_note_ru": "Полный удар бензопилой после комбо даёт большую часть урона и зависит от стандартной атаки.",
-    "battle_style_ru": "Сокрушение приемами"
+    "battle_style_ru": "Сокрушение приемами",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/cordelia",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 2002,
@@ -1220,7 +1283,10 @@
     ],
     "priority_ru": "Навыки не нужны",
     "priority_note_ru": "Дебафф «Истина без отрицания» и критический шанс резонанса команды фиксированные, хватает 50-го уровня. Пассивную способность открой один раз.",
-    "battle_style_ru": "Поддержка резонанса"
+    "battle_style_ru": "Поддержка резонанса",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/morgane",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 2003,
@@ -1269,7 +1335,10 @@
     ],
     "priority_ru": "Навыки не нужны",
     "priority_note_ru": "Оба усиления фиксированные, хватает 50-го уровня. Пассивную способность открой один раз.",
-    "battle_style_ru": "Универсальная поддержка"
+    "battle_style_ru": "Универсальная поддержка",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/susan",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 2004,
@@ -1318,7 +1387,10 @@
     ],
     "priority_ru": "Навык → стандартная атака → ультимейт",
     "priority_note_ru": "«Артиллерийская форма» составляет основной урон, а топор позволяет её заряжать.",
-    "battle_style_ru": "Сокрушение резонансом"
+    "battle_style_ru": "Сокрушение резонансом",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/tinsley",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 2005,
@@ -1367,7 +1439,10 @@
     ],
     "priority_ru": "Только навык",
     "priority_note_ru": "Щит команды находится в навыке. Усиление атаки и заряд сверхспособности дают пассивные способности.",
-    "battle_style_ru": "Всеобщий оплот"
+    "battle_style_ru": "Всеобщий оплот",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/feys",
+    "checked_at": "2026-12-20"
   },
   {
     "id": 2006,
@@ -1416,6 +1491,9 @@
     ],
     "priority_ru": "Только пассивная способность",
     "priority_note_ru": "Оба командных усиления фиксированные. Разблокируй пассивную способность один раз и оставь навыки как есть.",
-    "battle_style_ru": "Универсальная поддержка"
+    "battle_style_ru": "Универсальная поддержка",
+    "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
+    "source_url": "https://donatmania.com/wiki/silver-palace/characters/skink",
+    "checked_at": "2026-12-20"
   }
 ]
