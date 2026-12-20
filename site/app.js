@@ -116,6 +116,9 @@
     teamsList: document.getElementById('teams-list'),
     refElements: document.getElementById('ref-elements'),
     refElementsSource: document.getElementById('ref-elements-source'),
+    refStun: document.getElementById('ref-stun'),
+    refStunTitle: document.getElementById('ref-stun-title'),
+    refStunSources: document.getElementById('ref-stun-sources'),
     refRoles: document.getElementById('ref-roles'),
     refRolesSource: document.getElementById('ref-roles-source'),
     refTeamRoles: document.getElementById('ref-team-roles'),
@@ -1078,6 +1081,46 @@
       reference.team_roles_note || '',
       reference.team_roles_source ? 'Источник: ' + reference.team_roles_source : ''
     ].filter(Boolean).join(' ');
+
+    renderStunMechanics(reference.stun_mechanics || {});
+  }
+
+  function renderStunMechanics(stun) {
+    if (!els.refStun) {
+      return;
+    }
+    els.refStun.textContent = '';
+    els.refStunTitle.textContent = stun.title_ru || 'Механика оглушения';
+    if (stun.intro_ru) {
+      els.refStun.appendChild(el('p', 'ref-desc', stun.intro_ru));
+    }
+    var points = Array.isArray(stun.points_ru) ? stun.points_ru : [];
+    points.forEach(function (text) {
+      els.refStun.appendChild(el('p', 'ref-desc', text));
+    });
+    if (stun.note_ru) {
+      els.refStun.appendChild(el('p', 'ref-fit', stun.note_ru));
+    }
+
+    els.refStunSources.textContent = '';
+    var sources = Array.isArray(stun.sources) ? stun.sources : [];
+    if (!sources.length) {
+      return;
+    }
+    els.refStunSources.appendChild(document.createTextNode('Источники: '));
+    sources.forEach(function (item, index) {
+      if (index > 0) {
+        els.refStunSources.appendChild(document.createTextNode(' · '));
+      }
+      if (!item || !item.url) {
+        return;
+      }
+      var link = el('a', '', item.name || item.url);
+      link.href = item.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      els.refStunSources.appendChild(link);
+    });
   }
 
   /* Guides */

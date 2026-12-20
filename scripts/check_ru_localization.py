@@ -58,6 +58,19 @@ ALLOWED_WORDS = {
     "IV",
     "V",
     "F2P",
+    "Stun",
+    "Gauge",
+    "Stunned",
+    "Execution",
+    "Break",
+    "Suppressor",
+    "Vulnerability",
+    "Exploit",
+    "Buildup",
+    "Bonus",
+    "Weakened",
+    "Silverdrip",
+    "DMG",
 }
 
 LATIN_WORD = re.compile(r"[A-Za-z][A-Za-z0-9'’.-]*")
