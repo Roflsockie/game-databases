@@ -909,11 +909,18 @@
 
   function memberBadge(c) {
     var box = el('div', 'team-member');
-    box.appendChild(portrait(c, '', 62));
-    var role = roleName(c.id);
+    var avatar = el('div', 'team-member-avatar');
+    avatar.appendChild(portrait(c, 'team-member-portrait', 62));
+    var icon = roleIcon(c.identity_ru, 14);
+    if (icon) {
+      icon.classList.add('team-member-badge');
+      avatar.appendChild(icon);
+    }
+    box.appendChild(avatar);
     box.appendChild(el('div', 'team-member-name', nameOf(c)));
+    var role = roleName(c.id);
     if (role) {
-      box.appendChild(roleLine(c.identity_ru, 14, role, 'team-member-role'));
+      box.appendChild(el('div', 'team-member-role', role));
     }
     return box;
   }
