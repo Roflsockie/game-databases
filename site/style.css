@@ -1293,6 +1293,10 @@ body.modal-open {
   font-size: 0.8rem;
 }
 
+.guide-section {
+  margin-top: 14px;
+}
+
 .guide-notes {
   margin-top: 12px;
   padding-top: 10px;

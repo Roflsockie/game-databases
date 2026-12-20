@@ -1446,6 +1446,22 @@
       }
     });
 
+    var sections = Array.isArray(g.sections) ? g.sections : [];
+    sections.forEach(function (section) {
+      if (!section || typeof section !== 'object' || !section.title_ru) {
+        return;
+      }
+      var sectionBox = el('div', 'guide-section');
+      sectionBox.appendChild(el('h4', 'guide-subtitle', section.title_ru));
+      var sectionList = el('ul', 'guide-note-list');
+      var items = Array.isArray(section.items_ru) ? section.items_ru : [];
+      items.forEach(function (item) {
+        sectionList.appendChild(el('li', null, item));
+      });
+      sectionBox.appendChild(sectionList);
+      box.appendChild(sectionBox);
+    });
+
     var notes = Array.isArray(g.notes_ru) ? g.notes_ru : [];
     if (notes.length) {
       var noteBox = el('div', 'guide-notes');
