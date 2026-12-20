@@ -1116,9 +1116,15 @@
       return true;
     }
     var slots = Array.isArray(g.slots) ? g.slots : [];
-    for (var i = 0; i < slots.length; i++) {
-      if (slots[i] && slots[i].role_ru === state.guideRole) {
-        return true;
+    var teams = Array.isArray(g.teams) ? g.teams : [];
+    var groups = [slots].concat(teams.map(function (team) {
+      return team && Array.isArray(team.slots) ? team.slots : [];
+    }));
+    for (var t = 0; t < groups.length; t++) {
+      for (var i = 0; i < groups[t].length; i++) {
+        if (groups[t][i] && groups[t][i].role_ru === state.guideRole) {
+          return true;
+        }
       }
     }
     if (state.guideCharacter !== 'all') {
@@ -1164,6 +1170,50 @@
     return item;
   }
 
+  function renderGuideSlotList(slots) {
+    var box = el('ul', 'guide-slots');
+    slots.forEach(function (slot) {
+      var item = renderGuideSlot(slot);
+      if (item) {
+        box.appendChild(item);
+      }
+    });
+    return box.children.length ? box : null;
+  }
+
+  // Team row: one portrait per slot, name under each portrait.
+  function renderGuideTeamRow(slots) {
+    var row = el('ul', 'guide-team-row');
+    slots.forEach(function (slot) {
+      var c = findCharacter(slot.character_id);
+      if (!c) {
+        return;
+      }
+      var member = el('li', 'guide-team-member');
+      member.appendChild(portrait(c, 'guide-team-portrait', 64));
+      member.appendChild(el('span', 'guide-team-name', nameOf(c)));
+      row.appendChild(member);
+    });
+    return row;
+  }
+
+  function renderGuideTeam(team) {
+    var block = el('div', 'guide-team');
+    if (team.title_ru) {
+      block.appendChild(el('h4', 'guide-team-title', team.title_ru));
+    }
+    var slots = Array.isArray(team.slots) ? team.slots : [];
+    if (!slots.length) {
+      return null;
+    }
+    block.appendChild(renderGuideTeamRow(slots));
+    var list = renderGuideSlotList(slots);
+    if (list) {
+      block.appendChild(list);
+    }
+    return block;
+  }
+
   function renderGuideCard(g) {
     var card = el('article', 'guide-card');
     card.appendChild(el('h3', 'guide-title', g.title_ru || 'Название уточняется'));
@@ -1198,18 +1248,26 @@
     }
 
     var slots = Array.isArray(g.slots) ? g.slots : [];
+    var teams = Array.isArray(g.teams) ? g.teams : [];
     if (slots.length) {
-      var slotBox = el('ul', 'guide-slots');
-      slots.forEach(function (slot) {
-        var item = renderGuideSlot(slot);
-        if (item) {
-          slotBox.appendChild(item);
-        }
-      });
-      if (slotBox.children.length) {
+      // A guide with several teams shows one row per team below.
+      if (!teams.length) {
+        card.appendChild(renderGuideTeamRow(slots));
+      }
+      var slotBox = renderGuideSlotList(slots);
+      if (slotBox) {
         card.appendChild(slotBox);
       }
     }
+    teams.forEach(function (team) {
+      if (!team || typeof team !== 'object') {
+        return;
+      }
+      var block = renderGuideTeam(team);
+      if (block) {
+        card.appendChild(block);
+      }
+    });
 
     var notes = Array.isArray(g.notes_ru) ? g.notes_ru : [];
     if (notes.length) {
