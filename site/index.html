@@ -121,9 +121,26 @@
             </select>
           </label>
         </section>
-        <p id="guide-count" class="count">Найдено: 0</p>
-        <div id="guides-list" class="guides-list"></div>
+        <div class="guides-toolbar">
+          <p id="guide-count" class="count">Найдено: 0</p>
+          <label class="guide-sort">
+            <span>Сортировка</span>
+            <select id="guide-sort">
+              <option value="new" selected>Сначала новые</option>
+              <option value="old">Сначала старые</option>
+            </select>
+          </label>
+        </div>
+        <div id="guides-list" class="guides-grid"></div>
       </section>
+
+      <div id="guide-modal" class="guide-modal" hidden role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+        <div class="guide-modal-backdrop" data-guide-close></div>
+        <div class="guide-modal-panel panel">
+          <button id="guide-modal-close" class="guide-modal-close" type="button" aria-label="Закрыть">×</button>
+          <div id="guide-modal-body"></div>
+        </div>
+      </div>
 
       <section id="view-reference" class="view" hidden>
         <section class="panel">
