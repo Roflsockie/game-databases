@@ -544,12 +544,6 @@
       if (i > 0) {
         meta.appendChild(document.createTextNode('·'));
       }
-      if (part === c.identity_ru) {
-        var icon = roleIcon(part, 20);
-        if (icon) {
-          meta.appendChild(icon);
-        }
-      }
       meta.appendChild(document.createTextNode(part));
     });
     info.appendChild(meta);
