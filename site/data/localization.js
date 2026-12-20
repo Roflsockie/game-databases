@@ -40,7 +40,19 @@ window.SILVER_PALACE_L10N = {
     "psyche": "копия персонажа",
     "CRIT Rate": "шанс крита",
     "CRIT DMG": "крит-урон",
-    "ESuSan": "ЭСуСан"
+    "ESuSan": "ЭСуСан",
+    "Stun": "Оглушение",
+    "Stun Gauge": "шкала оглушения",
+    "Stunned": "в состоянии оглушения",
+    "Vulnerability": "Уязвимость",
+    "Stun Vulnerability": "уязвимость",
+    "Vulnerability Multiplier": "множитель уязвимости",
+    "Execution": "добивание",
+    "Execution Moment": "Момент для добивания",
+    "Break Exploit": "мастерство натиска",
+    "DEF Reduction": "снижение защиты",
+    "Resonance Accumulation": "накопление резонанса",
+    "Resonance Effects": "эффекты резонанса"
   },
-  "sources": "donatmania.com, esports.ru, showgamer.com, gachafans.com"
+  "sources": "donatmania.com, esports.ru, showgamer.com, gachafans.com, silverpalace.gg, внутриигровой туториал (скриншоты, 20.12.2026)"
 };
