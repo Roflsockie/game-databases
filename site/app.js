@@ -1258,9 +1258,10 @@
     if (state.guideCharacter === 'all') {
       return true;
     }
+    var target = String(canonicalId(state.guideCharacter));
     var ids = Array.isArray(g.character_ids) ? g.character_ids : [];
     return ids.some(function (id) {
-      return String(id) === String(state.guideCharacter);
+      return String(canonicalId(id)) === target;
     });
   }
 
@@ -1705,12 +1706,12 @@
   function fillGuideFilters() {
     if (els.guideCharacter) {
       characters.forEach(function (c) {
-        if (!c.name_ru) {
+        if (!c.name_ru || isVariant(c)) {
           return;
         }
         var opt = document.createElement('option');
         opt.value = String(c.id);
-        opt.textContent = c.name_ru;
+        opt.textContent = c.card_name_ru || c.name_ru;
         els.guideCharacter.appendChild(opt);
       });
     }
@@ -1921,12 +1922,31 @@
   function renderHeroGuidePlaceholder(c) {
     var card = el('article', 'hero-guide-card hero-guide-card--empty');
     var head = el('div', 'hero-guide-card-head');
-    head.appendChild(portrait(c, 'hero-guide-portrait', 56));
+    var img = portrait(c, 'hero-guide-portrait', 56);
+    head.appendChild(img);
     var titleBox = el('div', 'hero-guide-titlebox');
     titleBox.appendChild(el('div', 'hero-guide-stars', stars(c.rarity)));
-    titleBox.appendChild(el('h3', 'hero-guide-name', nameOf(c)));
+    titleBox.appendChild(el('h3', 'hero-guide-name', c.card_name_ru || nameOf(c)));
     if (c.name_en) {
       titleBox.appendChild(el('div', 'hero-guide-name-en', c.name_en));
+    }
+    var forms = Array.isArray(c.forms) ? c.forms : null;
+    if (forms && forms.length > 1) {
+      var switcher = el('div', 'portrait-switcher');
+      forms.forEach(function (f, idx) {
+        var btn = el('button', 'portrait-switch-btn' + (idx === 0 ? ' is-active' : ''), f.gender_ru || f.name_ru || '');
+        btn.type = 'button';
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          img.src = versionedUrl(f.portrait);
+          var bs = switcher.querySelectorAll('.portrait-switch-btn');
+          for (var i = 0; i < bs.length; i++) {
+            bs[i].classList.toggle('is-active', i === idx);
+          }
+        });
+        switcher.appendChild(btn);
+      });
+      titleBox.appendChild(switcher);
     }
     head.appendChild(titleBox);
     card.appendChild(head);
@@ -1992,7 +2012,7 @@
           if ((characters[j].name_en || '').trim().toLowerCase() === nameEn) { c = characters[j]; break; }
         }
       }
-      if (state.guideCharacter !== 'all' && (!c || String(c.id) !== String(state.guideCharacter))) {
+      if (state.guideCharacter !== 'all' && (!c || String(canonicalId(c.id)) !== String(canonicalId(state.guideCharacter)))) {
         return;
       }
       els.heroGuidesList.appendChild(renderHeroGuideCard(hg, c));
@@ -2001,10 +2021,13 @@
     // Placeholders for characters without a hero guide, as a compact grid.
     var missing = [];
     characters.forEach(function (c) {
-      if (map[String(c.id)]) {
+      if (isVariant(c)) {
         return;
       }
-      if (state.guideCharacter !== 'all' && String(c.id) !== String(state.guideCharacter)) {
+      if (map[String(canonicalId(c.id))]) {
+        return;
+      }
+      if (state.guideCharacter !== 'all' && String(canonicalId(c.id)) !== String(canonicalId(state.guideCharacter))) {
         return;
       }
       missing.push(c);
