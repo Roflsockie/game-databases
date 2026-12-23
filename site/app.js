@@ -33,6 +33,19 @@
     ? window.SILVER_PALACE_HERO_GUIDES
     : { characters: [], general: [] };
 
+  // Append the build stamp to a local asset URL so phones fetch the fresh file
+  // after a deploy. URLs without a stamp (or external URLs) stay unchanged.
+  function versionedUrl(url) {
+    if (typeof url !== 'string' || !url || /^(https?:|data:|\/\/)/.test(url)) {
+      return url;
+    }
+    if (url.indexOf('?') !== -1) {
+      return url;
+    }
+    var build = (typeof window !== 'undefined' && window.BUILD) ? window.BUILD : '';
+    return build ? url + '?v=' + encodeURIComponent(build) : url;
+  }
+
   var l10n = (window.SILVER_PALACE_L10N && typeof window.SILVER_PALACE_L10N === 'object' &&
     window.SILVER_PALACE_L10N.terms) ? window.SILVER_PALACE_L10N.terms : {};
 
@@ -329,9 +342,9 @@
   function portrait(c, className, size) {
     var px = size || 128;
     var img = el('img', className);
-    img.src = typeof c.portrait === 'string' && c.portrait
+    img.src = versionedUrl(typeof c.portrait === 'string' && c.portrait
       ? c.portrait
-      : 'assets/portraits/' + c.id + '.png';
+      : 'assets/portraits/' + c.id + '.png');
     img.alt = nameOf(c);
     img.width = px;
     img.height = px;
@@ -347,7 +360,7 @@
     }
     var img = el('img', 'role-icon');
     var px = size || 20;
-    img.src = src;
+    img.src = versionedUrl(src);
     img.alt = '';
     img.title = role;
     img.width = px;
@@ -1341,14 +1354,14 @@
 
     var steps = [];
     if (typeof g.cover === 'string' && g.cover) {
-      steps.push(g.cover);
+      steps.push(versionedUrl(g.cover));
     }
     var first = firstGuideCharacter(g);
     if (first) {
       steps.push(
         typeof first.portrait === 'string' && first.portrait
-          ? first.portrait
-          : 'assets/portraits/' + first.id + '.png'
+          ? versionedUrl(first.portrait)
+          : versionedUrl('assets/portraits/' + first.id + '.png')
       );
     }
     if (steps.length) {
@@ -1686,7 +1699,7 @@
     }
     if (payload.src) {
       var img = el('img', 'hero-info-image');
-      img.src = payload.src;
+      img.src = versionedUrl(payload.src);
       img.alt = payload.title || '';
       img.loading = 'lazy';
       img.decoding = 'async';
@@ -1751,7 +1764,7 @@
     var count = hg.insignia_count || 4;
     for (var i = 1; i <= count; i++) {
       (function (index) {
-        var src = 'assets/hero-guides/' + hg.slug + '-ins' + index + '.webp';
+        var src = versionedUrl('assets/hero-guides/' + hg.slug + '-ins' + index + '.webp');
         var title = (hg.insignia_ru || 'Инсигния') + ' — предмет ' + index;
         wrap.appendChild(heroArtButton(src, title, 'hero-art-btn--insignia', {
           title: hg.insignia_ru || 'Инсигния',
@@ -1770,7 +1783,7 @@
     var listEn = Array.isArray(hg.catalysts_en) ? hg.catalysts_en : [];
     for (var i = 0; i < listRu.length; i++) {
       (function (index) {
-        var src = 'assets/hero-guides/' + hg.slug + '-cat' + (index + 1) + '.webp';
+        var src = versionedUrl('assets/hero-guides/' + hg.slug + '-cat' + (index + 1) + '.webp');
         var ru = listRu[index] || '';
         var en = listEn[index] || '';
         wrap.appendChild(heroArtButton(src, ru, 'hero-art-btn--catalyst', {
@@ -1807,7 +1820,7 @@
     card.appendChild(head);
 
     var body = el('div', 'hero-guide-body');
-    var motifSrc = 'assets/hero-guides/' + hg.slug + '-motif.webp';
+    var motifSrc = versionedUrl('assets/hero-guides/' + hg.slug + '-motif.webp');
     body.appendChild(heroGuideRow('Мотив', hg.motif_ru, hg.motif_en,
       heroArtButton(motifSrc, hg.motif_ru || 'Мотив', 'hero-art-btn--motif', {
         title: hg.motif_ru || 'Мотив', en: hg.motif_en || '', note: 'Мотив', src: motifSrc
@@ -1817,7 +1830,7 @@
     var insigniaLabel = 'Инсигнии · ' + (hg.insignia_count || 4) + ' предмета';
     body.appendChild(heroGuideRow(insigniaLabel, hg.insignia_ru, hg.insignia_en, heroInsigniaArt(hg)));
 
-    var epSrc = 'assets/hero-guides/' + hg.slug + '-epiphany.webp';
+    var epSrc = versionedUrl('assets/hero-guides/' + hg.slug + '-epiphany.webp');
     body.appendChild(heroGuideRow('Озарение', hg.epiphany_ru, hg.epiphany_en,
       heroArtButton(epSrc, hg.epiphany_ru || 'Озарение', 'hero-art-btn--epiphany', {
         title: hg.epiphany_ru || 'Озарение', en: hg.epiphany_en || '', note: 'Озарение', src: epSrc
