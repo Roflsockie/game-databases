@@ -34,7 +34,9 @@
     : { characters: [], general: [] };
 
   // Append the build stamp to a local asset URL so phones fetch the fresh file
-  // after a deploy. URLs without a stamp (or external URLs) stay unchanged.
+  // after a deploy. Hero-guide images live under a build-stamped directory
+  // (path-based, so path-keyed caches cannot serve stale files); everything
+  // else keeps a ?v= query. URLs without a stamp (or external URLs) stay unchanged.
   function versionedUrl(url) {
     if (typeof url !== 'string' || !url || /^(https?:|data:|\/\/)/.test(url)) {
       return url;
@@ -43,7 +45,15 @@
       return url;
     }
     var build = (typeof window !== 'undefined' && window.BUILD) ? window.BUILD : '';
-    return build ? url + '?v=' + encodeURIComponent(build) : url;
+    if (!build) {
+      return url;
+    }
+    var m = url.match(/^(.*\/)?hero-guides\/([^\/]+\.webp)$/);
+    if (m) {
+      var prefix = m[1] || '';
+      return prefix + 'hero-guides/' + build + '/' + m[2];
+    }
+    return url + '?v=' + encodeURIComponent(build);
   }
 
   var l10n = (window.SILVER_PALACE_L10N && typeof window.SILVER_PALACE_L10N === 'object' &&

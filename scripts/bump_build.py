@@ -1,28 +1,58 @@
 #!/usr/bin/env python3
-"""Write the current git short SHA as the site build stamp.
+"""Stage build-stamped hero-guide images and bump the site build stamp.
 
-Updates window.BUILD and ?v=... on local asset refs in site/index.html.
-Run this before committing a site change so phones fetch fresh files.
+Copies every *.webp from site/assets/hero-guides/ into
+site/assets/hero-guides/<BUILD>/, removes stale stamped directories so only one
+remains, and writes window.BUILD + ?v= into site/index.html.
 """
-import pathlib, re, subprocess
+import pathlib
+import re
+import shutil
+import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-html_path = ROOT / 'site' / 'index.html'
-sha = subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT, text=True).strip()
+html_path = ROOT / "site" / "index.html"
+assets_dir = ROOT / "site" / "assets" / "hero-guides"
+sha = subprocess.check_output(
+    ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True
+).strip()
 
-html = html_path.read_text(encoding='utf-8')
+# Remove stale stamped directories (short hex names), keep only the new one.
+for d in assets_dir.iterdir():
+    if d.is_dir() and re.fullmatch(r"[0-9a-f]{7,12}", d.name) and d.name != sha:
+        shutil.rmtree(d)
+
+# Stage current images under the stamped directory.
+stamp_dir = assets_dir / sha
+stamp_dir.mkdir(parents=True, exist_ok=True)
+for src in assets_dir.glob("*.webp"):
+    shutil.copy2(src, stamp_dir / src.name)
+
+# Update the build stamp and ?v= on local refs in index.html.
+html = html_path.read_text(encoding="utf-8")
 html2 = re.sub(r"window\.BUILD\s*=\s*'[^']*'", "window.BUILD='" + sha + "'", html)
-html2 = re.sub(r"(\b(?:src|href)=\"(?!https?:|data:|//)[^\"]+?)\?v=[^\"&]*\"", r'\1?v=' + sha + '"', html2)
+html2 = re.sub(
+    r"(\b(?:src|href)=\"(?!https?:|data:|//)[^\"]+?)\?v=[^\"&]*\"",
+    r"\1?v=" + sha + '"',
+    html2,
+)
 if html2 == html:
-    # first time: add ?v= to local refs that don't have it
+
     def add_v(m):
         url = m.group(2)
-        if url.startswith(('http', 'data:', '//')) or '?v=' in url:
+        if url.startswith(("http", "data", "//")) or "?v=" in url:
             return m.group(0)
-        return m.group(1) + url + '?v=' + sha + '"'
+        return m.group(1) + url + "?v=" + sha + '"'
+
     html2 = re.sub(r'(\b(?:src|href)=")([^"]+)"', add_v, html)
+
+
 if "window.BUILD" not in html2:
-    html2 = html2.replace('<script src="data/silver-palace.js',
-                          "<script>window.BUILD='" + sha + "';</script>\n  <script src=\"data/silver-palace.js", 1)
-html_path.write_text(html2, encoding='utf-8')
-print('BUILD=' + sha)
+    html2 = html2.replace(
+        '<script src="data/silver-palace.js',
+        "<script>window.BUILD='" + sha + "';</script>\n  <script src=\"data/silver-palace.js",
+        1,
+    )
+html_path.write_text(html2, encoding="utf-8")
+print("BUILD=" + sha)
+PY
