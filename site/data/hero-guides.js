@@ -221,7 +221,7 @@ window.SILVER_PALACE_HERO_GUIDES = {
     },
     {
       "num": "09",
-      "name_ru": "Скинк",
+      "name_ru": "Сцинк",
       "name_en": "Skink",
       "stars": 4,
       "line_ru": "Радиацио · Изгой · Поддержка радиацио",
