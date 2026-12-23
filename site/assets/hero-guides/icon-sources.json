@@ -222,7 +222,7 @@
   "tinsley": {
     "motif": "https://www.silverpalace-wiki.wiki/media/motive-12053003-the-unrecognised-gear-mystery.webp",
     "insignia": "https://www.silverpalace-wiki.wiki/media/implement-centuries-of-wisdom-piece-71705091.webp",
-    "insignia_pieces": "silverpalace.gg piece icons (4 distinct)",
+    "insignia_pieces": "poster crop",
     "insignia_piece_sources": [
       "https://silverpalace.gg/img/imp/piece-truth-deduction-methods.webp",
       "https://silverpalace.gg/img/imp/piece-principles-of-universal-motion.webp",
@@ -231,9 +231,26 @@
     ],
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-song-of-the-paladin-gear-72500014.webp",
     "catalysts": [
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+      "poster crop",
+      "poster crop",
+      "poster crop"
+    ]
+  },
+  "detective": {
+    "motif": "https://www.silverpalace-wiki.wiki/media/motive-12051001-the-doppelganger-mystery.webp",
+    "insignia": "https://www.silverpalace-wiki.wiki/media/implement-queen-s-divine-right-piece-71705011.webp",
+    "insignia_pieces": "silverpalace.gg piece icons (4 distinct)",
+    "insignia_piece_sources": [
+      "https://silverpalace.gg/img/imp/piece-the-monarch-as-state.webp",
+      "https://silverpalace.gg/img/imp/piece-foxs-cunning-lions-might.webp",
+      "https://silverpalace.gg/img/imp/piece-terror-over-adoration.webp",
+      "https://silverpalace.gg/img/imp/piece-fear-not-cruelty.webp"
+    ],
+    "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-the-murders-in-morgue-street-gear-72500019.webp",
+    "catalysts": [
+      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-gravitas.webp",
+      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-gravitas.webp",
+      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-fulmen.webp"
     ]
   }
 }
