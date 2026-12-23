@@ -115,7 +115,8 @@
     "captain-kaboom",
     "argos",
     "grimm",
-    "gucia"
+    "gucia",
+    "red-rose"
   ],
   "cinderella": {
     "motif": "https://www.silverpalace-wiki.wiki/media/motive-12053001-the-burning-stone-mystery.webp",
@@ -162,6 +163,22 @@
       "https://silverpalace.gg/img/imp/piece-eradicator-of-the-lawless.webp"
     ],
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-thunderous-strike-gear-72500022.webp",
+    "catalysts": [
+      "poster crop",
+      "poster crop",
+      "poster crop"
+    ]
+  },
+  "red-rose": {
+    "insignia": "https://www.silverpalace-wiki.wiki/media/implement-flora-and-fate-piece-71705141.webp",
+    "insignia_pieces": "poster crop",
+    "insignia_piece_sources": [
+      "https://silverpalace.gg/img/imp/piece-thorns-of-the-afflicted.webp",
+      "https://silverpalace.gg/img/imp/piece-death-and-the-three-riddles.webp",
+      "https://silverpalace.gg/img/imp/piece-love-is-a-rebellious-bird.webp",
+      "https://silverpalace.gg/img/imp/piece-toscas-kiss.webp"
+    ],
+    "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-the-red-shoes-gear-72500025.webp",
     "catalysts": [
       "poster crop",
       "poster crop",

@@ -240,6 +240,12 @@ def main():
             download(url, dest)
             manifest[slug]["motif"] = url
             print("OK motif: %s -> %s" % (hero.get("name_en"), mid))
+        elif hero.get("motif_fallback_url"):
+            url = hero.get("motif_fallback_url")
+            dest = ASSETS / ("%s-motif.webp" % slug)
+            download(url, dest)
+            manifest[slug]["motif"] = url
+            print("OK motif: %s -> %s (fallback url)" % (hero.get("name_en"), url))
         else:
             missing.append("%s: motif %s" % (hero.get("name_ru") or slug, hero.get("motif_en")))
             print("MISSING motif: %s (%s) -> poster-crop fallback, removing light plate" % (hero.get("name_ru"), hero.get("motif_en")))
