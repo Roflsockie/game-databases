@@ -181,6 +181,10 @@
   var currentDetail = null;
   var guideModalReturnFocus = null;
   var heroInfoReturnFocus = null;
+  var VARIANT_OF = { '1002': '1001' };
+  function canonicalId(id) {
+    return VARIANT_OF[String(id)] || id;
+  }
   var team = loadTeam();
   var owned = loadOwned();
   var suggestion = null;
@@ -200,10 +204,6 @@
     return node;
   }
 
-  var VARIANT_OF = { '1002': '1001' };
-  function canonicalId(id) {
-    return VARIANT_OF[String(id)] || id;
-  }
   function findCharacter(id) {
     var cid = canonicalId(id);
     for (var i = 0; i < characters.length; i++) {
