@@ -116,7 +116,8 @@
     "argos",
     "grimm",
     "gucia",
-    "red-rose"
+    "red-rose",
+    "cynthia-ii"
   ],
   "cinderella": {
     "motif": "https://www.silverpalace-wiki.wiki/media/motive-12053001-the-burning-stone-mystery.webp",
@@ -183,6 +184,22 @@
       "poster crop",
       "poster crop",
       "poster crop"
+    ]
+  },
+  "cynthia-ii": {
+    "insignia": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp",
+    "insignia_pieces": "silverpalace.gg piece icons (4 distinct)",
+    "insignia_piece_sources": [
+      "https://silverpalace.gg/img/imp/piece-resplendent-crown.webp",
+      "https://silverpalace.gg/img/imp/piece-jewelled-lustre.webp",
+      "https://silverpalace.gg/img/imp/piece-whispers-behind-the-fan.webp",
+      "https://silverpalace.gg/img/imp/piece-noble-by-birth.webp"
+    ],
+    "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-the-metamorphosis-gear-72500029.webp",
+    "catalysts": [
+      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
+      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
+      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
     ]
   }
 }
