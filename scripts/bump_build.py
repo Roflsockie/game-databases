@@ -55,4 +55,3 @@ if "window.BUILD" not in html2:
     )
 html_path.write_text(html2, encoding="utf-8")
 print("BUILD=" + sha)
-PY
