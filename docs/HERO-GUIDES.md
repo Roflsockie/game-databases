@@ -1,0 +1,44 @@
+# Гайды на героев Silver Palace
+
+Раздел «Гайды на героев» показывает 12 карточек сборок 4★ из гайдов @lamills._ и 9 заглушек для персонажей, по которым гайда ещё нет.
+
+## Файлы
+
+- `data/silver-palace/hero-guides.json` — исходные данные (источник, общие шаги, 12 героев).
+- `site/data/hero-guides.js` — копия для сайта, генерируется скриптом.
+- `scripts/build_hero_guides.py` — проверяет данные и собирает `site/data/hero-guides.js`.
+
+## Как обновить сайт
+
+1. Измените `data/silver-palace/hero-guides.json`.
+2. Запустите `python3 scripts/build_hero_guides.py`.
+3. Скрипт проверит, что каждый герой есть в `data/silver-palace/characters.json` (по `name_ru`, затем `name_en`), выведет персонажей без гайда и запишет `site/data/hero-guides.js`.
+4. Проверьте локализацию: `python3 scripts/check_ru_localization.py`.
+
+## Как добавить нового героя
+
+Добавьте запись в массив `characters` файла `data/silver-palace/hero-guides.json`. Обязательные поля:
+
+- `num` — номер карточки (например, `"13"`);
+- `name_ru`, `name_en` — имена, как в `characters.json`;
+- `stars`, `line_ru`;
+- `motif_ru`, `motif_en`;
+- `insignia_ru`, `insignia_en`, `insignia_count`;
+- `epiphany_ru`, `epiphany_en`;
+- `catalysts_ru`, `catalysts_en`;
+- `priority_ru`, `how_to_play_ru`.
+
+После этого запустите `python3 scripts/build_hero_guides.py`. Портрет берётся из `site/assets/portraits` по совпадению имени с `characters.json`.
+
+## Заглушки
+
+Если персонажа нет в `hero-guides.json`, сайт показывает карточку «Гайд пока не готов» без выдуманного текста. В карточке указаны места в игре, где можно собрать информацию:
+
+- меню «Симуляция»: вкладка открывается после «Умственного прорыва: I», для теста нужна репутация 20;
+- фарм комплекта: «Повестка дня» → испытания детектива → «Ревизия инсигний»;
+- реактор: «Напарники» → «Настроить реактор».
+
+## Источник
+
+Текст переписан с гайдов @lamills._ (Telegram «Склеп Миллса»), Silver Palace Сборки 1.0. Постеры не хранятся в репозитории.
+CSS

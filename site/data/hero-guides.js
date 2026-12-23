@@ -1,0 +1,317 @@
+window.SILVER_PALACE_HERO_GUIDES = {
+  "source": {
+    "name": "TikTok @lamills._ · Telegram «Склеп Миллса» · Silver Palace Сборки 1.0",
+    "note": "Гайды на героев: 12 карточек 4★ и 2 общих слайда. Текст переписан с картинок Ogi (папка guides на телефоне, 14 webp; полный PDF приложен)."
+  },
+  "general": [
+    {
+      "id": "gde-vsyo-najti",
+      "title_ru": "Где всё найти: меню и прокачка",
+      "subtitle_ru": "Меню и прокачка",
+      "items": [
+        {
+          "num": "I",
+          "title_ru": "Инсигнии и озарение",
+          "text_ru": "Персонажи → Симуляция. Вкладка открывается после «Умственного прорыва: I». Для теста нужна репутация 20."
+        },
+        {
+          "num": "II",
+          "title_ru": "Где фармить комплект",
+          "text_ru": "Повестка дня → испытания детектива → Ревизия инсигний. Для бонуса надень 4 предмета одного набора."
+        },
+        {
+          "num": "III",
+          "title_ru": "Как настроить реактор",
+          "text_ru": "Напарники → Настроить реактор. Ячейки стоят 1, 2 и 4 мощности. Лимит на всю команду, одинаковый катализатор ставится одному герою."
+        },
+        {
+          "num": "IV",
+          "title_ru": "Как включить эффект",
+          "text_ru": "Заполни энергию активного героя ударами. Переключись на носителя катализатора: он войдёт с тактической атакой."
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "num": "01",
+      "name_ru": "Альф",
+      "name_en": "Alf",
+      "stars": 4,
+      "line_ru": "Игнис · Герой · Урон резонансом",
+      "motif_ru": "Тайна устава",
+      "motif_en": "The Ordinance Mystery",
+      "insignia_ru": "Иллюзия жизни",
+      "insignia_en": "Illusion of Life",
+      "insignia_count": 4,
+      "epiphany_ru": "Пока смерть не разлучит нас",
+      "epiphany_en": "Till Death Do Us Part",
+      "catalysts_ru": [
+        "Концентрированная азотная кислота"
+      ],
+      "catalysts_en": [
+        "Concentrated Nitric Acid"
+      ],
+      "priority_ru": "Шанс крита резонанса → множитель крита резонанса → атака",
+      "how_to_play_ru": "Бюджетный боец дальнего боя. Вводи через тактическую атаку, чтобы сразу получить запас боеприпасов."
+    },
+    {
+      "num": "02",
+      "name_ru": "Бентам",
+      "name_en": "Bentham",
+      "stars": 4,
+      "line_ru": "Гляцио · Изгой · Урон резонансом",
+      "motif_ru": "Тайна офиса",
+      "motif_en": "The Office Mystery",
+      "insignia_ru": "Иллюзия жизни",
+      "insignia_en": "Illusion of Life",
+      "insignia_count": 4,
+      "epiphany_ru": "Убить то, что любишь",
+      "epiphany_en": "Killing That Which You Love",
+      "catalysts_ru": [
+        "Концентрированная азотная кислота"
+      ],
+      "catalysts_en": [
+        "Concentrated Nitric Acid"
+      ],
+      "priority_ru": "Шанс крита резонанса → множитель крита резонанса → атака",
+      "how_to_play_ru": "Дай Бентаму время на поле. Аргос — хороший напарник для отряда Гляцио."
+    },
+    {
+      "num": "03",
+      "name_ru": "Корделия",
+      "name_en": "Cordelia",
+      "stars": 4,
+      "line_ru": "Игнис · Жертва · Оглушение",
+      "motif_ru": "Тайна юности",
+      "motif_en": "The Adolescence Mystery",
+      "insignia_ru": "Шестерёнки города",
+      "insignia_en": "Cogs of the City",
+      "insignia_count": 4,
+      "epiphany_ru": "Лесть и честность",
+      "epiphany_en": "Flattery and Honesty",
+      "catalysts_ru": [
+        "Вольфрамит",
+        "Железный купорос"
+      ],
+      "catalysts_en": [
+        "Wolframite",
+        "Green Vitriol"
+      ],
+      "priority_ru": "Урон пробития",
+      "how_to_play_ru": "Оглуши врага приёмами и передай поле Золушке. Сначала прокачай пробитие."
+    },
+    {
+      "num": "04",
+      "name_ru": "Капитан Бабах",
+      "name_en": "Captain Kaboom",
+      "stars": 4,
+      "line_ru": "Радиацио · Спаситель · Оглушение",
+      "motif_ru": "Тайна будущего взрослого",
+      "motif_en": "The Would-Be Adult Mystery",
+      "insignia_ru": "Шестерёнки города",
+      "insignia_en": "Cogs of the City",
+      "insignia_count": 4,
+      "epiphany_ru": "История потерпевшего крушение",
+      "epiphany_en": "The Castaway's Tale",
+      "catalysts_ru": [
+        "Гудроний",
+        "Флуоресцентный уран"
+      ],
+      "catalysts_en": [
+        "Asphaltium",
+        "Fluorescent Uranium"
+      ],
+      "priority_ru": "Урон пробития",
+      "how_to_play_ru": "Выводи перед главным бойцом. Тактическая атака накладывает «Травму», а второй катализатор продлевает её."
+    },
+    {
+      "num": "05",
+      "name_ru": "Лорин",
+      "name_en": "Lorin",
+      "stars": 4,
+      "line_ru": "Фульмен · Страж · Оглушение",
+      "motif_ru": "Тайна формализма",
+      "motif_en": "The Formalism Mystery",
+      "insignia_ru": "Элитарность",
+      "insignia_en": "Elitism",
+      "insignia_count": 4,
+      "epiphany_ru": "Громовой удар",
+      "epiphany_en": "Thunderous Strike",
+      "catalysts_ru": [
+        "Золотой песок"
+      ],
+      "catalysts_en": [
+        "Aurum Sand"
+      ],
+      "priority_ru": "Урон пробития → атака",
+      "how_to_play_ru": "Оглушай врагов для Рекса. Приёмы Лорина активируют бонус комплекта на пробитие."
+    },
+    {
+      "num": "06",
+      "name_ru": "Аргос",
+      "name_en": "Argos",
+      "stars": 4,
+      "line_ru": "Гляцио · Свидетель · Поддержка гляцио",
+      "motif_ru": "Тайна двуличия",
+      "motif_en": "The Duplicity Mystery",
+      "insignia_ru": "С серебряной ложкой во рту",
+      "insignia_en": "Born With a Silver Spoon",
+      "insignia_count": 4,
+      "epiphany_ru": "Цирюльник из Мэдоу",
+      "epiphany_en": "The Barber of Meadow",
+      "catalysts_ru": [
+        "Вольфрамит",
+        "Железный купорос"
+      ],
+      "catalysts_en": [
+        "Wolframite",
+        "Green Vitriol"
+      ],
+      "priority_ru": "Эффективность зарядки сверхспособности",
+      "how_to_play_ru": "Используй усиления Аргоса перед выходом Бентама. Связка катализаторов расходует здоровье — пригодится лечение."
+    },
+    {
+      "num": "07",
+      "name_ru": "Гримм",
+      "name_en": "Grimm",
+      "stars": 4,
+      "line_ru": "Фульмен · Свидетель · Поддержка фульмен",
+      "motif_ru": "Тайна спящей красавицы",
+      "motif_en": "The Sleeping Beauty Mystery",
+      "insignia_ru": "С серебряной ложкой во рту",
+      "insignia_en": "Born With a Silver Spoon",
+      "insignia_count": 4,
+      "epiphany_ru": "Смерть чиновника",
+      "epiphany_en": "Death of a Clerk",
+      "catalysts_ru": [
+        "Вольфрамит",
+        "Железный купорос"
+      ],
+      "catalysts_en": [
+        "Wolframite",
+        "Green Vitriol"
+      ],
+      "priority_ru": "Эффективность зарядки сверхспособности",
+      "how_to_play_ru": "Поставь к Рексу, чтобы усилить его урон. Введи Гримма тактической атакой до выхода основного бойца."
+    },
+    {
+      "num": "08",
+      "name_ru": "Гуча",
+      "name_en": "Gucia",
+      "stars": 4,
+      "line_ru": "Альба · Спаситель · Поддержка резонанса",
+      "motif_ru": "Тайна Белоснежки",
+      "motif_en": "The Snow White Mystery",
+      "insignia_ru": "С серебряной ложкой во рту",
+      "insignia_en": "Born With a Silver Spoon",
+      "insignia_count": 4,
+      "epiphany_ru": "Превращение",
+      "epiphany_en": "The Metamorphosis",
+      "catalysts_ru": [
+        "Гудроний",
+        "Флуоресцентный уран"
+      ],
+      "catalysts_en": [
+        "Asphaltium",
+        "Fluorescent Uranium"
+      ],
+      "priority_ru": "Эффективность зарядки сверхспособности",
+      "how_to_play_ru": "Начни с частых сверхспособностей. Через тактическую атаку можно ослабить цель перед выходом дамагера."
+    },
+    {
+      "num": "09",
+      "name_ru": "Скинк",
+      "name_en": "Skink",
+      "stars": 4,
+      "line_ru": "Радиацио · Изгой · Поддержка радиацио",
+      "motif_ru": "Тайна чешуйчатого странника",
+      "motif_en": "The Scaled Sojourner Mystery",
+      "insignia_ru": "С серебряной ложкой во рту",
+      "insignia_en": "Born With a Silver Spoon",
+      "insignia_count": 4,
+      "epiphany_ru": "Корона злодея",
+      "epiphany_en": "Villainous Crown",
+      "catalysts_ru": [
+        "Вольфрамит",
+        "Железный купорос"
+      ],
+      "catalysts_en": [
+        "Wolframite",
+        "Green Vitriol"
+      ],
+      "priority_ru": "Эффективность зарядки сверхспособности",
+      "how_to_play_ru": "Озарение усиливает атаку союзников той же стихии. Особенно уместен в отряде с бойцом Радиацио."
+    },
+    {
+      "num": "10",
+      "name_ru": "Сьюзен",
+      "name_en": "Susan",
+      "stars": 4,
+      "line_ru": "Гравитас · Страж · Поддержка гравитас",
+      "motif_ru": "Тайна тихого дождя",
+      "motif_en": "The Silent Rain Mystery",
+      "insignia_ru": "С серебряной ложкой во рту",
+      "insignia_en": "Born With a Silver Spoon",
+      "insignia_count": 4,
+      "epiphany_ru": "Последний лист",
+      "epiphany_en": "The Last Leaf",
+      "catalysts_ru": [
+        "Гудроний",
+        "Флуоресцентный уран"
+      ],
+      "catalysts_en": [
+        "Asphaltium",
+        "Fluorescent Uranium"
+      ],
+      "priority_ru": "Эффективность зарядки сверхспособности",
+      "how_to_play_ru": "Подходит Детективу. Собери мелких врагов в одном месте и отдай поле союзнику."
+    },
+    {
+      "num": "11",
+      "name_ru": "Фирто",
+      "name_en": "Firtho",
+      "stars": 4,
+      "line_ru": "Радиацио · Страж · Лечение",
+      "motif_ru": "Тайна сердечного ритма",
+      "motif_en": "The Heart Rate Mystery",
+      "insignia_ru": "С серебряной ложкой во рту",
+      "insignia_en": "Born With a Silver Spoon",
+      "insignia_count": 4,
+      "epiphany_ru": "Возвращение из подземного мира",
+      "epiphany_en": "Return From the Underworld",
+      "catalysts_ru": [
+        "Лотосовый агат"
+      ],
+      "catalysts_en": [
+        "Lotus Agate"
+      ],
+      "priority_ru": "Эффективность зарядки сверхспособности",
+      "how_to_play_ru": "Получаешь по сюжету. Агат особенно полезен, если союзник использует катализаторы с кровотечением."
+    },
+    {
+      "num": "12",
+      "name_ru": "Фэй",
+      "name_en": "Feys",
+      "stars": 4,
+      "line_ru": "Гравитас · Страж · Щиты",
+      "motif_ru": "Тайна дикарей",
+      "motif_en": "The Wild Ones Mystery",
+      "insignia_ru": "Кодекс слуги",
+      "insignia_en": "Retainer's Code",
+      "insignia_count": 4,
+      "epiphany_ru": "Прощай, рыцарский век",
+      "epiphany_en": "Farewell, Chivalrous Age",
+      "catalysts_ru": [
+        "Вольфрамит",
+        "Железный купорос"
+      ],
+      "catalysts_en": [
+        "Wolframite",
+        "Green Vitriol"
+      ],
+      "priority_ru": "Эффективность зарядки сверхспособности",
+      "how_to_play_ru": "Бери, если нужны щиты. Купорос заставляет весь отряд терять ОЗ, так что ставь пару с учётом лечения."
+    }
+  ]
+};

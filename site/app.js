@@ -29,6 +29,10 @@
     ? window.SILVER_PALACE_GUIDES
     : {};
 
+  var heroGuidesData = (window.SILVER_PALACE_HERO_GUIDES && typeof window.SILVER_PALACE_HERO_GUIDES === 'object')
+    ? window.SILVER_PALACE_HERO_GUIDES
+    : { characters: [], general: [] };
+
   var l10n = (window.SILVER_PALACE_L10N && typeof window.SILVER_PALACE_L10N === 'object' &&
     window.SILVER_PALACE_L10N.terms) ? window.SILVER_PALACE_L10N.terms : {};
 
@@ -103,6 +107,8 @@
     guideModal: document.getElementById('guide-modal'),
     guideModalBody: document.getElementById('guide-modal-body'),
     guideModalClose: document.getElementById('guide-modal-close'),
+    heroGuidesList: document.getElementById('hero-guides-list'),
+    heroGuidesGeneral: document.getElementById('hero-guides-general'),
     tabCharacters: document.getElementById('tab-characters'),
     tabTeams: document.getElementById('tab-teams'),
     tabReference: document.getElementById('tab-reference'),
@@ -1628,6 +1634,179 @@
     }
   }
 
+  /* Hero guides */
+
+  function heroGuideCharacterMap() {
+    var map = {};
+    (Array.isArray(heroGuidesData.characters) ? heroGuidesData.characters : []).forEach(function (hg) {
+      var c = null;
+      var nameRu = (hg.name_ru || '').trim();
+      var nameEn = (hg.name_en || '').trim().toLowerCase();
+      for (var i = 0; i < characters.length; i++) {
+        if (nameRu && characters[i].name_ru === nameRu) {
+          c = characters[i];
+          break;
+        }
+      }
+      if (!c && nameEn) {
+        for (var j = 0; j < characters.length; j++) {
+          if ((characters[j].name_en || '').trim().toLowerCase() === nameEn) {
+            c = characters[j];
+            break;
+          }
+        }
+      }
+      if (c) {
+        map[String(c.id)] = { hero: hg, character: c };
+      }
+    });
+    return map;
+  }
+
+  function heroGuideField(label, value, sub) {
+    var box = el('div', 'hero-guide-field');
+    box.appendChild(el('div', 'hero-guide-label', label));
+    box.appendChild(el('div', 'hero-guide-value', value || '—'));
+    if (sub) {
+      box.appendChild(el('div', 'hero-guide-sub', sub));
+    }
+    return box;
+  }
+
+  function renderHeroGuideCard(hg, c) {
+    var card = el('article', 'hero-guide-card');
+    var head = el('div', 'hero-guide-card-head');
+    if (c) {
+      head.appendChild(portrait(c, 'hero-guide-portrait', 72));
+    } else {
+      var ph = el('div', 'hero-guide-portrait hero-guide-portrait--empty');
+      ph.setAttribute('aria-hidden', 'true');
+      head.appendChild(ph);
+    }
+    var titleBox = el('div', 'hero-guide-titlebox');
+    titleBox.appendChild(el('div', 'hero-guide-stars', (hg.stars || 4) + '★'));
+    titleBox.appendChild(el('h3', 'hero-guide-name', hg.name_ru || 'Имя уточняется'));
+    if (hg.name_en) {
+      titleBox.appendChild(el('div', 'hero-guide-name-en', hg.name_en));
+    }
+    if (hg.line_ru) {
+      titleBox.appendChild(el('div', 'hero-guide-line', hg.line_ru));
+    }
+    head.appendChild(titleBox);
+    card.appendChild(head);
+
+    var body = el('div', 'hero-guide-body');
+    body.appendChild(heroGuideField('Мотив', hg.motif_ru, hg.motif_en));
+    var insigniaLabel = 'Инсигнии · ' + (hg.insignia_count || 4) + ' предмета';
+    body.appendChild(heroGuideField(insigniaLabel, hg.insignia_ru, hg.insignia_en));
+    body.appendChild(heroGuideField('Озарение', hg.epiphany_ru, hg.epiphany_en));
+    var catRu = Array.isArray(hg.catalysts_ru) ? hg.catalysts_ru.join(' + ') : '';
+    var catEn = Array.isArray(hg.catalysts_en) ? hg.catalysts_en.join(' + ') : '';
+    body.appendChild(heroGuideField('Катализаторы · реактор', catRu, catEn));
+    body.appendChild(heroGuideField('Что качать', hg.priority_ru));
+    body.appendChild(heroGuideField('Как играть', hg.how_to_play_ru));
+    card.appendChild(body);
+    return card;
+  }
+
+  function renderHeroGuidePlaceholder(c) {
+    var card = el('article', 'hero-guide-card hero-guide-card--empty');
+    var head = el('div', 'hero-guide-card-head');
+    head.appendChild(portrait(c, 'hero-guide-portrait', 72));
+    var titleBox = el('div', 'hero-guide-titlebox');
+    titleBox.appendChild(el('div', 'hero-guide-stars', stars(c.rarity)));
+    titleBox.appendChild(el('h3', 'hero-guide-name', nameOf(c)));
+    if (c.name_en) {
+      titleBox.appendChild(el('div', 'hero-guide-name-en', c.name_en));
+    }
+    titleBox.appendChild(el('div', 'hero-guide-line muted', 'Гайд пока не готов'));
+    head.appendChild(titleBox);
+    card.appendChild(head);
+    card.appendChild(el('p', 'hero-guide-empty-note muted', 'Когда появится информация, её можно взять из меню «Симуляция» в игре: вкладка открывается после «Умственного прорыва: I», для теста нужна репутация 20. Фарм комплекта: «Повестка дня» → испытания детектива → «Ревизия инсигний». Реактор: «Напарники» → «Настроить реактор».'));
+    return card;
+  }
+
+  function renderHeroGuideGeneral() {
+    if (!els.heroGuidesGeneral) {
+      return;
+    }
+    els.heroGuidesGeneral.textContent = '';
+    var blocks = Array.isArray(heroGuidesData.general) ? heroGuidesData.general : [];
+    blocks.forEach(function (block) {
+      if (!block || typeof block !== 'object') {
+        return;
+      }
+      var panel = el('div', 'hero-general');
+      var head = el('div', 'hero-general-head');
+      head.appendChild(el('h3', 'hero-general-title', block.title_ru || 'Где всё найти'));
+      if (block.subtitle_ru) {
+        head.appendChild(el('p', 'hero-general-sub muted', block.subtitle_ru));
+      }
+      panel.appendChild(head);
+      var list = el('ol', 'hero-general-list');
+      var items = Array.isArray(block.items) ? block.items : [];
+      items.forEach(function (item) {
+        if (!item) {
+          return;
+        }
+        var li = el('li', 'hero-general-item');
+        var num = el('span', 'hero-general-num', item.num || '');
+        li.appendChild(num);
+        var textBox = el('div', 'hero-general-text');
+        textBox.appendChild(el('div', 'hero-general-item-title', item.title_ru || ''));
+        textBox.appendChild(el('p', 'hero-general-item-text', item.text_ru || ''));
+        li.appendChild(textBox);
+        list.appendChild(li);
+      });
+      panel.appendChild(list);
+      els.heroGuidesGeneral.appendChild(panel);
+    });
+  }
+
+  function renderHeroGuides() {
+    if (!els.heroGuidesList) {
+      return;
+    }
+    els.heroGuidesList.textContent = '';
+    var map = heroGuideCharacterMap();
+    var guidesList = Array.isArray(heroGuidesData.characters) ? heroGuidesData.characters : [];
+
+    // Render guides in source order.
+    guidesList.forEach(function (hg) {
+      var c = null;
+      var nameRu = (hg.name_ru || '').trim();
+      var nameEn = (hg.name_en || '').trim().toLowerCase();
+      for (var i = 0; i < characters.length; i++) {
+        if (nameRu && characters[i].name_ru === nameRu) { c = characters[i]; break; }
+      }
+      if (!c && nameEn) {
+        for (var j = 0; j < characters.length; j++) {
+          if ((characters[j].name_en || '').trim().toLowerCase() === nameEn) { c = characters[j]; break; }
+        }
+      }
+      if (state.guideCharacter !== 'all' && (!c || String(c.id) !== String(state.guideCharacter))) {
+        return;
+      }
+      els.heroGuidesList.appendChild(renderHeroGuideCard(hg, c));
+    });
+
+    // Placeholders for characters without a hero guide.
+    characters.forEach(function (c) {
+      if (map[String(c.id)]) {
+        return;
+      }
+      if (state.guideCharacter !== 'all' && String(c.id) !== String(state.guideCharacter)) {
+        return;
+      }
+      els.heroGuidesList.appendChild(renderHeroGuidePlaceholder(c));
+    });
+
+    renderHeroGuideGeneral();
+    if (els.heroGuidesGeneral) {
+      els.heroGuidesGeneral.hidden = state.guideCharacter !== 'all';
+    }
+  }
+
   /* Tabs */
 
   function renderBadges() {
@@ -1664,6 +1843,7 @@
       renderTeams();
       renderPick();
     } else if (tab === 'guides') {
+      renderHeroGuides();
       renderGuides();
     } else {
       renderReference();
@@ -1677,6 +1857,7 @@
     renderTeam();
     renderTeams();
     renderPick();
+    renderHeroGuides();
     renderGuides();
     if (currentDetail) {
       renderDetail(currentDetail);
@@ -1745,6 +1926,7 @@
     if (els.guideCharacter) {
       els.guideCharacter.addEventListener('change', function () {
         state.guideCharacter = els.guideCharacter.value;
+        renderHeroGuides();
         renderGuides();
       });
     }

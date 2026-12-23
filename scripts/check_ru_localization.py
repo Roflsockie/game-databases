@@ -19,6 +19,7 @@ FILES = [
     "combat.json",
     "builds.json",
     "guides.json",
+    "hero-guides.json",
 ]
 
 SKIP_KEYS = {
