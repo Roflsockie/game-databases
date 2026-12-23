@@ -4,315 +4,111 @@
     "insignia": "https://www.silverpalace-wiki.wiki/media/implement-illusion-of-life-piece-71705071.webp",
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-till-death-do-us-part-gear-72500018.webp",
     "catalysts": [
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+      "poster crop"
     ],
-    "insignia_pieces": [
-      {
-        "name": "Head",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-illusion-of-life-piece-71705071.webp"
-      },
-      {
-        "name": "Neck",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-illusion-of-life-piece-71705071.webp"
-      },
-      {
-        "name": "Secondary Weapon",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-illusion-of-life-piece-71705071.webp"
-      },
-      {
-        "name": "Accessory",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-illusion-of-life-piece-71705071.webp"
-      }
-    ]
+    "insignia_pieces": "poster crop"
   },
   "bentham": {
     "motif": "https://www.silverpalace-wiki.wiki/media/motive-12043001-the-office-mystery.webp",
     "insignia": "https://www.silverpalace-wiki.wiki/media/implement-illusion-of-life-piece-71705071.webp",
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-killing-that-which-you-love-gear-72500023.webp",
     "catalysts": [
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+      "poster crop"
     ],
-    "insignia_pieces": [
-      {
-        "name": "Head",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-illusion-of-life-piece-71705071.webp"
-      },
-      {
-        "name": "Neck",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-illusion-of-life-piece-71705071.webp"
-      },
-      {
-        "name": "Secondary Weapon",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-illusion-of-life-piece-71705071.webp"
-      },
-      {
-        "name": "Accessory",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-illusion-of-life-piece-71705071.webp"
-      }
-    ]
+    "insignia_pieces": "poster crop"
   },
   "cordelia": {
     "insignia": "https://www.silverpalace-wiki.wiki/media/implement-cogs-of-the-city-piece-71705061.webp",
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-flattery-and-honesty-gear-72500013.webp",
     "catalysts": [
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+      "poster crop",
+      "poster crop"
     ],
-    "insignia_pieces": [
-      {
-        "name": "Head",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-cogs-of-the-city-piece-71705061.webp"
-      },
-      {
-        "name": "Neck",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-cogs-of-the-city-piece-71705061.webp"
-      },
-      {
-        "name": "Secondary Weapon",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-cogs-of-the-city-piece-71705061.webp"
-      },
-      {
-        "name": "Accessory",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-cogs-of-the-city-piece-71705061.webp"
-      }
-    ]
+    "insignia_pieces": "poster crop"
   },
   "captain-kaboom": {
     "insignia": "https://www.silverpalace-wiki.wiki/media/implement-cogs-of-the-city-piece-71705061.webp",
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-the-castaway-s-tale-gear-72500020.webp",
     "catalysts": [
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+      "poster crop",
+      "poster crop"
     ],
-    "insignia_pieces": [
-      {
-        "name": "Head",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-cogs-of-the-city-piece-71705061.webp"
-      },
-      {
-        "name": "Neck",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-cogs-of-the-city-piece-71705061.webp"
-      },
-      {
-        "name": "Secondary Weapon",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-cogs-of-the-city-piece-71705061.webp"
-      },
-      {
-        "name": "Accessory",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-cogs-of-the-city-piece-71705061.webp"
-      }
-    ]
+    "insignia_pieces": "poster crop"
   },
   "lorin": {
     "motif": "https://www.silverpalace-wiki.wiki/media/motive-12042002-the-formalism-mystery.webp",
     "insignia": "https://www.silverpalace-wiki.wiki/media/implement-elitism-piece-71705081.webp",
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-thunderous-strike-gear-72500022.webp",
     "catalysts": [
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-fulmen.webp"
+      "poster crop"
     ],
-    "insignia_pieces": [
-      {
-        "name": "Head",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-elitism-piece-71705081.webp"
-      },
-      {
-        "name": "Neck",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-elitism-piece-71705081.webp"
-      },
-      {
-        "name": "Secondary Weapon",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-elitism-piece-71705081.webp"
-      },
-      {
-        "name": "Accessory",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-elitism-piece-71705081.webp"
-      }
-    ]
+    "insignia_pieces": "poster crop"
   },
   "argos": {
     "insignia": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp",
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-the-barber-of-meadow-gear-72500030.webp",
     "catalysts": [
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+      "poster crop",
+      "poster crop"
     ],
-    "insignia_pieces": [
-      {
-        "name": "Head",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      },
-      {
-        "name": "Neck",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      },
-      {
-        "name": "Secondary Weapon",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      },
-      {
-        "name": "Accessory",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      }
-    ]
+    "insignia_pieces": "poster crop"
   },
   "grimm": {
     "insignia": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp",
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-death-of-a-clerk-gear-72500027.webp",
     "catalysts": [
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+      "poster crop",
+      "poster crop"
     ],
-    "insignia_pieces": [
-      {
-        "name": "Head",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      },
-      {
-        "name": "Neck",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      },
-      {
-        "name": "Secondary Weapon",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      },
-      {
-        "name": "Accessory",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      }
-    ]
+    "insignia_pieces": "poster crop"
   },
   "gucia": {
     "insignia": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp",
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-the-metamorphosis-gear-72500029.webp",
     "catalysts": [
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+      "poster crop",
+      "poster crop"
     ],
-    "insignia_pieces": [
-      {
-        "name": "Head",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      },
-      {
-        "name": "Neck",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      },
-      {
-        "name": "Secondary Weapon",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      },
-      {
-        "name": "Accessory",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      }
-    ]
+    "insignia_pieces": "poster crop"
   },
   "skink": {
     "motif": "https://www.silverpalace-wiki.wiki/media/motive-12043005-the-scaled-sojourner-mystery.webp",
     "insignia": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp",
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-villainous-crown-gear-72500015.webp",
     "catalysts": [
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+      "poster crop",
+      "poster crop"
     ],
-    "insignia_pieces": [
-      {
-        "name": "Head",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      },
-      {
-        "name": "Neck",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      },
-      {
-        "name": "Secondary Weapon",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      },
-      {
-        "name": "Accessory",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      }
-    ]
+    "insignia_pieces": "poster crop"
   },
   "susan": {
     "motif": "https://www.silverpalace-wiki.wiki/media/motive-12042005-the-silent-rain-mystery.webp",
     "insignia": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp",
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-the-last-leaf-gear-72500009.webp",
     "catalysts": [
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+      "poster crop",
+      "poster crop"
     ],
-    "insignia_pieces": [
-      {
-        "name": "Head",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      },
-      {
-        "name": "Neck",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      },
-      {
-        "name": "Secondary Weapon",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      },
-      {
-        "name": "Accessory",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      }
-    ]
+    "insignia_pieces": "poster crop"
   },
   "firtho": {
     "motif": "https://www.silverpalace-wiki.wiki/media/motive-12042001-the-heart-rate-mystery.webp",
     "insignia": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp",
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-return-from-the-underworld-gear-72500028.webp",
     "catalysts": [
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+      "poster crop"
     ],
-    "insignia_pieces": [
-      {
-        "name": "Head",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      },
-      {
-        "name": "Neck",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      },
-      {
-        "name": "Secondary Weapon",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      },
-      {
-        "name": "Accessory",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
-      }
-    ]
+    "insignia_pieces": "poster crop"
   },
   "feys": {
     "motif": "https://www.silverpalace-wiki.wiki/media/motive-12042003-the-wild-ones-mystery.webp",
     "insignia": "https://www.silverpalace-wiki.wiki/media/implement-retainer-s-code-piece-71705031.webp",
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-farewell-chivalrous-age-gear-72500024.webp",
     "catalysts": [
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+      "poster crop",
+      "poster crop"
     ],
-    "insignia_pieces": [
-      {
-        "name": "Head",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-retainer-s-code-piece-71705031.webp"
-      },
-      {
-        "name": "Neck",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-retainer-s-code-piece-71705031.webp"
-      },
-      {
-        "name": "Secondary Weapon",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-retainer-s-code-piece-71705031.webp"
-      },
-      {
-        "name": "Accessory",
-        "url": "https://www.silverpalace-wiki.wiki/media/implement-retainer-s-code-piece-71705031.webp"
-      }
-    ]
+    "insignia_pieces": "poster crop"
   },
   "_fallback_motifs": [
     "cordelia",

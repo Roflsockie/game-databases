@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """Fetch transparent item icons from the Silver Palace wiki for hero guides.
 
-Reads data/silver-palace/hero-guides.json, finds the icon URL for each hero's
-motif, implement set (insignia), epiphany and catalysts on the wiki pages, and
-downloads them into site/assets/hero-guides/ under the existing file names
+Reads data/silver-palace/hero-guides.json and manages icons in
+site/assets/hero-guides/ under the existing file names
 (<slug>-motif.webp, <slug>-ins1..4.webp, <slug>-epiphany.webp,
 <slug>-cat1..N.webp).
 
-Records the source URL of every downloaded asset in
-site/assets/hero-guides/icon-sources.json so future heroes can reuse the lookup.
+Source priority:
+- Motif: wiki motive icon; if absent, keep the poster crop and remove its light
+  plate (bright pixels made transparent).
+- Insignia (4 pieces): poster crops (ins1..4) are the source of truth and are
+  never overwritten. The wiki set emblem URL is recorded as the set icon. If a
+  poster crop is missing, fall back to the wiki set icon for all 4 slots.
+- Catalysts (cat1..N): poster crops are the source of truth. If missing, fall
+  back to the per-type wiki catalyst icon (resolved by catalyst name).
+- Epiphany: wiki epiphany icon.
 
-Items without a wiki icon are reported and left as poster-crop fallbacks; for
-motifs the light plate is removed from the crop (bright pixels made transparent)
-so no white background remains on the dark card.
+Records sources in site/assets/hero-guides/icon-sources.json.
 """
 
 import difflib
@@ -28,11 +32,8 @@ ASSETS = ROOT / "site" / "assets" / "hero-guides"
 MANIFEST = ASSETS / "icon-sources.json"
 BASE = "https://www.silverpalace-wiki.wiki"
 
-# The implement (insignia) set is a 4-piece set (Head, Neck, Secondary Weapon,
-# Accessory). The wiki exposes one icon per set, shared by all four pieces.
 INSIGNIA_PIECE_NAMES = ["Head", "Neck", "Secondary Weapon", "Accessory"]
 
-# Catalyst names in the game data do not always match the wiki slug spelling.
 CATALYST_ALIASES = {
     "asphaltium": "asphaltnium",
 }
@@ -60,7 +61,6 @@ def media_ids(html):
 
 
 def find_media_id(ids, slug):
-    # Exact containment only; no fuzzy fallback, so unrelated items are not matched.
     if not slug:
         return None
     for mid in ids:
@@ -76,7 +76,6 @@ def download(url, dest):
 
 
 def remove_light_plate(path):
-    """Make bright (light-plate) pixels transparent in a poster crop."""
     try:
         from PIL import Image
     except Exception:
@@ -99,14 +98,13 @@ def remove_light_plate(path):
 
 
 def catalyst_type_map(html):
-    """Map catalyst name slug (without type prefix) -> element type."""
     result = {}
     arts = re.findall(r"<article[^>]*>.*?</article>", html, re.S)
     for a in arts:
         eid = re.search(r'data-entry-id="entry-catalyst-([^"]+)"', a)
         if not eid:
             continue
-        slug = eid.group(1)  # e.g. omni-concentrated-nitric-acid
+        slug = eid.group(1)
         parts = slug.split("-", 1)
         if len(parts) != 2:
             continue
@@ -121,15 +119,19 @@ def resolve_catalyst_type(name, type_map):
         key = CATALYST_ALIASES[key]
     if key in type_map:
         return type_map[key]
-    # Substring containment either way.
     for name_part, ctype in type_map.items():
         if key in name_part or name_part in key:
             return ctype
-    # Fuzzy on the name parts.
     match = difflib.get_close_matches(key, list(type_map.keys()), n=1, cutoff=0.7)
     if match:
         return type_map[match[0]]
     return None
+
+
+def poster_crop_exists(slug, kind, index=None):
+    if index is None:
+        return (ASSETS / ("%s-%s.webp" % (slug, kind))).exists()
+    return (ASSETS / ("%s-%s%d.webp" % (slug, kind, index))).exists()
 
 
 def main():
@@ -193,23 +195,34 @@ def main():
             else:
                 print("   could not remove light plate from %s" % dest.name)
 
-        # Insignia / implement set
+        # Insignia / implement set emblem (wiki URL recorded as set icon)
         insignia_slug = slugify(hero.get("insignia_en"))
         mid = find_media_id(implement_ids, insignia_slug)
+        set_url = None
         if mid:
-            url = "%s/media/%s.webp" % (BASE, mid)
-            for n in range(1, 5):
-                dest = ASSETS / ("%s-ins%d.webp" % (slug, n))
-                download(url, dest)
-            manifest[slug]["insignia"] = url
-            # The wiki exposes one icon per set; all 4 pieces share it.
-            manifest[slug]["insignia_pieces"] = [
-                {"name": name, "url": url} for name in INSIGNIA_PIECE_NAMES
-            ]
-            print("OK insignia: %s -> %s (1 set icon shared by 4 pieces)" % (hero.get("name_en"), mid))
+            set_url = "%s/media/%s.webp" % (BASE, mid)
+            manifest[slug]["insignia"] = set_url
+            print("OK insignia set emblem: %s -> %s" % (hero.get("name_en"), mid))
         else:
             missing.append("%s: insignia %s" % (hero.get("name_ru") or slug, hero.get("insignia_en")))
             print("MISSING insignia: %s (%s)" % (hero.get("name_ru"), hero.get("insignia_en")))
+
+        # Insignia pieces: poster crops are the source of truth.
+        pieces_present = all(poster_crop_exists(slug, "ins", n) for n in range(1, 5))
+        if pieces_present:
+            manifest[slug]["insignia_pieces"] = "poster crop"
+            print("   insignia pieces: poster crop (4 distinct)")
+        else:
+            # Fallback: wiki set icon for all 4 slots.
+            if set_url:
+                for n in range(1, 5):
+                    dest = ASSETS / ("%s-ins%d.webp" % (slug, n))
+                    download(set_url, dest)
+                manifest[slug]["insignia_pieces"] = "wiki set icon (fallback)"
+                print("   insignia pieces: wiki set icon fallback")
+            else:
+                manifest[slug]["insignia_pieces"] = "missing"
+                missing.append("%s: insignia pieces (no poster crop, no wiki icon)" % (hero.get("name_ru") or slug))
 
         # Epiphany
         epiphany_slug = slugify(hero.get("epiphany_en"))
@@ -224,22 +237,28 @@ def main():
             missing.append("%s: epiphany %s" % (hero.get("name_ru") or slug, hero.get("epiphany_en")))
             print("MISSING epiphany: %s (%s)" % (hero.get("name_ru"), hero.get("epiphany_en")))
 
-        # Catalysts
+        # Catalysts: poster crops are the source of truth.
         catalysts = hero.get("catalysts_en")
         if not isinstance(catalysts, list):
             catalysts = []
+        cat_count = len(catalysts)
         manifest[slug]["catalysts"] = []
         for index, cname in enumerate(catalysts, start=1):
-            ctype = resolve_catalyst_type(cname, cat_type_map)
-            if ctype:
-                url = "%s/media/catalyst-catalyst-%s.webp" % (BASE, ctype)
-                dest = ASSETS / ("%s-cat%d.webp" % (slug, index))
-                download(url, dest)
-                manifest[slug]["catalysts"].append(url)
-                print("OK catalyst: %s -> %s (%s)" % (hero.get("name_en"), cname, ctype))
+            dest = ASSETS / ("%s-cat%d.webp" % (slug, index))
+            if dest.exists():
+                manifest[slug]["catalysts"].append("poster crop")
+                print("OK catalyst: %s -> %s (poster crop)" % (hero.get("name_en"), cname))
             else:
-                missing.append("%s: catalyst %s" % (hero.get("name_ru") or slug, cname))
-                print("MISSING catalyst: %s (%s)" % (hero.get("name_ru"), cname))
+                ctype = resolve_catalyst_type(cname, cat_type_map)
+                if ctype:
+                    url = "%s/media/catalyst-catalyst-%s.webp" % (BASE, ctype)
+                    download(url, dest)
+                    manifest[slug]["catalysts"].append(url)
+                    print("OK catalyst: %s -> %s (%s, wiki fallback)" % (hero.get("name_en"), cname, ctype))
+                else:
+                    manifest[slug]["catalysts"].append("missing")
+                    missing.append("%s: catalyst %s" % (hero.get("name_ru") or slug, cname))
+                    print("MISSING catalyst: %s (%s)" % (hero.get("name_ru"), cname))
 
     manifest["_fallback_motifs"] = fallback_motifs
     MANIFEST.write_text(
@@ -261,3 +280,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+EOF
