@@ -324,6 +324,39 @@
       "priority_ru": "Эффективность зарядки сверхспособности",
       "how_to_play_ru": "Бери, если нужны щиты. Купорос заставляет весь отряд терять ОЗ, так что ставь пару с учётом лечения.",
       "slug": "feys"
+    },
+    {
+      "num": "13",
+      "name_ru": "Золушка",
+      "name_en": "Cinderella",
+      "stars": 5,
+      "line_ru": "Игнис · Отступник · Урон приёмами",
+      "motif_ru": "Тайна горящего камня",
+      "motif_en": "The Burning Stone Mystery",
+      "insignia_ru": "Угли и пламя",
+      "insignia_en": "Embers and Flame",
+      "insignia_count": 4,
+      "epiphany_ru": "Золушка",
+      "epiphany_en": "Cinderella",
+      "catalysts_ru": [
+        "Соли пламени",
+        "Гальмей",
+        "Тигровый глаз"
+      ],
+      "catalysts_en": [
+        "Blaze Salts",
+        "Galmei",
+        "Tiger's Eye"
+      ],
+      "priority_ru": "Шанс крита = урон крита → сила атаки % → уровни навыков → бонус урона навыка → бонус урона заряженной атаки",
+      "how_to_play_ru": "Сверхспособность включает «Закалку» на 12 секунд. В ней копи перегрев комбо обычных атак и бей усиленной заряженной атакой. Навык переплавляет «Пламя мести».",
+      "slug": "cinderella",
+      "insignia_pieces_en": [
+        "Death Is Now the Phoenix' Nest",
+        "Eyes of Flickering Flame",
+        "Soul-Shaking Blaze",
+        "To Wait, or to Hope"
+      ]
     }
   ]
 }

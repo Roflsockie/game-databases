@@ -75,6 +75,13 @@ def download(url, dest):
         dest.write_bytes(response.read())
 
 
+def piece_slug(name):
+    # silverpalace.gg uses /img/imp/piece-<slug>.webp
+    value = (name or "").lower().replace("'", "")
+    value = re.sub(r"[^a-z0-9]+", "-", value).strip("-")
+    return value
+
+
 def remove_light_plate(path):
     try:
         from PIL import Image
@@ -264,8 +271,31 @@ def main():
             manifest[slug]["insignia_pieces"] = "poster crop"
             print("   insignia pieces: poster crop (4 distinct)")
         else:
-            # Fallback: wiki set icon for all 4 slots.
-            if set_url:
+            piece_names = hero.get("insignia_pieces_en")
+            if isinstance(piece_names, list) and len(piece_names) >= 4:
+                # Distinct piece icons from silverpalace.gg (RGBA webp).
+                ok = True
+                for n in range(1, 5):
+                    name = piece_names[n - 1]
+                    url = "https://silverpalace.gg/img/imp/piece-%s.webp" % piece_slug(name)
+                    dest = ASSETS / ("%s-ins%d.webp" % (slug, n))
+                    try:
+                        download(url, dest)
+                    except Exception as e:
+                        ok = False
+                        print("   ERROR downloading %s: %s" % (url, e))
+                if ok:
+                    manifest[slug]["insignia_pieces"] = "silverpalace.gg piece icons (4 distinct)"
+                    manifest[slug]["insignia_piece_sources"] = [
+                        "https://silverpalace.gg/img/imp/piece-%s.webp" % piece_slug(piece_names[n - 1])
+                        for n in range(1, 5)
+                    ]
+                    print("   insignia pieces: silverpalace.gg (4 distinct)")
+                else:
+                    manifest[slug]["insignia_pieces"] = "missing"
+                    missing.append("%s: insignia pieces (download failed)" % (hero.get("name_ru") or slug))
+            elif set_url:
+                # Fallback: wiki set emblem for all 4 slots.
                 for n in range(1, 5):
                     dest = ASSETS / ("%s-ins%d.webp" % (slug, n))
                     download(set_url, dest)
@@ -332,4 +362,3 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
-EOF

@@ -116,5 +116,22 @@
     "argos",
     "grimm",
     "gucia"
-  ]
+  ],
+  "cinderella": {
+    "motif": "https://www.silverpalace-wiki.wiki/media/motive-12053001-the-burning-stone-mystery.webp",
+    "insignia": "https://www.silverpalace-wiki.wiki/media/implement-embers-and-flame-piece-71705131.webp",
+    "insignia_pieces": "silverpalace.gg piece icons (4 distinct)",
+    "insignia_piece_sources": [
+      "https://silverpalace.gg/img/imp/piece-death-is-now-the-phoenix-nest.webp",
+      "https://silverpalace.gg/img/imp/piece-eyes-of-flickering-flame.webp",
+      "https://silverpalace.gg/img/imp/piece-soul-shaking-blaze.webp",
+      "https://silverpalace.gg/img/imp/piece-to-wait-or-to-hope.webp"
+    ],
+    "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-cinderella-gear-72500017.webp",
+    "catalysts": [
+      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-ignis.webp",
+      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-ignis.webp",
+      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-ignis.webp"
+    ]
+  }
 }
