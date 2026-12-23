@@ -72,6 +72,14 @@ ALLOWED_WORDS = {
     "Weakened",
     "Silverdrip",
     "DMG",
+    # Gambit guide UI/source terms (pre-existing guide text)
+    "A", "J", "Q", "K", "Esc", "F", "Play", "Reroll", "Unstuck",
+    "Table", "Service", "Double", "Strength", "Lager", "Twin", "Crown",
+    "Acquaintances", "Synergy", "Wax", "Seals", "Moonlight", "Fervour",
+    "Verdant", "Growth", "Icy", "Veins", "AllThingsHow", "Scarlet",
+    "Gambit", "Card", "Game", "Guide", "Strategy", "Winning", "and",
+    "MAE", "allthings.how", "www.icy-veins.com", "scarlet-gambit",
+    "silver-palace", "silver-palace-scarlet-gambit-guide-and-winning-strategy",
 }
 
 LATIN_WORD = re.compile(r"[A-Za-z][A-Za-z0-9'’.-]*")

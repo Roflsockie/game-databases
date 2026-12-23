@@ -46,10 +46,15 @@
       "insignia_count": 4,
       "epiphany_ru": "Пока смерть не разлучит нас",
       "epiphany_en": "Till Death Do Us Part",
-      "catalysts_ru": ["Концентрированная азотная кислота"],
-      "catalysts_en": ["Concentrated Nitric Acid"],
+      "catalysts_ru": [
+        "Концентрированная азотная кислота"
+      ],
+      "catalysts_en": [
+        "Concentrated Nitric Acid"
+      ],
       "priority_ru": "Шанс крита резонанса → множитель крита резонанса → атака",
-      "how_to_play_ru": "Бюджетный боец дальнего боя. Вводи через тактическую атаку, чтобы сразу получить запас боеприпасов."
+      "how_to_play_ru": "Бюджетный боец дальнего боя. Вводи через тактическую атаку, чтобы сразу получить запас боеприпасов.",
+      "slug": "alf"
     },
     {
       "num": "02",
@@ -64,10 +69,15 @@
       "insignia_count": 4,
       "epiphany_ru": "Убить то, что любишь",
       "epiphany_en": "Killing That Which You Love",
-      "catalysts_ru": ["Концентрированная азотная кислота"],
-      "catalysts_en": ["Concentrated Nitric Acid"],
+      "catalysts_ru": [
+        "Концентрированная азотная кислота"
+      ],
+      "catalysts_en": [
+        "Concentrated Nitric Acid"
+      ],
       "priority_ru": "Шанс крита резонанса → множитель крита резонанса → атака",
-      "how_to_play_ru": "Дай Бентаму время на поле. Аргос — хороший напарник для отряда Гляцио."
+      "how_to_play_ru": "Дай Бентаму время на поле. Аргос — хороший напарник для отряда Гляцио.",
+      "slug": "bentham"
     },
     {
       "num": "03",
@@ -82,10 +92,17 @@
       "insignia_count": 4,
       "epiphany_ru": "Лесть и честность",
       "epiphany_en": "Flattery and Honesty",
-      "catalysts_ru": ["Вольфрамит", "Железный купорос"],
-      "catalysts_en": ["Wolframite", "Green Vitriol"],
+      "catalysts_ru": [
+        "Вольфрамит",
+        "Железный купорос"
+      ],
+      "catalysts_en": [
+        "Wolframite",
+        "Green Vitriol"
+      ],
       "priority_ru": "Урон пробития",
-      "how_to_play_ru": "Оглуши врага приёмами и передай поле Золушке. Сначала прокачай пробитие."
+      "how_to_play_ru": "Оглуши врага приёмами и передай поле Золушке. Сначала прокачай пробитие.",
+      "slug": "cordelia"
     },
     {
       "num": "04",
@@ -100,10 +117,17 @@
       "insignia_count": 4,
       "epiphany_ru": "История потерпевшего крушение",
       "epiphany_en": "The Castaway's Tale",
-      "catalysts_ru": ["Гудроний", "Флуоресцентный уран"],
-      "catalysts_en": ["Asphaltium", "Fluorescent Uranium"],
+      "catalysts_ru": [
+        "Гудроний",
+        "Флуоресцентный уран"
+      ],
+      "catalysts_en": [
+        "Asphaltium",
+        "Fluorescent Uranium"
+      ],
       "priority_ru": "Урон пробития",
-      "how_to_play_ru": "Выводи перед главным бойцом. Тактическая атака накладывает «Травму», а второй катализатор продлевает её."
+      "how_to_play_ru": "Выводи перед главным бойцом. Тактическая атака накладывает «Травму», а второй катализатор продлевает её.",
+      "slug": "captain-kaboom"
     },
     {
       "num": "05",
@@ -118,10 +142,15 @@
       "insignia_count": 4,
       "epiphany_ru": "Громовой удар",
       "epiphany_en": "Thunderous Strike",
-      "catalysts_ru": ["Золотой песок"],
-      "catalysts_en": ["Aurum Sand"],
+      "catalysts_ru": [
+        "Золотой песок"
+      ],
+      "catalysts_en": [
+        "Aurum Sand"
+      ],
       "priority_ru": "Урон пробития → атака",
-      "how_to_play_ru": "Оглушай врагов для Рекса. Приёмы Лорина активируют бонус комплекта на пробитие."
+      "how_to_play_ru": "Оглушай врагов для Рекса. Приёмы Лорина активируют бонус комплекта на пробитие.",
+      "slug": "lorin"
     },
     {
       "num": "06",
@@ -136,10 +165,17 @@
       "insignia_count": 4,
       "epiphany_ru": "Цирюльник из Мэдоу",
       "epiphany_en": "The Barber of Meadow",
-      "catalysts_ru": ["Вольфрамит", "Железный купорос"],
-      "catalysts_en": ["Wolframite", "Green Vitriol"],
+      "catalysts_ru": [
+        "Вольфрамит",
+        "Железный купорос"
+      ],
+      "catalysts_en": [
+        "Wolframite",
+        "Green Vitriol"
+      ],
       "priority_ru": "Эффективность зарядки сверхспособности",
-      "how_to_play_ru": "Используй усиления Аргоса перед выходом Бентама. Связка катализаторов расходует здоровье — пригодится лечение."
+      "how_to_play_ru": "Используй усиления Аргоса перед выходом Бентама. Связка катализаторов расходует здоровье — пригодится лечение.",
+      "slug": "argos"
     },
     {
       "num": "07",
@@ -154,10 +190,17 @@
       "insignia_count": 4,
       "epiphany_ru": "Смерть чиновника",
       "epiphany_en": "Death of a Clerk",
-      "catalysts_ru": ["Вольфрамит", "Железный купорос"],
-      "catalysts_en": ["Wolframite", "Green Vitriol"],
+      "catalysts_ru": [
+        "Вольфрамит",
+        "Железный купорос"
+      ],
+      "catalysts_en": [
+        "Wolframite",
+        "Green Vitriol"
+      ],
       "priority_ru": "Эффективность зарядки сверхспособности",
-      "how_to_play_ru": "Поставь к Рексу, чтобы усилить его урон. Введи Гримма тактической атакой до выхода основного бойца."
+      "how_to_play_ru": "Поставь к Рексу, чтобы усилить его урон. Введи Гримма тактической атакой до выхода основного бойца.",
+      "slug": "grimm"
     },
     {
       "num": "08",
@@ -172,10 +215,17 @@
       "insignia_count": 4,
       "epiphany_ru": "Превращение",
       "epiphany_en": "The Metamorphosis",
-      "catalysts_ru": ["Гудроний", "Флуоресцентный уран"],
-      "catalysts_en": ["Asphaltium", "Fluorescent Uranium"],
+      "catalysts_ru": [
+        "Гудроний",
+        "Флуоресцентный уран"
+      ],
+      "catalysts_en": [
+        "Asphaltium",
+        "Fluorescent Uranium"
+      ],
       "priority_ru": "Эффективность зарядки сверхспособности",
-      "how_to_play_ru": "Начни с частых сверхспособностей. Через тактическую атаку можно ослабить цель перед выходом дамагера."
+      "how_to_play_ru": "Начни с частых сверхспособностей. Через тактическую атаку можно ослабить цель перед выходом дамагера.",
+      "slug": "gucia"
     },
     {
       "num": "09",
@@ -190,10 +240,17 @@
       "insignia_count": 4,
       "epiphany_ru": "Корона злодея",
       "epiphany_en": "Villainous Crown",
-      "catalysts_ru": ["Вольфрамит", "Железный купорос"],
-      "catalysts_en": ["Wolframite", "Green Vitriol"],
+      "catalysts_ru": [
+        "Вольфрамит",
+        "Железный купорос"
+      ],
+      "catalysts_en": [
+        "Wolframite",
+        "Green Vitriol"
+      ],
       "priority_ru": "Эффективность зарядки сверхспособности",
-      "how_to_play_ru": "Озарение усиливает атаку союзников той же стихии. Особенно уместен в отряде с бойцом Радиацио."
+      "how_to_play_ru": "Озарение усиливает атаку союзников той же стихии. Особенно уместен в отряде с бойцом Радиацио.",
+      "slug": "skink"
     },
     {
       "num": "10",
@@ -208,10 +265,17 @@
       "insignia_count": 4,
       "epiphany_ru": "Последний лист",
       "epiphany_en": "The Last Leaf",
-      "catalysts_ru": ["Гудроний", "Флуоресцентный уран"],
-      "catalysts_en": ["Asphaltium", "Fluorescent Uranium"],
+      "catalysts_ru": [
+        "Гудроний",
+        "Флуоресцентный уран"
+      ],
+      "catalysts_en": [
+        "Asphaltium",
+        "Fluorescent Uranium"
+      ],
       "priority_ru": "Эффективность зарядки сверхспособности",
-      "how_to_play_ru": "Подходит Детективу. Собери мелких врагов в одном месте и отдай поле союзнику."
+      "how_to_play_ru": "Подходит Детективу. Собери мелких врагов в одном месте и отдай поле союзнику.",
+      "slug": "susan"
     },
     {
       "num": "11",
@@ -226,10 +290,15 @@
       "insignia_count": 4,
       "epiphany_ru": "Возвращение из подземного мира",
       "epiphany_en": "Return From the Underworld",
-      "catalysts_ru": ["Лотосовый агат"],
-      "catalysts_en": ["Lotus Agate"],
+      "catalysts_ru": [
+        "Лотосовый агат"
+      ],
+      "catalysts_en": [
+        "Lotus Agate"
+      ],
       "priority_ru": "Эффективность зарядки сверхспособности",
-      "how_to_play_ru": "Получаешь по сюжету. Агат особенно полезен, если союзник использует катализаторы с кровотечением."
+      "how_to_play_ru": "Получаешь по сюжету. Агат особенно полезен, если союзник использует катализаторы с кровотечением.",
+      "slug": "firtho"
     },
     {
       "num": "12",
@@ -244,10 +313,17 @@
       "insignia_count": 4,
       "epiphany_ru": "Прощай, рыцарский век",
       "epiphany_en": "Farewell, Chivalrous Age",
-      "catalysts_ru": ["Вольфрамит", "Железный купорос"],
-      "catalysts_en": ["Wolframite", "Green Vitriol"],
+      "catalysts_ru": [
+        "Вольфрамит",
+        "Железный купорос"
+      ],
+      "catalysts_en": [
+        "Wolframite",
+        "Green Vitriol"
+      ],
       "priority_ru": "Эффективность зарядки сверхспособности",
-      "how_to_play_ru": "Бери, если нужны щиты. Купорос заставляет весь отряд терять ОЗ, так что ставь пару с учётом лечения."
+      "how_to_play_ru": "Бери, если нужны щиты. Купорос заставляет весь отряд терять ОЗ, так что ставь пару с учётом лечения.",
+      "slug": "feys"
     }
   ]
 }

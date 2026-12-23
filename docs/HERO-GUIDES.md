@@ -6,7 +6,7 @@
 
 - `data/silver-palace/hero-guides.json` — исходные данные (источник, общие шаги, 12 героев).
 - `site/data/hero-guides.js` — копия для сайта, генерируется скриптом.
-- `scripts/build_hero_guides.py` — проверяет данные и собирает `site/data/hero-guides.js`.
+- `scripts/build_hero_guides.py` — проверяет данные, проверяет файлы арта и собирает `site/data/hero-guides.js`.
 
 ## Как обновить сайт
 
@@ -21,6 +21,7 @@
 
 - `num` — номер карточки (например, `"13"`);
 - `name_ru`, `name_en` — имена, как в `characters.json`;
+- `slug` — имя файлов арта в `site/assets/hero-guides/` (`<slug>-motif.webp` и т.д.);
 - `stars`, `line_ru`;
 - `motif_ru`, `motif_en`;
 - `insignia_ru`, `insignia_en`, `insignia_count`;

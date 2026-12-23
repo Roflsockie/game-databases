@@ -98,7 +98,9 @@
     viewTeams: document.getElementById('view-teams'),
     viewReference: document.getElementById('view-reference'),
     viewGuides: document.getElementById('view-guides'),
+    viewHeroes: document.getElementById('view-heroes'),
     tabGuides: document.getElementById('tab-guides'),
+    tabHeroes: document.getElementById('tab-heroes'),
     guideCharacter: document.getElementById('guide-filter-character'),
     guideRole: document.getElementById('guide-filter-role'),
     guideCount: document.getElementById('guide-count'),
@@ -109,6 +111,9 @@
     guideModalClose: document.getElementById('guide-modal-close'),
     heroGuidesList: document.getElementById('hero-guides-list'),
     heroGuidesGeneral: document.getElementById('hero-guides-general'),
+    heroInfoModal: document.getElementById('hero-info-modal'),
+    heroInfoModalBody: document.getElementById('hero-info-body'),
+    heroInfoModalClose: document.getElementById('hero-info-close'),
     tabCharacters: document.getElementById('tab-characters'),
     tabTeams: document.getElementById('tab-teams'),
     tabReference: document.getElementById('tab-reference'),
@@ -152,6 +157,7 @@
   var activeTab = 'characters';
   var currentDetail = null;
   var guideModalReturnFocus = null;
+  var heroInfoReturnFocus = null;
   var team = loadTeam();
   var owned = loadOwned();
   var suggestion = null;
@@ -1663,14 +1669,119 @@
     return map;
   }
 
-  function heroGuideField(label, value, sub) {
-    var box = el('div', 'hero-guide-field');
-    box.appendChild(el('div', 'hero-guide-label', label));
-    box.appendChild(el('div', 'hero-guide-value', value || '—'));
-    if (sub) {
-      box.appendChild(el('div', 'hero-guide-sub', sub));
+  function openHeroInfoModal(payload, trigger) {
+    if (!els.heroInfoModal || !els.heroInfoModalBody) {
+      return;
     }
-    return box;
+    heroInfoReturnFocus = trigger || document.activeElement;
+    els.heroInfoModalBody.textContent = '';
+    var title = el('h2', 'hero-info-title', payload.title || 'Информация');
+    title.id = 'hero-info-title';
+    els.heroInfoModalBody.appendChild(title);
+    if (payload.en) {
+      els.heroInfoModalBody.appendChild(el('p', 'hero-info-en', payload.en));
+    }
+    if (payload.note) {
+      els.heroInfoModalBody.appendChild(el('p', 'hero-info-note', payload.note));
+    }
+    if (payload.src) {
+      var img = el('img', 'hero-info-image');
+      img.src = payload.src;
+      img.alt = payload.title || '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      els.heroInfoModalBody.appendChild(img);
+    }
+    els.heroInfoModal.hidden = false;
+    document.body.classList.add('modal-open');
+    if (els.heroInfoModalClose) {
+      els.heroInfoModalClose.focus();
+    }
+  }
+
+  function closeHeroInfoModal() {
+    if (!els.heroInfoModal || els.heroInfoModal.hidden) {
+      return;
+    }
+    els.heroInfoModal.hidden = true;
+    if (!els.guideModal || els.guideModal.hidden) {
+      document.body.classList.remove('modal-open');
+    }
+    if (heroInfoReturnFocus && heroInfoReturnFocus.isConnected) {
+      heroInfoReturnFocus.focus();
+    }
+    heroInfoReturnFocus = null;
+  }
+
+  function heroArtButton(src, alt, className, payload) {
+    var btn = el('button', 'hero-art-btn ' + (className || ''));
+    btn.type = 'button';
+    btn.setAttribute('aria-label', payload && payload.title ? ('Открыть: ' + payload.title) : alt);
+    var img = el('img', 'hero-art-img');
+    img.src = src;
+    img.alt = alt || '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    btn.appendChild(img);
+    btn.addEventListener('click', function () {
+      openHeroInfoModal(payload, btn);
+    });
+    return btn;
+  }
+
+  function heroGuideRow(label, valueRu, valueEn, artNode) {
+    var row = el('div', 'hero-guide-row');
+    var text = el('div', 'hero-guide-row-text');
+    text.appendChild(el('div', 'hero-guide-label', label));
+    text.appendChild(el('div', 'hero-guide-value', valueRu || '—'));
+    if (valueEn) {
+      text.appendChild(el('div', 'hero-guide-sub', valueEn));
+    }
+    row.appendChild(text);
+    if (artNode) {
+      var art = el('div', 'hero-guide-row-art');
+      art.appendChild(artNode);
+      row.appendChild(art);
+    }
+    return row;
+  }
+
+  function heroInsigniaArt(hg) {
+    var wrap = el('div', 'hero-insignia-row');
+    var count = hg.insignia_count || 4;
+    for (var i = 1; i <= count; i++) {
+      (function (index) {
+        var src = 'assets/hero-guides/' + hg.slug + '-ins' + index + '.webp';
+        var title = (hg.insignia_ru || 'Инсигния') + ' — предмет ' + index;
+        wrap.appendChild(heroArtButton(src, title, 'hero-art-btn--insignia', {
+          title: hg.insignia_ru || 'Инсигния',
+          en: hg.insignia_en || '',
+          note: 'Предмет ' + index + ' из ' + count,
+          src: src
+        }));
+      })(i);
+    }
+    return wrap;
+  }
+
+  function heroCatalystArt(hg) {
+    var wrap = el('div', 'hero-catalyst-row');
+    var listRu = Array.isArray(hg.catalysts_ru) ? hg.catalysts_ru : [];
+    var listEn = Array.isArray(hg.catalysts_en) ? hg.catalysts_en : [];
+    for (var i = 0; i < listRu.length; i++) {
+      (function (index) {
+        var src = 'assets/hero-guides/' + hg.slug + '-cat' + (index + 1) + '.webp';
+        var ru = listRu[index] || '';
+        var en = listEn[index] || '';
+        wrap.appendChild(heroArtButton(src, ru, 'hero-art-btn--catalyst', {
+          title: ru,
+          en: en,
+          note: 'Катализатор реактора',
+          src: src
+        }));
+      })(i);
+    }
+    return wrap;
   }
 
   function renderHeroGuideCard(hg, c) {
@@ -1696,15 +1807,29 @@
     card.appendChild(head);
 
     var body = el('div', 'hero-guide-body');
-    body.appendChild(heroGuideField('Мотив', hg.motif_ru, hg.motif_en));
+    var motifSrc = 'assets/hero-guides/' + hg.slug + '-motif.webp';
+    body.appendChild(heroGuideRow('Мотив', hg.motif_ru, hg.motif_en,
+      heroArtButton(motifSrc, hg.motif_ru || 'Мотив', 'hero-art-btn--motif', {
+        title: hg.motif_ru || 'Мотив', en: hg.motif_en || '', note: 'Мотив', src: motifSrc
+      })
+    ));
+
     var insigniaLabel = 'Инсигнии · ' + (hg.insignia_count || 4) + ' предмета';
-    body.appendChild(heroGuideField(insigniaLabel, hg.insignia_ru, hg.insignia_en));
-    body.appendChild(heroGuideField('Озарение', hg.epiphany_ru, hg.epiphany_en));
+    body.appendChild(heroGuideRow(insigniaLabel, hg.insignia_ru, hg.insignia_en, heroInsigniaArt(hg)));
+
+    var epSrc = 'assets/hero-guides/' + hg.slug + '-epiphany.webp';
+    body.appendChild(heroGuideRow('Озарение', hg.epiphany_ru, hg.epiphany_en,
+      heroArtButton(epSrc, hg.epiphany_ru || 'Озарение', 'hero-art-btn--epiphany', {
+        title: hg.epiphany_ru || 'Озарение', en: hg.epiphany_en || '', note: 'Озарение', src: epSrc
+      })
+    ));
+
     var catRu = Array.isArray(hg.catalysts_ru) ? hg.catalysts_ru.join(' + ') : '';
     var catEn = Array.isArray(hg.catalysts_en) ? hg.catalysts_en.join(' + ') : '';
-    body.appendChild(heroGuideField('Катализаторы · реактор', catRu, catEn));
-    body.appendChild(heroGuideField('Что качать', hg.priority_ru));
-    body.appendChild(heroGuideField('Как играть', hg.how_to_play_ru));
+    body.appendChild(heroGuideRow('Катализаторы · реактор', catRu, catEn, heroCatalystArt(hg)));
+
+    body.appendChild(heroGuideRow('Что качать', hg.priority_ru, '', null));
+    body.appendChild(heroGuideRow('Как играть', hg.how_to_play_ru, '', null));
     card.appendChild(body);
     return card;
   }
@@ -1712,17 +1837,16 @@
   function renderHeroGuidePlaceholder(c) {
     var card = el('article', 'hero-guide-card hero-guide-card--empty');
     var head = el('div', 'hero-guide-card-head');
-    head.appendChild(portrait(c, 'hero-guide-portrait', 72));
+    head.appendChild(portrait(c, 'hero-guide-portrait', 56));
     var titleBox = el('div', 'hero-guide-titlebox');
     titleBox.appendChild(el('div', 'hero-guide-stars', stars(c.rarity)));
     titleBox.appendChild(el('h3', 'hero-guide-name', nameOf(c)));
     if (c.name_en) {
       titleBox.appendChild(el('div', 'hero-guide-name-en', c.name_en));
     }
-    titleBox.appendChild(el('div', 'hero-guide-line muted', 'Гайд пока не готов'));
     head.appendChild(titleBox);
     card.appendChild(head);
-    card.appendChild(el('p', 'hero-guide-empty-note muted', 'Когда появится информация, её можно взять из меню «Симуляция» в игре: вкладка открывается после «Умственного прорыва: I», для теста нужна репутация 20. Фарм комплекта: «Повестка дня» → испытания детектива → «Ревизия инсигний». Реактор: «Напарники» → «Настроить реактор».'));
+    card.appendChild(el('p', 'hero-guide-empty-label', 'Гайд пока не готов'));
     return card;
   }
 
@@ -1790,7 +1914,8 @@
       els.heroGuidesList.appendChild(renderHeroGuideCard(hg, c));
     });
 
-    // Placeholders for characters without a hero guide.
+    // Placeholders for characters without a hero guide, as a compact grid.
+    var missing = [];
     characters.forEach(function (c) {
       if (map[String(c.id)]) {
         return;
@@ -1798,8 +1923,18 @@
       if (state.guideCharacter !== 'all' && String(c.id) !== String(state.guideCharacter)) {
         return;
       }
-      els.heroGuidesList.appendChild(renderHeroGuidePlaceholder(c));
+      missing.push(c);
     });
+    if (missing.length) {
+      var missingWrap = el('div', 'hero-guide-missing');
+      missingWrap.appendChild(el('h3', 'hero-guide-missing-title', 'Гайды пока не готовы'));
+      var missingGrid = el('div', 'hero-guide-missing-grid');
+      missing.forEach(function (c) {
+        missingGrid.appendChild(renderHeroGuidePlaceholder(c));
+      });
+      missingWrap.appendChild(missingGrid);
+      els.heroGuidesList.appendChild(missingWrap);
+    }
 
     renderHeroGuideGeneral();
     if (els.heroGuidesGeneral) {
@@ -1825,12 +1960,18 @@
     if (els.viewGuides) {
       els.viewGuides.hidden = tab !== 'guides';
     }
+    if (els.viewHeroes) {
+      els.viewHeroes.hidden = tab !== 'heroes';
+    }
 
     els.tabCharacters.classList.toggle('is-active', tab === 'characters');
     els.tabTeams.classList.toggle('is-active', tab === 'teams');
     els.tabReference.classList.toggle('is-active', tab === 'reference');
     if (els.tabGuides) {
       els.tabGuides.classList.toggle('is-active', tab === 'guides');
+    }
+    if (els.tabHeroes) {
+      els.tabHeroes.classList.toggle('is-active', tab === 'heroes');
     }
 
     els.filtersToggle.hidden = tab !== 'characters';
@@ -1842,8 +1983,9 @@
       renderTeam();
       renderTeams();
       renderPick();
-    } else if (tab === 'guides') {
+    } else if (tab === 'heroes') {
       renderHeroGuides();
+    } else if (tab === 'guides') {
       renderGuides();
     } else {
       renderReference();
@@ -1923,6 +2065,11 @@
         setTab('guides');
       });
     }
+    if (els.tabHeroes) {
+      els.tabHeroes.addEventListener('click', function () {
+        setTab('heroes');
+      });
+    }
     if (els.guideCharacter) {
       els.guideCharacter.addEventListener('change', function () {
         state.guideCharacter = els.guideCharacter.value;
@@ -1951,9 +2098,19 @@
         backdrop.addEventListener('click', closeGuideModal);
       }
     }
+    if (els.heroInfoModalClose) {
+      els.heroInfoModalClose.addEventListener('click', closeHeroInfoModal);
+    }
+    if (els.heroInfoModal) {
+      var heroBackdrop = els.heroInfoModal.querySelector('[data-hero-info-close]');
+      if (heroBackdrop) {
+        heroBackdrop.addEventListener('click', closeHeroInfoModal);
+      }
+    }
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') {
         closeGuideModal();
+        closeHeroInfoModal();
       }
     });
 

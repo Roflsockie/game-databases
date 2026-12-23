@@ -54,11 +54,21 @@ def main():
         return 1
 
     used_ids = set()
+    used_slugs = set()
     errors = []
+    assets_dir = ROOT / "site" / "assets" / "hero-guides"
     for index, hero in enumerate(heroes, start=1):
         if not isinstance(hero, dict):
             errors.append("hero #%d is not an object" % index)
             continue
+        slug = hero.get("slug")
+        if not isinstance(slug, str) or not slug.strip():
+            errors.append("hero %s has no slug" % (hero.get("name_ru") or hero.get("name_en") or ("#" + str(index))))
+            continue
+        slug = slug.strip()
+        if slug in used_slugs:
+            errors.append("slug %s is used twice" % slug)
+        used_slugs.add(slug)
         matches = by_name.get(hero_key(hero), [])
         # Fall back to name_en when the Russian name is missing or unmatched.
         if not matches and hero.get("name_en"):
@@ -74,6 +84,17 @@ def main():
         if character["id"] in used_ids:
             errors.append("hero %s duplicates character %s" % (hero.get("name_ru"), character["id"]))
         used_ids.add(character["id"])
+
+        catalysts = hero.get("catalysts_ru")
+        if not isinstance(catalysts, list):
+            catalysts = []
+        required_assets = ["%s-motif.webp" % slug]
+        required_assets += ["%s-ins%d.webp" % (slug, n) for n in range(1, 5)]
+        required_assets.append("%s-epiphany.webp" % slug)
+        required_assets += ["%s-cat%d.webp" % (slug, n) for n in range(1, len(catalysts) + 1)]
+        for asset_name in required_assets:
+            if not (assets_dir / asset_name).is_file():
+                errors.append("hero %s is missing asset %s" % (hero.get("name_ru") or slug, asset_name))
 
     if errors:
         for error in errors:

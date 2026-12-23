@@ -30,6 +30,10 @@
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.6C10.2 4.3 7.6 3.8 4.5 4v13.2c3.1-.2 5.7.3 7.5 1.6 1.8-1.3 4.4-1.8 7.5-1.6V4c-3.1-.2-5.7.3-7.5 1.6Z"/><path d="M12 5.6v13.2"/></svg>
           <span class="nav-text">Гайды</span>
         </button>
+        <button id="tab-heroes" class="nav-item" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M5.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/></svg>
+          <span class="nav-text">Герои</span>
+        </button>
         <button id="tab-reference" class="nav-item" type="button">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5A2 2 0 0 1 6.5 3.5H19v15H6.5a2 2 0 0 0-2 2Z"/><path d="M4.5 5.5v15"/><path d="M8 7.5h7"/><path d="M8 11h7"/></svg>
           <span class="nav-text">Справочник</span>
@@ -108,7 +112,7 @@
         <div id="teams-list" class="grid teams-grid"></div>
       </section>
 
-      <section id="view-guides" class="view" hidden>
+      <section id="view-heroes" class="view" hidden>
         <section class="panel hero-guides-panel" aria-label="Гайды на героев">
           <div class="hero-guides-head">
             <div>
@@ -121,7 +125,9 @@
           <div id="hero-guides-list" class="hero-guides-grid"></div>
           <div id="hero-guides-general" class="hero-guides-general"></div>
         </section>
+      </section>
 
+      <section id="view-guides" class="view" hidden>
         <h2 class="section-title">Статьи и видео</h2>
         <p class="guide-intro muted">Гайды собраны из указанных источников. Метка «Только видео» значит, что это мнение автора одного ролика.</p>
         <section class="filters panel filters--two" aria-label="Фильтры гайдов">
@@ -156,6 +162,14 @@
         <div class="guide-modal-panel panel">
           <button id="guide-modal-close" class="guide-modal-close" type="button" aria-label="Закрыть">×</button>
           <div id="guide-modal-body"></div>
+        </div>
+      </div>
+
+      <div id="hero-info-modal" class="hero-info-modal" hidden role="dialog" aria-modal="true" aria-labelledby="hero-info-title">
+        <div class="hero-info-backdrop" data-hero-info-close></div>
+        <div class="hero-info-panel panel">
+          <button id="hero-info-close" class="hero-info-close" type="button" aria-label="Закрыть">×</button>
+          <div id="hero-info-body"></div>
         </div>
       </div>
 
