@@ -97,6 +97,54 @@ def remove_light_plate(path):
     return removed > 0
 
 
+def flood_fill_border(path, threshold=200, tolerance=24):
+    """Remove only light areas connected to the image border.
+
+    Flood-fills from every border pixel whose brightness exceeds `threshold`,
+    spreading into neighbours within `tolerance` (per-channel). Interior pixels
+    (item silhouette) are never touched, even if bright.
+    """
+    try:
+        from PIL import Image
+    except Exception:
+        return False
+    if not path.exists():
+        return False
+    im = Image.open(path).convert("RGBA")
+    px = im.load()
+    w, h = im.size
+    from collections import deque
+    visited = [[False] * w for _ in range(h)]
+    q = deque()
+    for x in range(w):
+        for y in (0, h - 1):
+            r, g, b, a = px[x, y]
+            if (r + g + b) / 3 > threshold:
+                q.append((x, y))
+                visited[y][x] = True
+    for y in range(h):
+        for x in (0, w - 1):
+            r, g, b, a = px[x, y]
+            if (r + g + b) / 3 > threshold and not visited[y][x]:
+                q.append((x, y))
+                visited[y][x] = True
+    removed = 0
+    while q:
+        x, y = q.popleft()
+        r, g, b, a = px[x, y]
+        px[x, y] = (r, g, b, 0)
+        removed += 1
+        for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= nx < w and 0 <= ny < h and not visited[ny][nx]:
+                nr, ng, nb, na = px[nx, ny]
+                if (nr + ng + nb) / 3 > threshold and abs(nr - r) <= tolerance and abs(ng - g) <= tolerance and abs(nb - b) <= tolerance:
+                    visited[ny][nx] = True
+                    q.append((nx, ny))
+    if removed:
+        im.save(path)
+    return removed > 0
+
+
 def catalyst_type_map(html):
     result = {}
     arts = re.findall(r"<article[^>]*>.*?</article>", html, re.S)
@@ -210,6 +258,9 @@ def main():
         # Insignia pieces: poster crops are the source of truth.
         pieces_present = all(poster_crop_exists(slug, "ins", n) for n in range(1, 5))
         if pieces_present:
+            for n in range(1, 5):
+                dest = ASSETS / ("%s-ins%d.webp" % (slug, n))
+                flood_fill_border(dest)
             manifest[slug]["insignia_pieces"] = "poster crop"
             print("   insignia pieces: poster crop (4 distinct)")
         else:
@@ -246,6 +297,7 @@ def main():
         for index, cname in enumerate(catalysts, start=1):
             dest = ASSETS / ("%s-cat%d.webp" % (slug, index))
             if dest.exists():
+                flood_fill_border(dest)
                 manifest[slug]["catalysts"].append("poster crop")
                 print("OK catalyst: %s -> %s (poster crop)" % (hero.get("name_en"), cname))
             else:
