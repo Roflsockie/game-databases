@@ -357,6 +357,39 @@
         "Soul-Shaking Blaze",
         "To Wait, or to Hope"
       ]
+    },
+    {
+      "num": "14",
+      "name_ru": "Грация",
+      "name_en": "Gratia",
+      "stars": 5,
+      "line_ru": "Гляцио · Страж · Всеобщий оплот",
+      "motif_ru": "Тайна рыцарства",
+      "motif_en": "The Chivalry Mystery",
+      "insignia_ru": "Альянс трущоб",
+      "insignia_en": "City Grime Alliance",
+      "insignia_count": 4,
+      "epiphany_ru": "Цирюльник из Мэдоу",
+      "epiphany_en": "The Barber of Meadow",
+      "catalysts_ru": [
+        "Лотосовый агат",
+        "Вольфрамит",
+        "Зелёный купорос"
+      ],
+      "catalysts_en": [
+        "Lotus Agate",
+        "Wolframite",
+        "Green Vitriol"
+      ],
+      "priority_ru": "Эффективность зарядки сверхспособности → здоровье % → урон натиска → сила атаки %",
+      "how_to_play_ru": "Быстрый свап: выход на поле, «Текучий щит» (скилл, тратит всю «Мышечную память», щит всей команде на 50 сек), ульта если готова, уход с поля. Прокачка: ульта > скилл > тактический удар > базовая. «Ледяной блок» (удержание парри) режет урон пополам, пока учишь босса. «Цирюльник из Мэдоу» окупается, если уходишь с поля, пока ульта ещё тикает; альтернатива — «Прощай, эпоха рыцарства».",
+      "slug": "gratia",
+      "insignia_pieces_en": [
+        "Individual Struggles",
+        "At Home in the Storm",
+        "Rousing Fanfare",
+        "Breaking Stories"
+      ]
     }
   ]
 }

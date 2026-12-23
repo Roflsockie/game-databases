@@ -120,7 +120,7 @@
   "cinderella": {
     "motif": "https://www.silverpalace-wiki.wiki/media/motive-12053001-the-burning-stone-mystery.webp",
     "insignia": "https://www.silverpalace-wiki.wiki/media/implement-embers-and-flame-piece-71705131.webp",
-    "insignia_pieces": "silverpalace.gg piece icons (4 distinct)",
+    "insignia_pieces": "poster crop",
     "insignia_piece_sources": [
       "https://silverpalace.gg/img/imp/piece-death-is-now-the-phoenix-nest.webp",
       "https://silverpalace.gg/img/imp/piece-eyes-of-flickering-flame.webp",
@@ -129,9 +129,26 @@
     ],
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-cinderella-gear-72500017.webp",
     "catalysts": [
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-ignis.webp",
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-ignis.webp",
-      "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-ignis.webp"
+      "poster crop",
+      "poster crop",
+      "poster crop"
+    ]
+  },
+  "gratia": {
+    "motif": "https://www.silverpalace-wiki.wiki/media/motive-12052001-the-chivalry-mystery.webp",
+    "insignia": "https://www.silverpalace-wiki.wiki/media/implement-city-grime-alliance-piece-71705161.webp",
+    "insignia_pieces": "poster crop",
+    "insignia_piece_sources": [
+      "https://silverpalace.gg/img/imp/piece-individual-struggles.webp",
+      "https://silverpalace.gg/img/imp/piece-at-home-in-the-storm.webp",
+      "https://silverpalace.gg/img/imp/piece-rousing-fanfare.webp",
+      "https://silverpalace.gg/img/imp/piece-breaking-stories.webp"
+    ],
+    "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-the-barber-of-meadow-gear-72500030.webp",
+    "catalysts": [
+      "poster crop",
+      "poster crop",
+      "poster crop"
     ]
   }
 }
