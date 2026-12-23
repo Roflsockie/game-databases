@@ -5,6 +5,24 @@
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-till-death-do-us-part-gear-72500018.webp",
     "catalysts": [
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+    ],
+    "insignia_pieces": [
+      {
+        "name": "Head",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-illusion-of-life-piece-71705071.webp"
+      },
+      {
+        "name": "Neck",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-illusion-of-life-piece-71705071.webp"
+      },
+      {
+        "name": "Secondary Weapon",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-illusion-of-life-piece-71705071.webp"
+      },
+      {
+        "name": "Accessory",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-illusion-of-life-piece-71705071.webp"
+      }
     ]
   },
   "bentham": {
@@ -13,6 +31,24 @@
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-killing-that-which-you-love-gear-72500023.webp",
     "catalysts": [
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+    ],
+    "insignia_pieces": [
+      {
+        "name": "Head",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-illusion-of-life-piece-71705071.webp"
+      },
+      {
+        "name": "Neck",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-illusion-of-life-piece-71705071.webp"
+      },
+      {
+        "name": "Secondary Weapon",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-illusion-of-life-piece-71705071.webp"
+      },
+      {
+        "name": "Accessory",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-illusion-of-life-piece-71705071.webp"
+      }
     ]
   },
   "cordelia": {
@@ -21,6 +57,24 @@
     "catalysts": [
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+    ],
+    "insignia_pieces": [
+      {
+        "name": "Head",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-cogs-of-the-city-piece-71705061.webp"
+      },
+      {
+        "name": "Neck",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-cogs-of-the-city-piece-71705061.webp"
+      },
+      {
+        "name": "Secondary Weapon",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-cogs-of-the-city-piece-71705061.webp"
+      },
+      {
+        "name": "Accessory",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-cogs-of-the-city-piece-71705061.webp"
+      }
     ]
   },
   "captain-kaboom": {
@@ -29,6 +83,24 @@
     "catalysts": [
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+    ],
+    "insignia_pieces": [
+      {
+        "name": "Head",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-cogs-of-the-city-piece-71705061.webp"
+      },
+      {
+        "name": "Neck",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-cogs-of-the-city-piece-71705061.webp"
+      },
+      {
+        "name": "Secondary Weapon",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-cogs-of-the-city-piece-71705061.webp"
+      },
+      {
+        "name": "Accessory",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-cogs-of-the-city-piece-71705061.webp"
+      }
     ]
   },
   "lorin": {
@@ -37,6 +109,24 @@
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-thunderous-strike-gear-72500022.webp",
     "catalysts": [
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-fulmen.webp"
+    ],
+    "insignia_pieces": [
+      {
+        "name": "Head",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-elitism-piece-71705081.webp"
+      },
+      {
+        "name": "Neck",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-elitism-piece-71705081.webp"
+      },
+      {
+        "name": "Secondary Weapon",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-elitism-piece-71705081.webp"
+      },
+      {
+        "name": "Accessory",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-elitism-piece-71705081.webp"
+      }
     ]
   },
   "argos": {
@@ -45,6 +135,24 @@
     "catalysts": [
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+    ],
+    "insignia_pieces": [
+      {
+        "name": "Head",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      },
+      {
+        "name": "Neck",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      },
+      {
+        "name": "Secondary Weapon",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      },
+      {
+        "name": "Accessory",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      }
     ]
   },
   "grimm": {
@@ -53,6 +161,24 @@
     "catalysts": [
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+    ],
+    "insignia_pieces": [
+      {
+        "name": "Head",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      },
+      {
+        "name": "Neck",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      },
+      {
+        "name": "Secondary Weapon",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      },
+      {
+        "name": "Accessory",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      }
     ]
   },
   "gucia": {
@@ -61,6 +187,24 @@
     "catalysts": [
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+    ],
+    "insignia_pieces": [
+      {
+        "name": "Head",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      },
+      {
+        "name": "Neck",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      },
+      {
+        "name": "Secondary Weapon",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      },
+      {
+        "name": "Accessory",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      }
     ]
   },
   "skink": {
@@ -70,6 +214,24 @@
     "catalysts": [
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+    ],
+    "insignia_pieces": [
+      {
+        "name": "Head",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      },
+      {
+        "name": "Neck",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      },
+      {
+        "name": "Secondary Weapon",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      },
+      {
+        "name": "Accessory",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      }
     ]
   },
   "susan": {
@@ -79,6 +241,24 @@
     "catalysts": [
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+    ],
+    "insignia_pieces": [
+      {
+        "name": "Head",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      },
+      {
+        "name": "Neck",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      },
+      {
+        "name": "Secondary Weapon",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      },
+      {
+        "name": "Accessory",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      }
     ]
   },
   "firtho": {
@@ -87,6 +267,24 @@
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-return-from-the-underworld-gear-72500028.webp",
     "catalysts": [
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+    ],
+    "insignia_pieces": [
+      {
+        "name": "Head",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      },
+      {
+        "name": "Neck",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      },
+      {
+        "name": "Secondary Weapon",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      },
+      {
+        "name": "Accessory",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp"
+      }
     ]
   },
   "feys": {
@@ -96,6 +294,31 @@
     "catalysts": [
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp"
+    ],
+    "insignia_pieces": [
+      {
+        "name": "Head",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-retainer-s-code-piece-71705031.webp"
+      },
+      {
+        "name": "Neck",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-retainer-s-code-piece-71705031.webp"
+      },
+      {
+        "name": "Secondary Weapon",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-retainer-s-code-piece-71705031.webp"
+      },
+      {
+        "name": "Accessory",
+        "url": "https://www.silverpalace-wiki.wiki/media/implement-retainer-s-code-piece-71705031.webp"
+      }
     ]
-  }
+  },
+  "_fallback_motifs": [
+    "cordelia",
+    "captain-kaboom",
+    "argos",
+    "grimm",
+    "gucia"
+  ]
 }
