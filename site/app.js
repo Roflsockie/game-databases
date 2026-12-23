@@ -200,13 +200,21 @@
     return node;
   }
 
+  var VARIANT_OF = { '1002': '1001' };
+  function canonicalId(id) {
+    return VARIANT_OF[String(id)] || id;
+  }
   function findCharacter(id) {
+    var cid = canonicalId(id);
     for (var i = 0; i < characters.length; i++) {
-      if (String(characters[i].id) === String(id)) {
+      if (String(characters[i].id) === String(cid)) {
         return characters[i];
       }
     }
     return null;
+  }
+  function isVariant(c) {
+    return !!(c && c.variant_of);
   }
 
   function roleName(id) {
@@ -263,8 +271,9 @@
     var out = [];
     loadIds(TEAM_KEY).forEach(function (id) {
       var c = findCharacter(id);
-      if (c && out.indexOf(c.id) === -1 && out.length < TEAM_SIZE) {
-        out.push(c.id);
+      var cid = c ? c.id : canonicalId(id);
+      if (c && out.indexOf(cid) === -1 && out.length < TEAM_SIZE) {
+        out.push(cid);
       }
     });
     return out;
@@ -274,8 +283,9 @@
     var out = [];
     loadIds(OWNED_KEY).forEach(function (id) {
       var c = findCharacter(id);
-      if (c && out.indexOf(c.id) === -1) {
-        out.push(c.id);
+      var cid = c ? c.id : canonicalId(id);
+      if (c && out.indexOf(cid) === -1) {
+        out.push(cid);
       }
     });
     return out;
@@ -290,10 +300,11 @@
   }
 
   function isOwned(id) {
-    return owned.indexOf(id) !== -1;
+    return owned.indexOf(canonicalId(id)) !== -1;
   }
 
   function toggleOwned(id) {
+    id = canonicalId(id);
     if (isOwned(id)) {
       owned = owned.filter(function (x) {
         return x !== id;
@@ -307,7 +318,7 @@
   }
 
   function inTeam(id) {
-    return team.indexOf(id) !== -1;
+    return team.indexOf(canonicalId(id)) !== -1;
   }
 
   function teamIsFull() {
@@ -315,6 +326,7 @@
   }
 
   function addToTeam(id) {
+    id = canonicalId(id);
     if (inTeam(id) || teamIsFull() || !findCharacter(id)) {
       return;
     }
@@ -324,6 +336,7 @@
   }
 
   function removeFromTeam(id) {
+    id = canonicalId(id);
     team = team.filter(function (x) {
       return x !== id;
     });
@@ -555,7 +568,26 @@
 
     var main = el('div', 'card-main');
     var avatar = el('div', 'card-avatar');
-    avatar.appendChild(portrait(c, 'card-portrait', 128));
+    var cardPortrait = portrait(c, 'card-portrait', 128);
+    avatar.appendChild(cardPortrait);
+    var forms = (c.forms && c.forms.length) ? c.forms : [{ id: c.id, code_name: c.code_name, name_ru: c.name_ru, gender_ru: '', portrait: (typeof c.portrait === 'string' && c.portrait) ? c.portrait : 'assets/portraits/' + c.id + '.png' }];
+    if (forms.length > 1) {
+      var switcher = el('div', 'portrait-switcher');
+      forms.forEach(function (f, idx) {
+        var label = (f.gender_ru ? f.gender_ru + ' · ' : '') + (f.name_ru || '');
+        var btn = el('button', 'portrait-switch-btn' + (idx === 0 ? ' is-active' : ''), label);
+        btn.type = 'button';
+        btn.addEventListener('click', function () {
+          cardPortrait.src = versionedUrl(f.portrait);
+          var bs = switcher.querySelectorAll('.portrait-switch-btn');
+          for (var i = 0; i < bs.length; i++) {
+            bs[i].classList.toggle('is-active', i === idx);
+          }
+        });
+        switcher.appendChild(btn);
+      });
+      avatar.appendChild(switcher);
+    }
     var badge = roleIcon(c.identity_ru, 24);
     if (badge) {
       badge.classList.add('card-role-badge');
@@ -565,7 +597,8 @@
 
     var info = el('div', 'card-info');
     var top = el('div', 'card-top');
-    var name = el('span', 'card-name', nameOf(c));
+    var displayName = c.card_name_ru || nameOf(c);
+    var name = el('span', 'card-name', displayName);
     if (ownedNow) {
       name.appendChild(el('span', 'owned-label', 'В ростере'));
     }
@@ -588,6 +621,9 @@
     }
     var skillList = Array.isArray(c.skills_ru) ? c.skills_ru : [];
     info.appendChild(el('div', 'card-skills', 'Навыков: ' + skillList.length));
+    if (c.detective_note_ru) {
+      info.appendChild(el('div', 'card-note', c.detective_note_ru));
+    }
     main.appendChild(info);
 
     open.appendChild(main);
@@ -605,7 +641,9 @@
   }
 
   function renderList() {
-    var found = characters.filter(matches);
+    var found = characters.filter(matches).filter(function (c) {
+      return !isVariant(c);
+    });
     els.count.textContent = 'Найдено: ' + found.length;
     els.list.textContent = '';
 
@@ -630,9 +668,28 @@
     els.detail.appendChild(back);
 
     var top = el('div', 'detail-top');
-    top.appendChild(portrait(c, 'detail-portrait', 168));
+    var detailPortrait = portrait(c, 'detail-portrait', 168);
+    top.appendChild(detailPortrait);
+    var forms = (c.forms && c.forms.length) ? c.forms : [{ id: c.id, code_name: c.code_name, name_ru: c.name_ru, gender_ru: '', portrait: (typeof c.portrait === 'string' && c.portrait) ? c.portrait : 'assets/portraits/' + c.id + '.png' }];
+    if (forms.length > 1) {
+      var dSwitcher = el('div', 'portrait-switcher');
+      forms.forEach(function (f, idx) {
+        var label = (f.gender_ru ? f.gender_ru + ' · ' : '') + (f.name_ru || '');
+        var btn = el('button', 'portrait-switch-btn' + (idx === 0 ? ' is-active' : ''), label);
+        btn.type = 'button';
+        btn.addEventListener('click', function () {
+          detailPortrait.src = versionedUrl(f.portrait);
+          var bs = dSwitcher.querySelectorAll('.portrait-switch-btn');
+          for (var i = 0; i < bs.length; i++) {
+            bs[i].classList.toggle('is-active', i === idx);
+          }
+        });
+        dSwitcher.appendChild(btn);
+      });
+      top.appendChild(dSwitcher);
+    }
     var info = el('div', 'detail-info');
-    info.appendChild(el('h2', 'detail-name', nameOf(c)));
+    info.appendChild(el('h2', 'detail-name', c.card_name_ru || nameOf(c)));
     var meta = el('div', 'detail-meta');
     [stars(c.rarity), c.element_ru, c.identity_ru].filter(Boolean).forEach(function (part, i) {
       if (i > 0) {
@@ -666,6 +723,10 @@
     els.detail.appendChild(actions);
     if (teamIsFull() && !inTeam(c.id)) {
       els.detail.appendChild(el('p', 'note', 'В команде уже 4 персонажа'));
+    }
+
+    if (c.detective_note_ru) {
+      els.detail.appendChild(el('p', 'detail-note', c.detective_note_ru));
     }
 
     var priorityBlock = el('section', 'block');
@@ -889,7 +950,7 @@
     slot.appendChild(portrait(c, 'slot-portrait', 52));
     var info = el('div', 'slot-info');
     var role = roleName(c.id);
-    info.appendChild(roleLine(c.identity_ru, 20, nameOf(c), 'slot-name'));
+    info.appendChild(roleLine(c.identity_ru, 20, c.team_name_ru || nameOf(c), 'slot-name'));
     if (role) {
       info.appendChild(el('div', 'slot-role', role));
     }
@@ -953,7 +1014,7 @@
       avatar.appendChild(icon);
     }
     box.appendChild(avatar);
-    box.appendChild(el('div', 'team-member-name', nameOf(c)));
+    box.appendChild(el('div', 'team-member-name', c.team_name_ru || nameOf(c)));
     var role = roleName(c.id);
     if (role) {
       box.appendChild(el('div', 'team-member-role', role));

@@ -33,13 +33,9 @@
       {
         "name_en": "Occam's Razor",
         "description_en": "Passive\nHitting an enemy with Raven Slayer's Charged Shot increases Ultimate DMG by {0}%, stacking up to {1} times and lasting {2}s.\n\nParrying an attack grants {3} Gravity Overdrive.\n\n\n<S_White22_0.3>\"Entities should not be multiplied beyond necessity.\"</>"
-      },
-      {
-        "name_en": "Occam's Razor",
-        "description_en": "Passive\nHitting an enemy with Raven Slayer's Charged Shot increases Ultimate DMG by {0}%, stacking up to {1} times and lasting {2}s.\n\nParrying an attack grants {3} Gravity Overdrive.\n\n\n<S_White22_0.3>\"Entities should not be multiplied beyond necessity.\"</>"
       }
     ],
-    "name_ru": "Мунин",
+    "name_ru": "Детектив",
     "name_ru_with_title": "Мунин",
     "element_ru": "Гравитас",
     "identity_ru": "Герой",
@@ -76,7 +72,26 @@
     "battle_style_ru": "Атака приемами",
     "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
     "source_url": "https://donatmania.com/wiki/silver-palace/characters/munin",
-    "checked_at": "2026-12-20"
+    "checked_at": "2026-12-20",
+    "detective_note_ru": "Один герой. В начале игры вы выбираете девушку Мунин или парня Хугин. Они брат и сестра, навыки одинаковые.",
+    "forms": [
+      {
+        "id": 1001,
+        "code_name": "Munin",
+        "name_ru": "Мунин",
+        "gender_ru": "Девушка",
+        "portrait": "assets/portraits/1001.png"
+      },
+      {
+        "id": 1002,
+        "code_name": "Hugin",
+        "name_ru": "Хугин",
+        "gender_ru": "Парень",
+        "portrait": "assets/portraits/1002.png"
+      }
+    ],
+    "card_name_ru": "Детектив · Хугин и Мунин",
+    "team_name_ru": "Детектив: Хугин или Мунин"
   },
   {
     "id": 1002,
@@ -108,10 +123,6 @@
       {
         "name_en": "Half Retaliation",
         "description_en": "Tactical Assault\nSwitch in the selected character while having sufficient Reactor Energy to unleash a flurry of attacks that deal Gravitas DMG and grant up to {0} Gravity Overdrive.\n\n<S_White22_0.3>Clad in armour wrought from trust and regret.</>"
-      },
-      {
-        "name_en": "Occam's Razor",
-        "description_en": "Passive\nHitting an enemy with Raven Slayer's Charged Shot increases Ultimate DMG by {0}%, stacking up to {1} times and lasting {2}s.\n\nParrying an attack grants {3} Gravity Overdrive.\n\n\n<S_White22_0.3>\"Entities should not be multiplied beyond necessity.\"</>"
       },
       {
         "name_en": "Occam's Razor",
@@ -155,7 +166,8 @@
     "battle_style_ru": "Атака приемами",
     "source": "donatmania.com (текст русского клиента, версия игры 1.0)",
     "source_url": "https://donatmania.com/wiki/silver-palace/characters/hugin",
-    "checked_at": "2026-12-20"
+    "checked_at": "2026-12-20",
+    "variant_of": 1001
   },
   {
     "id": 1003,
