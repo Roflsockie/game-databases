@@ -29,7 +29,24 @@
 - `catalysts_ru`, `catalysts_en`;
 - `priority_ru`, `how_to_play_ru`.
 
-После этого запустите `python3 scripts/build_hero_guides.py`. Портрет берётся из `site/assets/portraits` по совпадению имени с `characters.json`.
+После этого запустите `python3 scripts/build_hero_guides.py` и `python3 scripts/fetch_hero_icons.py`. Портрет берётся из `site/assets/portraits` по совпадению имени с `characters.json`.
+
+## Иконки предметов
+
+Иконки берутся с вики Silver Palace (прозрачный RGBA webp):
+
+- implements: `https://www.silverpalace-wiki.wiki/items/implements`
+- motives: `https://www.silverpalace-wiki.wiki/items/motives`
+- epiphanies: `https://www.silverpalace-wiki.wiki/items/epiphanies`
+- catalysts: `https://www.silverpalace-wiki.wiki/items/catalysts`
+
+После добавления героя запустите:
+
+```
+python3 scripts/fetch_hero_icons.py
+```
+
+Скрипт прочитает имена из `hero-guides.json`, найдёт URL иконок на вики и скачает их в `site/assets/hero-guides/` под существующими именами (`<slug>-motif.webp`, `<slug>-ins1..4.webp`, `<slug>-epiphany.webp`, `<slug>-cat1..N.webp`). Источники записываются в `site/assets/hero-guides/icon-sources.json`. Если иконка не найдена, скрипт сообщает об этом и сохраняет постерную обрезку как запасной вариант.
 
 ## Заглушки
 
