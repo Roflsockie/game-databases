@@ -205,7 +205,7 @@
   },
   "morgane": {
     "insignia": "https://www.silverpalace-wiki.wiki/media/implement-born-with-a-silver-spoon-piece-71705151.webp",
-    "insignia_pieces": "silverpalace.gg piece icons (4 distinct)",
+    "insignia_pieces": "poster crop",
     "insignia_piece_sources": [
       "https://silverpalace.gg/img/imp/piece-resplendent-crown.webp",
       "https://silverpalace.gg/img/imp/piece-jewelled-lustre.webp",
@@ -213,6 +213,23 @@
       "https://silverpalace.gg/img/imp/piece-noble-by-birth.webp"
     ],
     "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-the-fall-of-the-house-of-rot-gear-72500010.webp",
+    "catalysts": [
+      "poster crop",
+      "poster crop",
+      "poster crop"
+    ]
+  },
+  "tinsley": {
+    "motif": "https://www.silverpalace-wiki.wiki/media/motive-12053003-the-unrecognised-gear-mystery.webp",
+    "insignia": "https://www.silverpalace-wiki.wiki/media/implement-centuries-of-wisdom-piece-71705091.webp",
+    "insignia_pieces": "silverpalace.gg piece icons (4 distinct)",
+    "insignia_piece_sources": [
+      "https://silverpalace.gg/img/imp/piece-truth-deduction-methods.webp",
+      "https://silverpalace.gg/img/imp/piece-principles-of-universal-motion.webp",
+      "https://silverpalace.gg/img/imp/piece-path-to-scholarly-pursuits.webp",
+      "https://silverpalace.gg/img/imp/piece-celestial-roamings.webp"
+    ],
+    "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-song-of-the-paladin-gear-72500014.webp",
     "catalysts": [
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
       "https://www.silverpalace-wiki.wiki/media/catalyst-catalyst-omni.webp",
