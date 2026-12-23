@@ -390,6 +390,39 @@ window.SILVER_PALACE_HERO_GUIDES = {
         "Rousing Fanfare",
         "Breaking Stories"
       ]
+    },
+    {
+      "num": "15",
+      "name_ru": "Рекс",
+      "name_en": "Rex",
+      "stars": 5,
+      "line_ru": "Фульмен · Герой · Атака резонансом",
+      "motif_ru": "Тайна устава",
+      "motif_en": "The Ordinance Mystery",
+      "insignia_ru": "Служить и защищать",
+      "insignia_en": "To Serve and Protect",
+      "insignia_count": 4,
+      "epiphany_ru": "Громовой удар",
+      "epiphany_en": "Thunderous Strike",
+      "catalysts_ru": [
+        "Турмалин",
+        "Очищенный турмалин",
+        "Жемчуг ночного сияния"
+      ],
+      "catalysts_en": [
+        "Tourmaline",
+        "Refined Tourmaline",
+        "Nightshine Pearl"
+      ],
+      "priority_ru": "Шанс крита резонанса до 50% → множитель крита резонанса → сила атаки % → уровни навыков → эффективность зарядки сверхспособности",
+      "how_to_play_ru": "Основной урон — «Резонанс» под полоской здоровья врага. «Две дубинки» (скилл) тратят 60 «ярости» и дают заряд «напряжения»; базовые удары и парри тоже копят «ярость». Тактический удар при входе даёт множитель крита резонанса на 18 сек. Ульта «Громовой удар» возвращает 120 «ярости». Прокачка: скилл, потом ульта. Альтернатива ульте — «Проклятая гончая», её проще триггерить.",
+      "slug": "rex",
+      "insignia_pieces_en": [
+        "Defender of Justice",
+        "Upholder of Order",
+        "Crusher of Evil",
+        "Eradicator of the Lawless"
+      ]
     }
   ]
 };

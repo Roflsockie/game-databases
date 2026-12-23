@@ -150,5 +150,22 @@
       "poster crop",
       "poster crop"
     ]
+  },
+  "rex": {
+    "motif": "https://www.silverpalace-wiki.wiki/media/motive-12051002-the-ordinance-mystery.webp",
+    "insignia": "https://www.silverpalace-wiki.wiki/media/implement-to-serve-and-protect-piece-71705021.webp",
+    "insignia_pieces": "poster crop",
+    "insignia_piece_sources": [
+      "https://silverpalace.gg/img/imp/piece-defender-of-justice.webp",
+      "https://silverpalace.gg/img/imp/piece-upholder-of-order.webp",
+      "https://silverpalace.gg/img/imp/piece-crusher-of-evil.webp",
+      "https://silverpalace.gg/img/imp/piece-eradicator-of-the-lawless.webp"
+    ],
+    "epiphany": "https://www.silverpalace-wiki.wiki/media/epiphany-thunderous-strike-gear-72500022.webp",
+    "catalysts": [
+      "poster crop",
+      "poster crop",
+      "poster crop"
+    ]
   }
 }
