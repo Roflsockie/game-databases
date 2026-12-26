@@ -88,13 +88,31 @@ def main():
         catalysts = hero.get("catalysts_ru")
         if not isinstance(catalysts, list):
             catalysts = []
+
+        insignia_slug = hero.get("insignia_slug")
+        if not isinstance(insignia_slug, str) or not insignia_slug.strip():
+            errors.append("hero %s has no insignia_slug" % (hero.get("name_ru") or slug))
+        else:
+            insignia_slug = insignia_slug.strip()
+        insignia_bonus = hero.get("insignia_bonus_ru")
+        if not isinstance(insignia_bonus, str) or not insignia_bonus.strip():
+            errors.append("hero %s has no insignia_bonus_ru" % (hero.get("name_ru") or slug))
+
         required_assets = ["%s-motif.webp" % slug]
-        required_assets += ["%s-ins%d.webp" % (slug, n) for n in range(1, 5)]
         required_assets.append("%s-epiphany.webp" % slug)
         required_assets += ["%s-cat%d.webp" % (slug, n) for n in range(1, len(catalysts) + 1)]
         for asset_name in required_assets:
             if not (assets_dir / asset_name).is_file():
                 errors.append("hero %s is missing asset %s" % (hero.get("name_ru") or slug, asset_name))
+
+        if isinstance(insignia_slug, str) and insignia_slug.strip():
+            set_icon = assets_dir / ("set-%s.webp" % insignia_slug)
+            if not set_icon.is_file():
+                errors.append("hero %s is missing set icon %s" % (hero.get("name_ru") or slug, set_icon.name))
+            for n in range(1, 5):
+                piece = assets_dir / "pieces" / ("%s-%d.webp" % (insignia_slug, n))
+                if not piece.is_file():
+                    errors.append("hero %s is missing piece %s" % (hero.get("name_ru") or slug, piece.name))
 
     if errors:
         for error in errors:

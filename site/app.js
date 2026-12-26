@@ -48,7 +48,7 @@
     if (!build) {
       return url;
     }
-    var m = url.match(/^(.*\/)?hero-guides\/([^\/]+\.webp)$/);
+    var m = url.match(/^(.*\/)?hero-guides\/((?:pieces\/)?[^\/]+\.webp)$/);
     if (m) {
       var prefix = m[1] || '';
       return prefix + 'hero-guides/' + build + '/' + m[2];
@@ -1769,6 +1769,9 @@
     if (payload.note) {
       els.heroInfoModalBody.appendChild(el('p', 'hero-info-note', payload.note));
     }
+    if (payload.lore) {
+      els.heroInfoModalBody.appendChild(el('p', 'hero-info-lore', payload.lore));
+    }
     if (payload.src) {
       var img = el('img', 'hero-info-image');
       img.src = versionedUrl(payload.src);
@@ -1776,6 +1779,22 @@
       img.loading = 'lazy';
       img.decoding = 'async';
       els.heroInfoModalBody.appendChild(img);
+    }
+    if (Array.isArray(payload.pieces) && payload.pieces.length) {
+      var captions = ['Голова', 'Шея', 'Вспомогательное оружие', 'Аксессуар'];
+      var piecesWrap = el('div', 'hero-info-pieces');
+      for (var pi = 0; pi < payload.pieces.length; pi++) {
+        var piece = el('div', 'hero-info-piece');
+        var pieceImg = el('img', 'hero-info-piece-img');
+        pieceImg.src = versionedUrl(payload.pieces[pi]);
+        pieceImg.alt = captions[pi] || ('Предмет ' + (pi + 1));
+        pieceImg.loading = 'lazy';
+        pieceImg.decoding = 'async';
+        piece.appendChild(pieceImg);
+        piece.appendChild(el('div', 'hero-info-piece-caption', captions[pi] || ('Предмет ' + (pi + 1))));
+        piecesWrap.appendChild(piece);
+      }
+      els.heroInfoModalBody.appendChild(piecesWrap);
     }
     els.heroInfoModal.hidden = false;
     document.body.classList.add('modal-open');
@@ -1832,21 +1851,21 @@
   }
 
   function heroInsigniaArt(hg) {
-    var wrap = el('div', 'hero-insignia-row');
-    var count = hg.insignia_count || 4;
-    for (var i = 1; i <= count; i++) {
-      (function (index) {
-        var src = versionedUrl('assets/hero-guides/' + hg.slug + '-ins' + index + '.webp');
-        var title = (hg.insignia_ru || 'Инсигния') + ' — предмет ' + index;
-        wrap.appendChild(heroArtButton(src, title, 'hero-art-btn--insignia', {
-          title: hg.insignia_ru || 'Инсигния',
-          en: hg.insignia_en || '',
-          note: 'Предмет ' + index + ' из ' + count,
-          src: src
-        }));
-      })(i);
+    var slug = (hg.insignia_slug || '').trim();
+    var rawSrc = 'assets/hero-guides/set-' + slug + '.webp';
+    var rawPieces = [];
+    for (var i = 1; i <= 4; i++) {
+      rawPieces.push('assets/hero-guides/pieces/' + slug + '-' + i + '.webp');
     }
-    return wrap;
+    var title = hg.insignia_ru || 'Инсигния';
+    return heroArtButton(versionedUrl(rawSrc), title, 'hero-art-btn--insignia-set', {
+      title: title,
+      en: hg.insignia_en || '',
+      note: 'Бонус комплекта (4 предмета): ' + (hg.insignia_bonus_ru || ''),
+      lore: hg.insignia_lore_ru || '',
+      src: rawSrc,
+      pieces: rawPieces
+    });
   }
 
   function heroCatalystArt(hg) {
@@ -1900,7 +1919,17 @@
     ));
 
     var insigniaLabel = 'Инсигнии · ' + (hg.insignia_count || 4) + ' предмета';
-    body.appendChild(heroGuideRow(insigniaLabel, hg.insignia_ru, hg.insignia_en, heroInsigniaArt(hg)));
+    var insigniaRow = heroGuideRow(insigniaLabel, hg.insignia_ru, hg.insignia_en, heroInsigniaArt(hg));
+    if (hg.insignia_bonus_ru) {
+      var bonusText = insigniaRow.querySelector('.hero-guide-row-text');
+      if (bonusText) {
+        var bonus = el('p', 'hero-guide-insignia-bonus');
+        bonus.appendChild(el('span', 'hero-guide-insignia-bonus-label', 'Бонус комплекта (4 предмета):'));
+        bonus.appendChild(document.createTextNode(' ' + hg.insignia_bonus_ru));
+        bonusText.appendChild(bonus);
+      }
+    }
+    body.appendChild(insigniaRow);
 
     var epSrc = versionedUrl('assets/hero-guides/' + hg.slug + '-epiphany.webp');
     body.appendChild(heroGuideRow('Озарение', hg.epiphany_ru, hg.epiphany_en,

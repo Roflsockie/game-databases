@@ -22,11 +22,18 @@ for d in assets_dir.iterdir():
     if d.is_dir() and re.fullmatch(r"[0-9a-f]{7,12}", d.name) and d.name != sha:
         shutil.rmtree(d)
 
-# Stage current images under the stamped directory.
+# Stage current images under the stamped directory, including nested piece icons.
 stamp_dir = assets_dir / sha
 stamp_dir.mkdir(parents=True, exist_ok=True)
-for src in assets_dir.glob("*.webp"):
-    shutil.copy2(src, stamp_dir / src.name)
+for src in assets_dir.rglob("*.webp"):
+    if stamp_dir in src.parents:
+        continue
+    if any(re.fullmatch(r"[0-9a-f]{7,12}", part) for part in src.relative_to(assets_dir).parts[:-1]):
+        continue
+    rel = src.relative_to(assets_dir)
+    dest = stamp_dir / rel
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dest)
 
 # Update the build stamp and ?v= on local refs in index.html.
 html = html_path.read_text(encoding="utf-8")

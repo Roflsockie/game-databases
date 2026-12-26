@@ -2037,3 +2037,58 @@ body.modal-open {
   color: var(--text-muted, #aaa);
   margin-top: 4px;
 }
+
+/* Set icon + bonus on hero guide cards */
+.hero-art-btn--insignia-set { width: 72px; height: 72px; border-radius: 10px; }
+.hero-guide-insignia-bonus {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: #e8e2ec;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.hero-guide-insignia-bonus-label {
+  font-weight: 700;
+  color: #c9a86a;
+}
+.hero-info-lore {
+  margin: 0 0 10px;
+  color: #d9d5df;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.hero-info-pieces {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.hero-info-piece {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.hero-info-piece-img {
+  width: 100%;
+  max-width: 72px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(0,0,0,0.25);
+}
+.hero-info-piece-caption {
+  font-size: 0.68rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+@media (max-width: 420px) {
+  .hero-info-pieces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

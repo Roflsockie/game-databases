@@ -25,11 +25,23 @@
 - `stars`, `line_ru`;
 - `motif_ru`, `motif_en`;
 - `insignia_ru`, `insignia_en`, `insignia_count`;
+- `insignia_slug` — slug of the implement set (shared icon and piece paths);
+- `insignia_bonus_ru` — official set bonus text from sp.encore.moe (RU), verbatim;
+- `insignia_lore_ru` — official set flavor text from sp.encore.moe (RU), verbatim;
 - `epiphany_ru`, `epiphany_en`;
 - `catalysts_ru`, `catalysts_en`;
 - `priority_ru`, `how_to_play_ru`.
 
 После этого запустите `python3 scripts/build_hero_guides.py` и `python3 scripts/fetch_hero_icons.py`. Портрет берётся из `site/assets/portraits` по совпадению имени с `characters.json`.
+
+## Иконки набора инсигний
+
+Карточка героя показывает один значок набора `set-<insignia_slug>.webp` вместо четырёх обрезков. Бонус комплекта `insignia_bonus_ru` выводится на карточке под названием набора, а при нажатии на значок открывается модальное окно с бонусом, лором `insignia_lore_ru` и четырьмя официальными иконками предметов `pieces/<insignia_slug>-1..4.webp` (подписи: «Голова», «Шея», «Вспомогательное оружие», «Аксессуар»).
+
+Источники:
+
+- бонус и лор, а также иконки четырёх предметов берутся из официальной базы sp.encore.moe (RU, игра 1.0.1.0);
+- значок набора берётся из игровых ассетов hakosilverpalace.com (`https://hakosilverpalace.com/art/ts/sets/<slug>.webp`), для `flora-and-fate` используется официальная иконка головного предмета из sp.encore.moe, так как отдельной карточки набора нет.
 
 ## Иконки предметов
 
