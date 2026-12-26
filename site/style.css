@@ -1364,6 +1364,22 @@ body.modal-open {
   overflow-wrap: break-word;
 }
 
+.guide-section-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 10px 0 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.guide-section-caption {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  overflow-wrap: break-word;
+}
+
 .guide-updated {
   margin: 10px 0 0;
   color: var(--muted);

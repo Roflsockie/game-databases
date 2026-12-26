@@ -1604,6 +1604,17 @@
         sectionList.appendChild(el('li', null, item));
       });
       sectionBox.appendChild(sectionList);
+      if (typeof section.image === 'string' && section.image) {
+        var sectionImg = el('img', 'guide-section-img');
+        sectionImg.src = versionedUrl(section.image);
+        sectionImg.alt = typeof section.image_alt_ru === 'string' ? section.image_alt_ru : '';
+        sectionImg.loading = 'lazy';
+        sectionImg.decoding = 'async';
+        sectionBox.appendChild(sectionImg);
+        if (typeof section.image_caption_ru === 'string' && section.image_caption_ru) {
+          sectionBox.appendChild(el('p', 'guide-section-caption', section.image_caption_ru));
+        }
+      }
       box.appendChild(sectionBox);
     });
 
